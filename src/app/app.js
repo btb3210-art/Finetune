@@ -20,8 +20,12 @@ function bindSettings(){
   const map = { a4:'a4', transpose:'transpose', tolC:'tolC', tolMs:'tolMs', gate:'gate', latency:'latency', countIn:'countIn', vol:'vol', freeMeter:'freeMeter', freeGrid:'freeGrid', theme:'theme' };
   for (const [id,key] of Object.entries(map)) {
     const el = $(id); el.value = S[key];
+    // number boxes take effect while typing (phones may never fire "change" without a done key)
+    if (el.type === 'number') el.addEventListener('input', () => { const v = parseFloat(el.value); if (isFinite(v) && v >= +el.min && v <= +el.max) { S[key] = v; saveSettings(); if (key==='a4') refRetune(); if (key==='tolC') drawGaugeTol(); if (key==='latency') updateLatChip(); } });
     el.addEventListener('change', () => {
+      if (el.type === 'number') { const v = parseFloat(el.value); if (!isFinite(v)) el.value = S[key]; else el.value = Math.min(+el.max, Math.max(+el.min, v)); }
       const v = el.value; S[key] = (key==='freeMeter'||key==='theme') ? v : parseFloat(v);
+      if (key==='a4') refRetune();
       if (key==='theme') applyTheme();
       if (key==='latency') updateLatChip();
       if (key==='tolC') drawGaugeTol();
@@ -357,7 +361,7 @@ function loadNoScore(){
       <select id="refStep" aria-label="기준음 이름"></select>
       <select id="refOct" aria-label="기준음 옥타브"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
       <button class="ns-b wide" id="refBtn" type="button">▶ 켜기</button>
-      <small>마이크가 없는 태블릿·휴대폰에서도 귀로 음을 맞출 수 있어요 (A4 = ${S.a4}Hz 기준)</small>
+      <small>마이크가 없는 태블릿·휴대폰에서도 귀로 음을 맞출 수 있어요 (A4 = <span id="refA4">${S.a4}</span>Hz 기준)</small>
     </div>
     <div class="ns-time"><span>이번 연습 <b class="num" id="nsElapsed">0:00</b></span><span>오늘 누적 <b class="num" id="nsToday">0분</b></span></div>
     <div class="ns-shelf">
@@ -1698,9 +1702,16 @@ const SAMPLE_XML = buildSampleXML();
 /* ---------------- boot ---------------- */
 let resizeT = null;
 window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (mode==='score' && osmd && osmd.Sheet && !session) { osmd.render(); osmd.cursor.show(); buildCursorTimes(); attachNoteHandlers(); addPracticeHotspots(); if (lastSession && lastSession.results && lastSession.mode==='score') colorNotes(lastSession.results); } }, 300); });
-// settings popover: keep it inside the screen, close on outside tap
+// a playing reference tone follows a new A4
+function refRetune(){ if ($('refA4')) $('refA4').textContent = S.a4; if (refOsc) { const f = S.a4*Math.pow(2, (S.refNote - 69)/12); refOsc.o.frequency.value = f; refOsc.o2.frequency.value = f; } }
+// settings popover: keep it inside the screen, close on outside tap or [완료]
 function initSettingsPopover(){
   const d = $('settings'); if (!d) return;
+  const done = () => { if (document.activeElement && d.contains(document.activeElement)) document.activeElement.blur(); d.open = false; };
+  $('settingsDone').onclick = done;
+  d.querySelectorAll('input[type=number]').forEach(el => el.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); done(); } }));
+  const stepA4 = (k) => { const el = $('a4'); el.value = Math.min(450, Math.max(415, (parseFloat(el.value) || S.a4) + k)); el.dispatchEvent(new Event('change')); };
+  $('a4Down').onclick = () => stepA4(-1); $('a4Up').onclick = () => stepA4(1);
   const panel = d.querySelector('.settings-panel'), sum = d.querySelector('summary');
   const place = () => {
     if (!d.open) { d.classList.remove('placed'); return; }

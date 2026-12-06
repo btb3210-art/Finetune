@@ -85,7 +85,9 @@
       <summary class="btn">설정</summary>
       <div class="settings-backdrop"></div>
       <div class="settings-panel">
-        <label for="a4">기준음 A4 (Hz)</label><input class="inp n" id="a4" type="number" min="415" max="450" value="440">
+        <div class="settings-head"><b>설정</b><button class="btn primary sm" id="settingsDone" type="button">완료</button></div>
+        <label for="a4">기준음 A4 (Hz)</label>
+        <span class="a4-row"><button class="btn sm" id="a4Down" type="button" aria-label="기준음 1Hz 내리기">−</button><input class="inp n" id="a4" type="number" min="415" max="450" value="440" inputmode="numeric" enterkeyhint="done"><button class="btn sm" id="a4Up" type="button" aria-label="기준음 1Hz 올리기">+</button></span>
         <label for="transpose">악기 조성</label>
         <select class="inp" id="transpose">
           <option value="0">C (콘서트 음)</option><option value="-2">B♭ (클라리넷·트럼펫)</option><option value="-14">B♭ 테너 색소폰</option>
@@ -95,8 +97,8 @@
         <span class="hint">악보에 적힌 음 기준으로 비교하려면 실제 울리는 음과의 차이를 고르세요. MusicXML에 이조 정보가 있으면 자동으로 맞춥니다.</span>
         <label for="octFree">옥타브 차이 무시</label><input id="octFree" type="checkbox" checked>
         <hr>
-        <label for="tolC">음정 허용 범위 (±cent)</label><input class="inp n" id="tolC" type="number" min="5" max="50" value="20">
-        <label for="tolMs">박자 허용 범위 (±ms)</label><input class="inp n" id="tolMs" type="number" min="20" max="200" value="60">
+        <label for="tolC">음정 허용 범위 (±cent)</label><input class="inp n" id="tolC" type="number" inputmode="numeric" enterkeyhint="done" min="5" max="50" value="20">
+        <label for="tolMs">박자 허용 범위 (±ms)</label><input class="inp n" id="tolMs" type="number" inputmode="numeric" enterkeyhint="done" min="20" max="200" value="60">
         <label for="gate">마이크 감도</label>
         <select class="inp" id="gate"><option value="0.004">높음 (작은 소리)</option><option value="0.008" selected>보통</option><option value="0.018">낮음 (시끄러운 방)</option></select>
         <label for="clickFilter">스피커 클릭 소리 걸러내기</label><input id="clickFilter" type="checkbox" checked>
@@ -106,7 +108,7 @@
         <select class="inp" id="stringMode"><option value="auto">자동 (현악기 소리를 고르면 켜짐)</option><option value="on">항상 켜기</option><option value="off">끄기</option></select>
         <span class="hint">비브라토는 흔들림의 중심음으로 판정하고, 음마다 처음 짚은 자리(첫 착지)·최종 음정·음 찾는 시간·끌어서 들어간 음을 따로 보여 줍니다. 악보에 글리산도 표시가 있는 음은 끌어도 감점하지 않아요.</span>
         <hr>
-        <label for="latency">지연 보정 (ms)</label><input class="inp n" id="latency" type="number" min="0" max="400" value="0">
+        <label for="latency">지연 보정 (ms)</label><input class="inp n" id="latency" type="number" inputmode="numeric" enterkeyhint="done" min="0" max="400" value="0">
         <div class="full row"><button class="btn sm" id="calBtn">자동 보정 측정</button><span class="msg" id="calMsg">스피커면 그대로 두고, 이어폰이면 클릭에 맞춰 손뼉을 치세요.</span></div>
         <hr>
         <label for="theme">화면 테마</label>
