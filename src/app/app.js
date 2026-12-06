@@ -116,9 +116,11 @@ async function ensureMic(){
   await ensureAudio();
   if (micStream) return true;
   const inViewer = !!window.claude || !window.isSecureContext;
+  const inApp = location.host === 'appassets.androidplatform.net';   // the Android app (WebView)
   const noMicMsg = () => { setMic('err','마이크 사용 불가'); if (inViewer) document.body.classList.add('nomic');
-    $('sideMsg').textContent = inViewer ? '이 화면(claude.ai 페이지)에서는 마이크를 쓸 수 없어서 튜너와 분석이 꺼져 있어요. 대신 [기준음]을 켜고 귀로 맞춰 보세요. 태블릿에서 튜너까지 쓰려면 파인튠을 https 주소로 열어야 해요.' : '브라우저 주소창의 마이크 아이콘에서 허용한 뒤 다시 눌러 주세요.';
-    $('sideMsg').classList.add('err'); };
+    flash(inViewer ? '이 화면(Claude 앱·claude.ai 페이지)에서는 마이크를 쓸 수 없어서 튜너와 분석이 꺼져 있어요. 음은 튜너 아래 음 버튼으로 귀로 맞춰 보세요. 튜너를 쓰려면 설치한 파인튠 앱이나 웹 주소에서 여세요.'
+      : inApp ? '마이크를 켤 수 없어요. 휴대폰 [설정] → [애플리케이션] → [파인튠] → [권한] → [마이크]를 "앱 사용 중에만 허용"으로 바꾼 뒤 앱을 다시 열어 주세요.'
+      : '마이크를 켤 수 없어요. 주소창 옆 자물쇠(또는 ⋮ → 사이트 설정)에서 마이크를 허용한 뒤 새로고침해 주세요.', true); };
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { noMicMsg(); return false; }
   try {
     micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation:false, noiseSuppression:false, autoGainControl:false } });
@@ -651,7 +653,8 @@ function drawGaugeTicks(){
 }
 function drawGaugeTol(){ document.documentElement.style.setProperty('--tol', (2*S.tolC) + '%'); const [x1,y1]=gaugePoint(-S.tolC,110), [x2,y2]=gaugePoint(S.tolC,110); $('gTol').setAttribute('d', `M${x1} ${y1} A110 110 0 0 1 ${x2} ${y2}`); }
 let needleC = 0, lastTunerVoice = 0;
-const TUNER_STATUS = { ok: '정확해요 ✓', sharp: '높아요 ▼ 조금 내리세요', flat: '낮아요 ▲ 조금 올리세요', wait: '소리를 기다리는 중…', demo: '예시 음', '': '' };
+const TUNER_GATE = 0.0025;
+const TUNER_STATUS = { ok: '정확해요 ✓', sharp: '높아요 ▼ 조금 내리세요', flat: '낮아요 ▲ 조금 올리세요', wait: '소리를 기다리는 중…', quiet: '소리가 작아요 — 휴대폰을 악기 가까이 두거나 [설정] → 마이크 감도 "높음"', off: '[튜너 켜기]를 누르면 소리를 들어요', demo: '예시 음', '': '' };
 function setTunerStatus(k){ const el = $('tStatus'); if (!el || el.dataset.k === k) return; el.dataset.k = k; el.textContent = TUNER_STATUS[k]; }
 function updateTuner(fr, target){
   const now = performance.now();
@@ -673,12 +676,12 @@ function updateTuner(fr, target){
     setTunerStatus(Math.abs(needleC) <= S.tolC ? 'ok' : (needleC>0 ? 'sharp' : 'flat'));
   } else if (now - lastTunerVoice > 400) {
     $('tNote').textContent = '–'; $('tOct').textContent=''; $('tHz').textContent='– Hz'; $('tCents').textContent='±0 c'; $('tCents').style.color=''; $('gNeedle').setAttribute('stroke','var(--ink-3)');
-    setTunerStatus('wait'); needleC *= 0.85;
+    { const listening = tunerOnly || (session && !session.demo); const g = (session && !session.demo) ? S.gate : Math.min(S.gate, TUNER_GATE); setTunerStatus(!listening ? 'off' : (fr.r < g && fr.r > g/3) ? 'quiet' : 'wait'); } needleC *= 0.85;
   }
   { const mm = $('mmNeedle'); if (mm) { mm.style.left = (50 + clamp(needleC, -50, 50)) + '%'; mm.style.background = $('gNeedle').getAttribute('stroke'); } }
   const [x,y] = gaugePoint(needleC, 92); $('gNeedle').setAttribute('x2', x.toFixed(1)); $('gNeedle').setAttribute('y2', y.toFixed(1));
   const db = 20*Math.log10(Math.max(fr.r, 1e-5));
-  $('tLevel').textContent = fr.r > S.gate ? `입력 ${db.toFixed(0)} dB` : '입력 작음';
+  $('tLevel').textContent = (fr.f > 0 || fr.r > S.gate) ? `입력 ${db.toFixed(0)} dB` : '입력 작음';
   if (target != null) { const w = target - S.transpose; $('tTarget').innerHTML = `악보 음: <b>${midiName(w)}</b> <span style="color:var(--ink-3)">(${SOLFA[((w%12)+12)%12]})</span>`; }
   else if (mode==='score') $('tTarget').innerHTML = '악보 음: <b>–</b>';
 }
@@ -1050,7 +1053,9 @@ function loop(){
   const outLat = (ctx.outputLatency || 0) + (ctx.baseLatency || 0);
   const s = session;
   let fr = null;
-  if (analyser) { analyser.getFloatTimeDomainData(buf); fr = liveProc(buf, tEnd, sr, S.gate, (s && !s.demo) ? s : null); }
+  // the plain tuner listens to quieter sound (phone mics read low); practice analysis keeps the sensitivity setting for note counting
+  const gateNow = (s && !s.demo) ? S.gate : Math.min(S.gate, TUNER_GATE);
+  if (analyser) { analyser.getFloatTimeDomainData(buf); fr = liveProc(buf, tEnd, sr, gateNow, (s && !s.demo) ? s : null); }
   let target = null;
   const tA = tEnd - outLat;
   if (metro.on && !(s && (s.mode === 'score' || s.demo))) {
