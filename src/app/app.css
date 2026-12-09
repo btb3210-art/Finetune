@@ -517,7 +517,10 @@ body.nomic .ns-notes{display:none}
 @media (min-width:701px){
   body.ns-mode .stage{grid-template-columns:minmax(0,1fr)}
   body.ns-mode .side{order:-1;position:static;display:flex;flex-direction:column}
-  body.ns-mode .side .card:not(.tuner){display:none}
+  body.ns-mode .side .card:nth-child(3){display:none}
+  body.ns-mode .side .card:nth-child(2){display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px;padding:10px 16px}
+  body.ns-mode .side .card:nth-child(2) h3{margin:0}
+  body.ns-mode #posText{margin-top:0!important}
   body.ns-mode .side .card.tuner{padding:20px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:4px 12px;
     grid-template-areas:"head head head" "note cents hz" "gauge gauge gauge" "status status status" "target target target" "pad pad pad" "level level level"}
   body.ns-mode .side .card.tuner h3{grid-area:head}
@@ -553,3 +556,8 @@ body.nomic .ns-notes{display:none}
   body.ns-mode .side .card.tuner #gauge{max-height:24vh}
   body.ns-mode .side .card.tuner .tuner-note .big{font-size:80px}
 }
+/* tap-tempo button next to the rhythm button */
+.sub-btns{display:inline-flex;gap:6px;align-items:center}
+.tap-btn{min-width:44px;font-weight:700}
+@media (max-width:700px){ .rail .tap-btn{height:36px} body.ns-mode .score-scroll{height:auto;min-height:0;max-height:none} }
+.brand h1{white-space:nowrap} @media (max-width:420px){ .brand-en{display:none} }

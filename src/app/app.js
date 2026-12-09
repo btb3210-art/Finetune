@@ -337,27 +337,9 @@ function loadNoScore(){
   stopAll(false); mode = 'free'; noScore = true; document.body.classList.add('ns-mode'); padMark(); lastSession = null; $('report').hidden = true;
   const view = $('pdfView'); view.hidden = false; $('osmd').hidden = true; if (osmd) { try { osmd.cursor.hide(); } catch(e){} }
   view.innerHTML = `<div class="noscore">
-    <div class="ns-tempo">
-      <div class="ns-trow"><button class="ns-b" data-bpm="-5" aria-label="템포 5 내리기">−5</button><button class="ns-b" data-bpm="-1" aria-label="템포 1 내리기">−1</button><span class="num" id="nsBpm"></span><button class="ns-b" data-bpm="1" aria-label="템포 1 올리기">+1</button><button class="ns-b" data-bpm="5" aria-label="템포 5 올리기">+5</button></div>
-      <small>BPM (♩) · <span id="nsMeter"></span></small>
-    </div>
-    <div class="bigbeats" id="bigBeats"></div>
-    <div class="ns-bar" id="nsBar">[연습 시작]을 누르면 메트로놈이 시작돼요</div>
-    <div class="ns-btns">
-      <button class="ns-start ns-prac" id="nsPractice" type="button">● 연습 시작</button>
-      <button class="ns-start" id="nsStart" type="button">▶ 메트로놈 켜기</button>
-      <button class="ns-start ns-tun" id="nsTuner" type="button">♪ 튜너 켜기</button>
-    </div>
-    <label class="ns-vol">메트로놈 크기 <input type="range" id="nsVol" min="0" max="2" step="0.05" aria-label="메트로놈 크기"><b class="num" id="nsVolT"></b></label>
     <div class="ns-live" id="nsLive"><span>감지한 음 <b class="num" id="nsLiveN">0</b></span><span>음정 정확도 <b class="num" id="nsLiveP">–</b></span><span>박자 정확도 <b class="num" id="nsLiveR">–</b></span></div>
     <div class="ns-notes" id="nsNotes"></div>
-    <p class="ns-help">[연습 시작]을 누르면 튜너가 켜지고 음정을 세요. 연습 중에 메트로놈을 켜면 박자도 함께 세요. [연습 끝]을 누르면 결과가 나와요.</p>
-    <div class="ns-tools">
-      <button class="ns-tap" id="nsTap" type="button">탭 템포<small>박자에 맞춰 여러 번 누르기</small></button>
-      <label class="ns-f">박자<select id="nsMeterSel"><option>2/4</option><option>3/4</option><option>4/4</option><option>6/8</option><option>2/2</option></select></label>
-      <label class="ns-f">소리<select id="nsSound" class="clickSoundSel"></select></label>
-      <label class="ns-f">쪼개서 듣기<select id="nsSub"><option value="1">없음</option><option value="2">8분음표</option><option value="3">셋잇단</option><option value="4">16분음표</option></select></label>
-    </div>
+    <p class="ns-help">위쪽 [연습 시작]을 누르면 튜너가 켜지고 음정을 세요. 연습 중에 메트로놈을 켜면 박자도 함께 세요. [연습 끝]을 누르면 결과가 나와요.</p>
     <div class="ns-ref">
       <span class="ns-rl">기준음</span>
       <select id="refStep" aria-label="기준음 이름"></select>
@@ -373,17 +355,8 @@ function loadNoScore(){
     </div>
   </div>`;
   renderSongs();
-  view.querySelectorAll('[data-bpm]').forEach(bn => bn.onclick = () => { setBpm(S.bpm + +bn.dataset.bpm); });
-  $('nsMeterSel').value = S.freeMeter; $('nsMeterSel').onchange = () => { $('freeMeter').value = $('nsMeterSel').value; $('freeMeter').dispatchEvent(new Event('change')); };
-  $('nsSound').innerHTML = Object.entries(CLICK_SOUNDS).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); $('nsSound').value = S.clickSound;
-  $('nsSound').onchange = async () => { await ensureAudio(); setClickSound($('nsSound').value, true); };
-  $('nsStart').onclick = () => toggleMetro();
-  $('nsTuner').onclick = toggleTuner; setTuner(tunerOnly);
-  $('nsVol').addEventListener('input', () => { S.vol = parseFloat($('nsVol').value); saveSettings(); syncVol(); }); syncVol(); renderLiveNotes(null);
-  $('nsPractice').onclick = () => $('playBtn').click(); updateMetroUI();
-  $('nsSub').innerHTML = RHYTHMS.map(r => `<option value="${r.id}">${r.id === '1' ? '없음' : r.name}</option>`).join(''); $('nsSub').value = curRhythm().id; $('nsSub').onchange = () => { S.subdiv = $('nsSub').value; saveSettings(); markSub(); };
-  const taps = []; $('nsTap').onclick = () => { const t = performance.now(); if (taps.length && t - taps[taps.length-1] > 2000) taps.length = 0; taps.push(t); if (taps.length > 6) taps.shift();
-    if (taps.length >= 3) { const iv = []; for (let k = 1; k < taps.length; k++) iv.push(taps[k] - taps[k-1]); setBpm(60000 / median(iv)); } };
+  renderLiveNotes(null);
+  updateMetroUI();
   $('refStep').innerHTML = SOLFA.map((n, k) => `<option value="${k}">${n} (${NAMES[k]})</option>`).join('');
   $('refStep').value = ((S.refNote % 12) + 12) % 12; $('refOct').value = Math.floor(S.refNote/12) - 1;
   const refSet = () => { S.refNote = (+$('refOct').value + 1)*12 + +$('refStep').value; saveSettings(); if (refOsc) { stopRef(); startRef(); } };
@@ -1772,6 +1745,10 @@ function markSub(){
   document.querySelectorAll('#rhythmGrid button').forEach(b => { const on = b.dataset.r === r.id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   if ($('nsSub')) $('nsSub').value = r.id;
 }
+function initTapTempo(){
+  const taps = []; $('tapBtn').onclick = () => { const t = performance.now(); if (taps.length && t - taps[taps.length-1] > 2000) taps.length = 0; taps.push(t); if (taps.length > 6) taps.shift();
+    if (taps.length >= 3) { const iv = []; for (let k = 1; k < taps.length; k++) iv.push(taps[k] - taps[k-1]); setBpm(60000 / median(iv)); } };
+}
 function initSubButtons(){
   const btn = $('rhythmBtn'), pop = $('rhythmPop'), back = $('rhythmBack');
   $('rhythmGrid').innerHTML = RHYTHMS.map(r => `<button type="button" data-r="${r.id}">${rhythmSvg(r)}<small>${r.name}</small></button>`).join('');
@@ -1802,7 +1779,7 @@ function initPhoneLayout(){
 }
 async function boot(){
   if (window.claude) document.body.classList.add('nomic');
-  bindSettings(); initSettingsPopover(); initScoreMenu(); initNotePad(); initSubButtons(); initPhoneLayout(); drawGaugeTicks(); initSongs();
+  bindSettings(); initSettingsPopover(); initScoreMenu(); initNotePad(); initSubButtons(); initTapTempo(); initPhoneLayout(); drawGaugeTicks(); initSongs();
   try { pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([$('pdfWorkerSrc').textContent], { type:'text/javascript' })); } catch(e) {}
   initOSMD();
   loadNoScore();
