@@ -348,11 +348,6 @@ function loadNoScore(){
       <small>마이크가 없는 태블릿·휴대폰에서도 귀로 음을 맞출 수 있어요 (A4 = <span id="refA4">${S.a4}</span>Hz 기준)</small>
     </div>
     <div class="ns-time"><span>이번 연습 <b class="num" id="nsElapsed">0:00</b></span><span>오늘 누적 <b class="num" id="nsToday">0분</b></span></div>
-    <div class="ns-shelf">
-      <div class="ns-bi"><b>기본 연습곡</b>${Object.entries(BI_INST).map(([k, l]) => `<button class="btn sm" type="button" data-shelf-bi="${k}">${l} ${builtins().filter(p => p.inst === k).length}곡</button>`).join('')}<span class="msg">롱톤 · 개방현 · 스케일 · 음정 · 쉬운 곡 · 캐럴 · 클래식</span></div>
-      <div class="ns-sh"><b>내 곡에서 꺼내 연습하기</b><span style="flex:1"></span><label class="btn sm" for="fileIn">+ 곡 추가</label><button class="btn sm" type="button" onclick="document.getElementById('songsBtn').click()">모두 보기</button></div>
-      <div class="shelf" id="shelfList"></div>
-    </div>
   </div>`;
   renderSongs();
   renderLiveNotes(null);
@@ -419,6 +414,7 @@ function updatePracticeClock(){
 }
 setInterval(updatePracticeClock, 1000);
 function setModeUI(){
+  document.body.classList.remove('pick-mode'); setTimeout(markTabs, 0);
   const free = mode === 'free';
   if (!free) { noScore = false; document.body.classList.remove('ns-mode'); padMark(); }
   $('modeLabel').textContent = !free ? '분석 모드 · MusicXML' : noScore ? '개인 연습 · 악보 없이' : '자유 연습 모드 · 보기 전용 악보';
@@ -427,7 +423,7 @@ function setModeUI(){
   $('demoBtn').disabled = free; $('demoBtn').title = free ? '사진·PDF 악보는 악보 인식기로 MusicXML로 바꾼 뒤 예시를 들을 수 있어요' : '';
   $('noteHint').hidden = free;
   $('omrLink').hidden = !free || noScore;
-  if (free && !noScore) flash('PDF·사진 악보는 보기 전용이에요. 악보 위의 [악보 인식기로 변환]을 누르면 MusicXML로 바꿔 예시 듣기와 분석을 쓸 수 있어요.');
+  if (free && !noScore && !pickingNow) flash('PDF·사진 악보는 보기 전용이에요. 악보 위의 [악보 인식기로 변환]을 누르면 MusicXML로 바꿔 예시 듣기와 분석을 쓸 수 있어요.');
   $('noteLegend').hidden = true;
   $('tTarget').style.visibility = free && !noScore ? 'hidden' : 'visible';
 }
@@ -610,7 +606,51 @@ function readAs(file, kind){ return new Promise((res, rej) => { const r = new Fi
 $('viewSel').addEventListener('change', async () => { viewAll = $('viewSel').value === 'all'; setTimeout(rememberSongSoon, 0); if (session) stopAll(false); clearNoteColors(); await applyPart(partIdx, false); flash(viewAll ? `전체 스코어를 보여 줘요. 커서·분석·예시는 '${(osmd.Sheet.Instruments[partIdx].Name||'').trim()}' 파트 기준이에요.` : '고른 파트만 보여 줘요.'); });
 $('partSel').addEventListener('change', async () => { if (session) stopAll(false); clearNoteColors(); await applyPart(+$('partSel').value, false); rememberSongSoon(); });
 $('moreBtn').onclick = () => { const r = $('moreBtn').closest('.rail'); r.classList.toggle('open'); $('moreBtn').textContent = r.classList.contains('open') ? '설정 접기 ▴' : '구간·메트로놈·설정 ▾'; };
-$('noScoreBtn').onclick = () => { curSongId = null; curBuiltin = null; loadNoScore(); renderSongs(); };
+$('noScoreBtn').onclick = () => goTuner();
+/* two screens: [튜너·박자기] (practice without a score) and [악보 연습] (score + compact tuner) */
+let lastScore = null, pickingNow = false;
+const picking = () => document.body.classList.contains('pick-mode');
+function markTabs(){
+  const t1 = noScore;
+  $('tabTuner').classList.toggle('on', t1); $('tabTuner').setAttribute('aria-selected', t1);
+  $('tabScore').classList.toggle('on', !t1); $('tabScore').setAttribute('aria-selected', !t1);
+  $('closeScore').hidden = t1 || picking();
+}
+function rememberScore(){
+  if (noScore || picking()) return;
+  lastScore = curSongId ? { song: curSongId } : curBuiltin ? { bi: curBuiltin } : scoreTitle === '샘플 에튀드' ? { sample: true } : null;
+}
+function goTuner(){ rememberScore(); curSongId = null; curBuiltin = null; loadNoScore(); renderSongs(); }
+async function goScore(){
+  if (!noScore && !picking()) return;
+  const L = lastScore;
+  if (L && L.song && songs.some(x => x.id === L.song)) await openSong(L.song);
+  else if (L && L.bi) await openBuiltin(L.bi);
+  else if (L && L.sample) $('sampleBtn').click();
+  else showPicker();
+}
+function showPicker(){
+  stopAll(false); $('report').hidden = true; lastSession = null; curSongId = null; curBuiltin = null;
+  noScore = false; mode = 'free'; document.body.classList.remove('ns-mode'); padMark();
+  const view = $('pdfView'); view.hidden = false; $('osmd').hidden = true; if (osmd) { try { osmd.cursor.hide(); } catch(e){} }
+  view.innerHTML = `<div class="noscore pick">
+    <h2 class="pick-h">연습할 악보를 골라 주세요</h2>
+    <p class="ns-help">악보를 열면 튜너를 함께 보면서 연습할 수 있어요. 다 하면 [✕ 악보 닫기]를 누르세요.</p>
+    <div class="pick-btns"><label class="btn" for="fileIn">악보 파일 열기</label><button class="btn" type="button" id="pickSample">샘플 악보</button></div>
+    <div class="ns-shelf">
+      <div class="ns-bi"><b>기본 연습곡</b>${Object.entries(BI_INST).map(([k, l]) => `<button class="btn sm" type="button" data-shelf-bi="${k}">${l} ${builtins().filter(p => p.inst === k).length}곡</button>`).join('')}<span class="msg">롱톤 · 개방현 · 스케일 · 음정 · 쉬운 곡 · 캐럴 · 클래식</span></div>
+      <div class="ns-sh"><b>내 곡에서 꺼내 연습하기</b><span style="flex:1"></span><label class="btn sm" for="fileIn">+ 곡 추가</label><button class="btn sm" type="button" onclick="document.getElementById('songsBtn').click()">모두 보기</button></div>
+      <div class="shelf" id="shelfList"></div>
+    </div>
+  </div>`;
+  $('pickSample').onclick = () => $('sampleBtn').click();
+  pickingNow = true; setModeUI(); pickingNow = false; document.body.classList.add('pick-mode'); $('omrLink').hidden = true; markTabs();
+  scoreTitle = ''; $('fileName').textContent = '악보 고르기'; $('scoreInfo').textContent = ''; $('modeLabel').textContent = '악보 연습';
+  renderSongs();
+}
+$('tabTuner').onclick = () => { if (!noScore) goTuner(); };
+$('tabScore').onclick = () => goScore();
+$('closeScore').onclick = () => { lastScore = null; curSongId = null; curBuiltin = null; loadNoScore(); renderSongs(); flash('악보를 닫았어요. 다시 보려면 [악보 연습] 탭을 누르세요.'); };
 $('songsBtn').onclick = () => openDrawer();
 $('tabMine').onclick = () => { drawerTab = 'mine'; renderSongs(); }; $('tabBuiltin').onclick = () => { drawerTab = 'builtin'; renderSongs(); }; $('songClose').onclick = closeDrawer; $('songSearch').addEventListener('input', renderSongs);
 $('songDrawer').addEventListener('click', (ev) => { if (ev.target === $('songDrawer')) closeDrawer(); });

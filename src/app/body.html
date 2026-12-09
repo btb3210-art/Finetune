@@ -10,6 +10,10 @@
     <span class="cur-title" id="curTitle">개인 연습</span>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="악보 메뉴" aria-expanded="false" aria-controls="scoreGroup"><span></span><span></span><span></span></button>
   </header>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="화면 고르기">
+    <button type="button" role="tab" id="tabTuner"><span class="tab-ic">♪</span>튜너·박자기</button>
+    <button type="button" role="tab" id="tabScore"><span class="tab-ic">𝄞</span>악보 연습</button>
+  </nav>
   <div class="menu-backdrop" id="menuBackdrop"></div>
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <div class="rp-back" id="rhythmBack" hidden></div>
@@ -127,6 +131,7 @@
     <div class="paper">
       <div class="paper-head">
         <span class="mode" id="modeLabel">분석 모드 · MusicXML</span>
+        <button type="button" class="btn sm close-score" id="closeScore" hidden>✕ 악보 닫기</button>
         <span id="scoreInfo"></span>
         <a class="omr-link" id="omrLink" href="https://claude.ai/artifact/TuXUUgCZYA79qY67MGP9Vp" target="_blank" rel="noopener" hidden>예시 듣기·분석을 하려면 → 악보 인식기로 변환</a>
         <div class="legend" id="noteLegend" hidden>

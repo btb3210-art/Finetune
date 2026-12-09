@@ -561,3 +561,20 @@ body.nomic .ns-notes{display:none}
 .tap-btn{min-width:44px;font-weight:700}
 @media (max-width:700px){ .rail .tap-btn{height:36px} body.ns-mode .score-scroll{height:auto;min-height:0;max-height:none} }
 .brand h1{white-space:nowrap} @media (max-width:420px){ .brand-en{display:none} }
+
+/* two screens: tab bar */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:5px}
+.tabs button{border:0;background:transparent;padding:11px 8px;font-size:16px;font-weight:700;color:var(--ink-2);border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation}
+.tabs button:hover{background:var(--surface-2)}
+.tabs button.on{background:var(--accent);color:var(--accent-ink)}
+.tab-ic{font-size:18px;line-height:1}
+#noScoreBtn{display:none}
+.paper-head .close-score{margin-left:auto;order:9;font-weight:700}
+/* score tab before a score is chosen */
+body.pick-mode .side,body.pick-mode .rail .go{display:none}
+body.pick-mode .stage{grid-template-columns:minmax(0,1fr)}
+body.pick-mode .score-scroll{height:auto;max-height:none;min-height:0}
+.pick-h{font-size:20px;margin:0;color:#1f2a3a}
+.pick-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pick-btns .btn{background:#fff;color:#1f2a3a;border-color:#d6dce5;font-weight:700;padding:10px 18px}
+@media (max-width:700px){ .tabs button{font-size:15px;padding:10px 6px} }
