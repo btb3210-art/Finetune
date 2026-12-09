@@ -188,6 +188,23 @@ add('tb-grace','trombone','쉬운 곡','초급','어메이징 그레이스 (트�
     '미국 찬송가 선율(1829). 3/4박자, 못갖춘마디로 시작해요.', key=-2, time=(3,4), tempo=80, pickup=True, sub='전래 선율 (New Britain)')
 
 
+INAME0 = {'trumpet':'트럼펫','trombone':'트롬본'}
+IPFX0 = {'trumpet':'tp','trombone':'tb'}
+# ---------- long tones and tonguing in every key (brass) ----------
+LVL = lambda k: '초급' if abs(FIFTHS[k]) <= 1 else ('초중급' if abs(FIFTHS[k]) <= 3 else '중급')
+KEYS_BY_INST = {
+    'trumpet':  [('F',4),('G',3),('Bb',3),('D',4),('Eb',4),('A',3),('Ab',3),('E',4)],          # written keys (C major = 롱톤 1 · 텅잉)
+    'trombone': [('F',2),('Eb',3),('C',3),('Ab',2),('G',2),('D',3),('Db',3),('A',2)],          # concert keys (B♭ major = 롱톤 1 · 텅잉)
+}
+for inst, keys in KEYS_BY_INST.items():
+    nm = INAME0[inst]; pf = IPFX0[inst]
+    for k, o in keys:
+        sc = scale_notes(k, o, SCALES[k]); kk = f'{KEYKO[k]} ({k.replace("b","♭")})'
+        add(f'{pf}-longk-{k}', inst, '롱톤', LVL(k), f'{nm} 롱톤 · {kk}', longtone(sc + sc[-2::-1]),
+            f'{KEYKO[k]} 음계를 한 음씩 4박 동안 길게. 조표의 ♯·♭ 음에서 음정이 흔들리지 않는지 튜너로 확인.', key=FIFTHS[k], tempo=60)
+        add(f'{pf}-tongk-{k}', inst, '텅잉', LVL(k), f'{nm} 텅잉 · {kk}', tonguing(sc[:5]) + [f'{sc[0]}:w'],
+            f'{KEYKO[k]}의 1~5음을 4분음표·8분음표로 반복. 혀는 가볍게, 소리는 길게.', key=FIFTHS[k], tempo=80)
+
 # ---------- more scales: written separately (key changes inside the piece) ----------
 add('tp-scale2','trumpet','스케일','중급','트럼펫 장음계 3개 더 (가·내림가·마장조)',
     scales([('A',3),('Ab',3),('E',4)]), '샵·플랫이 많은 조. 손가락(밸브)을 미리 생각하고 천천히.', tempo=76)
@@ -388,6 +405,43 @@ strings('scaleA','스케일','초중급','{i} 가장조 한 옥타브 (높은 �
 strings('minor','스케일','중급','{i} 단음계 (화성 단음계)',
   ['D4:h E4:h','F4:h G4:h','A4:h Bb4:h','C#5:h D5:h','D5:h C#5:h','Bb4:h A4:h','G4:h F4:h','E4:h D4:h','D4:q E4:q F4:q G4:q','A4:q Bb4:q C#5:q D5:q','D5:q C#5:q Bb4:q A4:q','G4:q F4:q E4:q D4:q','D4:w'],
   '단조 음계는 손가락 사이가 장조와 달라요. 6–7음 사이가 넓게 벌어지니 튜너로 확인.', key=-1, tempo=66)
+
+# ---------- orchestra themes: short, simplified opening themes of public-domain works (melody only) ----------
+def octv(measures, n):
+    out = []
+    for ms in measures:
+        d = dict(ms) if isinstance(ms, dict) else {'n': ms}
+        d['n'] = ' '.join(t if t.startswith('r:') else re.sub(r'^([A-G][#b]?)(\d)', lambda m: m.group(1) + str(int(m.group(2)) + n), t) for t in d['n'].split())
+        out.append(d)
+    return out
+ONOTE = ' 짧게 줄인 주제 선율이에요. 실제 파트의 셈여림·꾸밈음·옥타브는 다를 수 있어요.'
+INAME = {'trumpet':'트럼펫','trombone':'트롬본','violin':'바이올린','viola':'비올라','cello':'첼로'}
+IPFX = {'trumpet':'tp','trombone':'tb','violin':'vn','viola':'va','cello':'vc'}
+def orch(pid, title, sub, versions, desc, **kw):
+    # versions: {inst: (measures, key)}
+    for inst, (ms, key) in versions.items():
+        add(f'{IPFX[inst]}-or-{pid}', inst, '오케스트라 주제', '중급', f'{title} ({INAME[inst]})', ms, desc + ONOTE, key=key, sub=sub, **kw)
+
+B5 = ['r:e G4:e G4:e G4:e', 'Eb4:h', 'r:e F4:e F4:e F4:e', 'D4:h~', 'D4:h']       # concert pitch, 2/4
+orch('b5', '베토벤 교향곡 5번 1악장 · 시작', 'L. v. 베토벤 (1808)', {
+    'trumpet': (tr_meas(B5, 1, 2), -1),
+    'trombone': (octv(B5, -1), -3), 'violin': (B5, -3), 'viola': (octv(B5, -1), -3), 'cello': (octv(B5, -2), -3)},
+    '"운명" 동기. 8분쉼표에서 숨을 미리 쉬고(활을 미리 준비하고), 세 음을 똑같이 짧고 강하게.', tempo=108, time=(2,4))
+HAY = ['C4:e C4:e E4:e E4:e', 'G4:e G4:e E4:q', 'F4:e F4:e D4:e D4:e', 'B3:e B3:e G3:q', 'C4:e C4:e E4:e E4:e', 'G4:e G4:e C5:q', 'A4:e A4:e F#4:e F#4:e', 'G4:e G4:e D4:q']
+orch('haydn', '하이든 교향곡 94번 "놀람" 2악장 · 주제', 'F. J. 하이든 (1791)', {
+    'trumpet': (tr_meas(HAY, 1, 2), 2), 'trombone': (octv(HAY, -1), 0), 'violin': (HAY, 0), 'viola': (HAY, 0), 'cello': (octv(HAY, -1), 0)},
+    '아주 여리게 시작하다가 6마디 끝 음에서 갑자기 크게(놀람!). 8분음표 두 개씩 고르게.', tempo=76, time=(2,4))
+EKN = ['G4:q r:e D4:e G4:q r:e D4:e', 'G4:e D4:e G4:e B4:e D5:q r:q', 'C5:q r:e A4:e C5:q r:e A4:e', 'C5:e A4:e F#4:e A4:e D4:q r:q']
+orch('ekn', '모차르트 「아이네 클라이네 나흐트무지크」 1악장 · 시작', 'W. A. 모차르트 (1787)', {
+    'violin': (EKN, 1), 'viola': (octv(EKN, -1), 1), 'cello': (octv(EKN, -2), 1)},
+    '모든 현악기가 함께 연주하는 첫 4마디. 4분음표는 활을 힘 있게 짧게, 쉼표를 정확히.', tempo=120)
+M40 = ['Eb5:e D5:e', 'D5:q Eb5:e D5:e D5:q Eb5:e D5:e', 'D5:q Bb5:q r:q Bb5:e A5:e', 'G5:q G5:e F5:e Eb5:q Eb5:e D5:e', 'C5:q C5:q r:h']
+orch('m40', '모차르트 교향곡 40번 1악장 · 시작', 'W. A. 모차르트 (1788)', {'violin': (M40, -2)},
+    '1바이올린 주제. 8분음표 두 개는 가볍게, 4분음표에서 조금 기대기. 높은 B♭에서 음정 확인.', tempo=100, time=(2,2), pickup=True)
+GRI = ['B2:e C#3:e D3:e E3:e F#3:e D3:e F#3:q', 'E#3:e C#3:e E#3:q E3:e C3:e E3:q', 'B2:e C#3:e D3:e E3:e F#3:e D3:e F#3:e B3:e', 'A3:e F#3:e D3:e F#3:e A3:h']
+orch('grieg', '그리그 「산속 마왕의 궁전에서」 · 주제', 'E. 그리그 (1875)', {
+    'trombone': (GRI, 2), 'cello': (GRI, 2), 'viola': (octv(GRI, 1), 2), 'violin': (octv(GRI, 1), 2)},
+    '「페르 귄트」 모음곡. 처음엔 아주 여리고 짧게(첼로·바순이 시작). 반음(E#, C) 음정을 튜너로 확인하고, 익숙해지면 템포를 올려 보세요.', tempo=100)
 
 for p in pieces:
     if p['inst'] == 'trumpet' and p['cat'] in ('곡',) : pass
