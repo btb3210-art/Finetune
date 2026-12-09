@@ -525,6 +525,55 @@ body.nomic .ns-notes{display:none}
 .ns-bi .msg{color:#5a6475;font-size:12px}
 .drawer-box > *{flex-shrink:0}
 .brand-en{font-size:.55em;font-weight:600;color:var(--muted,#7a8494);letter-spacing:.02em;margin-left:4px}
+
+/* tablets & computers, practice without a score: the tuner is the main screen, metronome sits beside/below as a smaller helper */
+@media (min-width:701px){
+  body.ns-mode .stage{grid-template-columns:minmax(0,1fr)}
+  body.ns-mode .side{order:-1;position:static;display:flex;flex-direction:column}
+  body.ns-mode .side .card:nth-child(3){display:none}
+  body.ns-mode .side .card:nth-child(2){display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px;padding:10px 16px}
+  body.ns-mode .side .card:nth-child(2) h3{margin:0}
+  body.ns-mode #posText{margin-top:0!important}
+  body.ns-mode .side .card.tuner{padding:20px 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:4px 12px;
+    grid-template-areas:"head head head" "note cents hz" "gauge gauge gauge" "status status status" "target target target" "pad pad pad" "level level level"}
+  body.ns-mode .side .card.tuner h3{grid-area:head}
+  body.ns-mode .side .card.tuner .tuner-target{grid-area:target}
+  body.ns-mode .side .card.tuner .tuner-note{grid-area:note;justify-content:center}
+  body.ns-mode .side .card.tuner .tuner-note .big{font-size:96px}
+  body.ns-mode .side .card.tuner .tuner-note .oct{font-size:30px}
+  body.ns-mode .side .card.tuner .cents-read{grid-area:cents;text-align:center;font-size:40px}
+  body.ns-mode .side .card.tuner .tuner-meta{display:contents}
+  body.ns-mode .side .card.tuner #tHz{grid-area:hz;text-align:center;font-size:28px;font-weight:600;white-space:nowrap}
+  body.ns-mode .side .card.tuner #tLevel{grid-area:level;text-align:center;font-size:13px;color:var(--ink-3);margin-top:8px}
+  body.ns-mode .side .card.tuner #gauge{display:block;grid-area:gauge;width:100%;max-width:560px;max-height:min(36vh,330px);margin:4px auto 0;justify-self:center}
+  body.ns-mode .side .card.tuner .mini-meter{display:none}
+  body.ns-mode .side .card.tuner .tuner-status{grid-area:status;font-size:24px;padding:6px 0}
+  body.ns-mode .side .card.tuner .tpad{grid-area:pad;max-width:640px;width:100%;justify-self:center}
+  body.ns-mode .tkey{padding:14px 0} body.ns-mode .tkey b{font-size:24px} body.ns-mode .tpad-oct{width:52px} body.ns-mode .tpad-oct b{font-size:21px}
+  /* the metronome panel becomes a compact helper */
+  body.ns-mode .score-scroll{height:auto;max-height:none}
+  body.ns-mode .noscore{padding:18px 14px;gap:12px}
+  body.ns-mode .ns-tempo .num{font-size:44px}
+  body.ns-mode .bigbeats i{width:38px;height:38px;font-size:14px}
+  body.ns-mode .ns-start{font-size:16px;padding:10px 16px}
+}
+/* wide screens: big tuner on the left, metronome helper on the right */
+@media (min-width:1100px){
+  body.ns-mode .stage{grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr)}
+  body.ns-mode .side .card.tuner{position:sticky;top:12px}
+  body.ns-mode .ns-btns{flex-direction:column;align-items:stretch;width:100%}
+  body.ns-mode .ns-btns .ns-start{width:100%;min-width:0}
+}
+@media (min-width:1100px) and (max-height:900px){
+  body.ns-mode .side .card.tuner{padding:12px 20px}
+  body.ns-mode .side .card.tuner #gauge{max-height:24vh}
+  body.ns-mode .side .card.tuner .tuner-note .big{font-size:80px}
+}
+/* tap-tempo button next to the rhythm button */
+.sub-btns{display:inline-flex;gap:6px;align-items:center}
+.tap-btn{min-width:44px;font-weight:700}
+@media (max-width:700px){ .rail .tap-btn{height:36px} body.ns-mode .score-scroll{height:auto;min-height:0;max-height:none} }
+.brand h1{white-space:nowrap} @media (max-width:420px){ .brand-en{display:none} }
 </style></head><body>
 <div class="wrap">
   <header class="appbar">
@@ -586,6 +635,7 @@ body.nomic .ns-notes{display:none}
         <button class="btn sm" id="bpmUp" aria-label="템포 올리기">+</button>
         <span class="sub-btns">
           <button class="btn sm sub-btn" id="rhythmBtn" type="button" aria-haspopup="dialog" aria-expanded="false" title="메트로놈 리듬 고르기"></button>
+          <button class="btn sm tap-btn" id="tapBtn" type="button" title="박자에 맞춰 여러 번 누르면 템포가 정해져요">탭</button>
         </span>
         <input type="range" id="bpmRange" min="30" max="240" value="80" aria-label="템포 슬라이더">
       </div>
@@ -943,9 +993,11 @@ async function ensureMic(){
   await ensureAudio();
   if (micStream) return true;
   const inViewer = !!window.claude || !window.isSecureContext;
+  const inApp = location.host === 'appassets.androidplatform.net';   // the Android app (WebView)
   const noMicMsg = () => { setMic('err','마이크 사용 불가'); if (inViewer) document.body.classList.add('nomic');
-    $('sideMsg').textContent = inViewer ? '이 화면(claude.ai 페이지)에서는 마이크를 쓸 수 없어서 튜너와 분석이 꺼져 있어요. 대신 [기준음]을 켜고 귀로 맞춰 보세요. 태블릿에서 튜너까지 쓰려면 파인튠을 https 주소로 열어야 해요.' : '브라우저 주소창의 마이크 아이콘에서 허용한 뒤 다시 눌러 주세요.';
-    $('sideMsg').classList.add('err'); };
+    flash(inViewer ? '이 화면(Claude 앱·claude.ai 페이지)에서는 마이크를 쓸 수 없어서 튜너와 분석이 꺼져 있어요. 음은 튜너 아래 음 버튼으로 귀로 맞춰 보세요. 튜너를 쓰려면 설치한 파인튠 앱이나 웹 주소에서 여세요.'
+      : inApp ? '마이크를 켤 수 없어요. 휴대폰 [설정] → [애플리케이션] → [파인튠] → [권한] → [마이크]를 "앱 사용 중에만 허용"으로 바꾼 뒤 앱을 다시 열어 주세요.'
+      : '마이크를 켤 수 없어요. 주소창 옆 자물쇠(또는 ⋮ → 사이트 설정)에서 마이크를 허용한 뒤 새로고침해 주세요.', true); };
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { noMicMsg(); return false; }
   try {
     micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation:false, noiseSuppression:false, autoGainControl:false } });
@@ -1162,27 +1214,9 @@ function loadNoScore(){
   stopAll(false); mode = 'free'; noScore = true; document.body.classList.add('ns-mode'); padMark(); lastSession = null; $('report').hidden = true;
   const view = $('pdfView'); view.hidden = false; $('osmd').hidden = true; if (osmd) { try { osmd.cursor.hide(); } catch(e){} }
   view.innerHTML = `<div class="noscore">
-    <div class="ns-tempo">
-      <div class="ns-trow"><button class="ns-b" data-bpm="-5" aria-label="템포 5 내리기">−5</button><button class="ns-b" data-bpm="-1" aria-label="템포 1 내리기">−1</button><span class="num" id="nsBpm"></span><button class="ns-b" data-bpm="1" aria-label="템포 1 올리기">+1</button><button class="ns-b" data-bpm="5" aria-label="템포 5 올리기">+5</button></div>
-      <small>BPM (♩) · <span id="nsMeter"></span></small>
-    </div>
-    <div class="bigbeats" id="bigBeats"></div>
-    <div class="ns-bar" id="nsBar">[연습 시작]을 누르면 메트로놈이 시작돼요</div>
-    <div class="ns-btns">
-      <button class="ns-start ns-prac" id="nsPractice" type="button">● 연습 시작</button>
-      <button class="ns-start" id="nsStart" type="button">▶ 메트로놈 켜기</button>
-      <button class="ns-start ns-tun" id="nsTuner" type="button">♪ 튜너 켜기</button>
-    </div>
-    <label class="ns-vol">메트로놈 크기 <input type="range" id="nsVol" min="0" max="2" step="0.05" aria-label="메트로놈 크기"><b class="num" id="nsVolT"></b></label>
     <div class="ns-live" id="nsLive"><span>감지한 음 <b class="num" id="nsLiveN">0</b></span><span>음정 정확도 <b class="num" id="nsLiveP">–</b></span><span>박자 정확도 <b class="num" id="nsLiveR">–</b></span></div>
     <div class="ns-notes" id="nsNotes"></div>
-    <p class="ns-help">[연습 시작]을 누르면 튜너가 켜지고 음정을 세요. 연습 중에 메트로놈을 켜면 박자도 함께 세요. [연습 끝]을 누르면 결과가 나와요.</p>
-    <div class="ns-tools">
-      <button class="ns-tap" id="nsTap" type="button">탭 템포<small>박자에 맞춰 여러 번 누르기</small></button>
-      <label class="ns-f">박자<select id="nsMeterSel"><option>2/4</option><option>3/4</option><option>4/4</option><option>6/8</option><option>2/2</option></select></label>
-      <label class="ns-f">소리<select id="nsSound" class="clickSoundSel"></select></label>
-      <label class="ns-f">쪼개서 듣기<select id="nsSub"><option value="1">없음</option><option value="2">8분음표</option><option value="3">셋잇단</option><option value="4">16분음표</option></select></label>
-    </div>
+    <p class="ns-help">위쪽 [연습 시작]을 누르면 튜너가 켜지고 음정을 세요. 연습 중에 메트로놈을 켜면 박자도 함께 세요. [연습 끝]을 누르면 결과가 나와요.</p>
     <div class="ns-ref">
       <span class="ns-rl">기준음</span>
       <select id="refStep" aria-label="기준음 이름"></select>
@@ -1198,17 +1232,8 @@ function loadNoScore(){
     </div>
   </div>`;
   renderSongs();
-  view.querySelectorAll('[data-bpm]').forEach(bn => bn.onclick = () => { setBpm(S.bpm + +bn.dataset.bpm); });
-  $('nsMeterSel').value = S.freeMeter; $('nsMeterSel').onchange = () => { $('freeMeter').value = $('nsMeterSel').value; $('freeMeter').dispatchEvent(new Event('change')); };
-  $('nsSound').innerHTML = Object.entries(CLICK_SOUNDS).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); $('nsSound').value = S.clickSound;
-  $('nsSound').onchange = async () => { await ensureAudio(); setClickSound($('nsSound').value, true); };
-  $('nsStart').onclick = () => toggleMetro();
-  $('nsTuner').onclick = toggleTuner; setTuner(tunerOnly);
-  $('nsVol').addEventListener('input', () => { S.vol = parseFloat($('nsVol').value); saveSettings(); syncVol(); }); syncVol(); renderLiveNotes(null);
-  $('nsPractice').onclick = () => $('playBtn').click(); updateMetroUI();
-  $('nsSub').innerHTML = RHYTHMS.map(r => `<option value="${r.id}">${r.id === '1' ? '없음' : r.name}</option>`).join(''); $('nsSub').value = curRhythm().id; $('nsSub').onchange = () => { S.subdiv = $('nsSub').value; saveSettings(); markSub(); };
-  const taps = []; $('nsTap').onclick = () => { const t = performance.now(); if (taps.length && t - taps[taps.length-1] > 2000) taps.length = 0; taps.push(t); if (taps.length > 6) taps.shift();
-    if (taps.length >= 3) { const iv = []; for (let k = 1; k < taps.length; k++) iv.push(taps[k] - taps[k-1]); setBpm(60000 / median(iv)); } };
+  renderLiveNotes(null);
+  updateMetroUI();
   $('refStep').innerHTML = SOLFA.map((n, k) => `<option value="${k}">${n} (${NAMES[k]})</option>`).join('');
   $('refStep').value = ((S.refNote % 12) + 12) % 12; $('refOct').value = Math.floor(S.refNote/12) - 1;
   const refSet = () => { S.refNote = (+$('refOct').value + 1)*12 + +$('refStep').value; saveSettings(); if (refOsc) { stopRef(); startRef(); } };
@@ -1478,7 +1503,8 @@ function drawGaugeTicks(){
 }
 function drawGaugeTol(){ document.documentElement.style.setProperty('--tol', (2*S.tolC) + '%'); const [x1,y1]=gaugePoint(-S.tolC,110), [x2,y2]=gaugePoint(S.tolC,110); $('gTol').setAttribute('d', `M${x1} ${y1} A110 110 0 0 1 ${x2} ${y2}`); }
 let needleC = 0, lastTunerVoice = 0;
-const TUNER_STATUS = { ok: '정확해요 ✓', sharp: '높아요 ▼ 조금 내리세요', flat: '낮아요 ▲ 조금 올리세요', wait: '소리를 기다리는 중…', demo: '예시 음', '': '' };
+const TUNER_GATE = 0.0025;
+const TUNER_STATUS = { ok: '정확해요 ✓', sharp: '높아요 ▼ 조금 내리세요', flat: '낮아요 ▲ 조금 올리세요', wait: '소리를 기다리는 중…', quiet: '소리가 작아요 — 휴대폰을 악기 가까이 두거나 [설정] → 마이크 감도 "높음"', off: '[튜너 켜기]를 누르면 소리를 들어요', demo: '예시 음', '': '' };
 function setTunerStatus(k){ const el = $('tStatus'); if (!el || el.dataset.k === k) return; el.dataset.k = k; el.textContent = TUNER_STATUS[k]; }
 function updateTuner(fr, target){
   const now = performance.now();
@@ -1500,12 +1526,12 @@ function updateTuner(fr, target){
     setTunerStatus(Math.abs(needleC) <= S.tolC ? 'ok' : (needleC>0 ? 'sharp' : 'flat'));
   } else if (now - lastTunerVoice > 400) {
     $('tNote').textContent = '–'; $('tOct').textContent=''; $('tHz').textContent='– Hz'; $('tCents').textContent='±0 c'; $('tCents').style.color=''; $('gNeedle').setAttribute('stroke','var(--ink-3)');
-    setTunerStatus('wait'); needleC *= 0.85;
+    { const listening = tunerOnly || (session && !session.demo); const g = (session && !session.demo) ? S.gate : Math.min(S.gate, TUNER_GATE); setTunerStatus(!listening ? 'off' : (fr.r < g && fr.r > g/3) ? 'quiet' : 'wait'); } needleC *= 0.85;
   }
   { const mm = $('mmNeedle'); if (mm) { mm.style.left = (50 + clamp(needleC, -50, 50)) + '%'; mm.style.background = $('gNeedle').getAttribute('stroke'); } }
   const [x,y] = gaugePoint(needleC, 92); $('gNeedle').setAttribute('x2', x.toFixed(1)); $('gNeedle').setAttribute('y2', y.toFixed(1));
   const db = 20*Math.log10(Math.max(fr.r, 1e-5));
-  $('tLevel').textContent = fr.r > S.gate ? `입력 ${db.toFixed(0)} dB` : '입력 작음';
+  $('tLevel').textContent = (fr.f > 0 || fr.r > S.gate) ? `입력 ${db.toFixed(0)} dB` : '입력 작음';
   if (target != null) { const w = target - S.transpose; $('tTarget').innerHTML = `악보 음: <b>${midiName(w)}</b> <span style="color:var(--ink-3)">(${SOLFA[((w%12)+12)%12]})</span>`; }
   else if (mode==='score') $('tTarget').innerHTML = '악보 음: <b>–</b>';
 }
@@ -1877,7 +1903,9 @@ function loop(){
   const outLat = (ctx.outputLatency || 0) + (ctx.baseLatency || 0);
   const s = session;
   let fr = null;
-  if (analyser) { analyser.getFloatTimeDomainData(buf); fr = liveProc(buf, tEnd, sr, S.gate, (s && !s.demo) ? s : null); }
+  // the plain tuner listens to quieter sound (phone mics read low); practice analysis keeps the sensitivity setting for note counting
+  const gateNow = (s && !s.demo) ? S.gate : Math.min(S.gate, TUNER_GATE);
+  if (analyser) { analyser.getFloatTimeDomainData(buf); fr = liveProc(buf, tEnd, sr, gateNow, (s && !s.demo) ? s : null); }
   let target = null;
   const tA = tEnd - outLat;
   if (metro.on && !(s && (s.mode === 'score' || s.demo))) {
@@ -2594,6 +2622,10 @@ function markSub(){
   document.querySelectorAll('#rhythmGrid button').forEach(b => { const on = b.dataset.r === r.id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   if ($('nsSub')) $('nsSub').value = r.id;
 }
+function initTapTempo(){
+  const taps = []; $('tapBtn').onclick = () => { const t = performance.now(); if (taps.length && t - taps[taps.length-1] > 2000) taps.length = 0; taps.push(t); if (taps.length > 6) taps.shift();
+    if (taps.length >= 3) { const iv = []; for (let k = 1; k < taps.length; k++) iv.push(taps[k] - taps[k-1]); setBpm(60000 / median(iv)); } };
+}
 function initSubButtons(){
   const btn = $('rhythmBtn'), pop = $('rhythmPop'), back = $('rhythmBack');
   $('rhythmGrid').innerHTML = RHYTHMS.map(r => `<button type="button" data-r="${r.id}">${rhythmSvg(r)}<small>${r.name}</small></button>`).join('');
@@ -2624,7 +2656,7 @@ function initPhoneLayout(){
 }
 async function boot(){
   if (window.claude) document.body.classList.add('nomic');
-  bindSettings(); initSettingsPopover(); initScoreMenu(); initNotePad(); initSubButtons(); initPhoneLayout(); drawGaugeTicks(); initSongs();
+  bindSettings(); initSettingsPopover(); initScoreMenu(); initNotePad(); initSubButtons(); initTapTempo(); initPhoneLayout(); drawGaugeTicks(); initSongs();
   try { pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([$('pdfWorkerSrc').textContent], { type:'text/javascript' })); } catch(e) {}
   initOSMD();
   loadNoScore();
