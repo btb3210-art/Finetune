@@ -64,9 +64,14 @@ def scale_notes(root, octv, letters_acc, n=8):
 SCALES = {
  'C':['C','D','E','F','G','A','B'], 'F':['F','G','A','Bb','C','D','E'], 'G':['G','A','B','C','D','E','F#'],
  'Bb':['Bb','C','D','Eb','F','G','A'], 'D':['D','E','F#','G','A','B','C#'], 'Eb':['Eb','F','G','Ab','Bb','C','D'],
- 'Ab':['Ab','Bb','C','Db','Eb','F','G'] }
-FIFTHS = {'C':0,'F':-1,'G':1,'Bb':-2,'D':2,'Eb':-3,'Ab':-4}
-KEYKO = {'C':'다장조','F':'바장조','G':'사장조','Bb':'내림나장조','D':'라장조','Eb':'내림마장조','Ab':'내림가장조'}
+ 'Ab':['Ab','Bb','C','Db','Eb','F','G'], 'A':['A','B','C#','D','E','F#','G#'], 'E':['E','F#','G#','A','B','C#','D#'],
+ 'Db':['Db','Eb','F','Gb','Ab','Bb','C'],
+ # harmonic minor (raised 7th)
+ 'Am':['A','B','C','D','E','F','G#'], 'Dm':['D','E','F','G','A','Bb','C#'], 'Em':['E','F#','G','A','B','C','D#'],
+ 'Gm':['G','A','Bb','C','D','Eb','F#'], 'Cm':['C','D','Eb','F','G','Ab','B'], 'Fm':['F','G','Ab','Bb','C','Db','E'] }
+FIFTHS = {'C':0,'F':-1,'G':1,'Bb':-2,'D':2,'Eb':-3,'Ab':-4,'A':3,'E':4,'Db':-5,'Am':0,'Dm':-1,'Em':1,'Gm':-2,'Cm':-3,'Fm':-4}
+KEYKO = {'C':'다장조','F':'바장조','G':'사장조','Bb':'내림나장조','D':'라장조','Eb':'내림마장조','Ab':'내림가장조','A':'가장조','E':'마장조','Db':'내림라장조',
+         'Am':'가단조','Dm':'라단조','Em':'마단조','Gm':'사단조','Cm':'다단조','Fm':'바단조'}
 
 def longtone(notes, words=None):
     ms = []
@@ -95,6 +100,11 @@ def arps(keys):
     for k, o in keys:
         s = scale_notes(k, o, SCALES[k])
         ms += [{'n': f'{s[0]}:q {s[2]}:q {s[4]}:q {s[7]}:q', 'key': FIFTHS[k], 'words': KEYKO[k]}, f'{s[4]}:q {s[2]}:q {s[0]}:h', f'{s[0]}:q {s[2]}:q {s[4]}:q {s[7]}:q', f'{s[7]}:q {s[4]}:q {s[2]}:q {s[0]}:q', f'{s[0]}:w', 'r:w']
+    return ms
+def dyn_longtone(notes):
+    ms = []
+    for n in notes:
+        ms += [{'n': f'{n}:w~', 'words': 'p → f'}, {'n': f'{n}:w', 'words': 'f → p'}, 'r:w']
     return ms
 def tonguing(notes):
     ms = []
@@ -178,6 +188,16 @@ add('tb-grace','trombone','쉬운 곡','초급','어메이징 그레이스 (트�
     '미국 찬송가 선율(1829). 3/4박자, 못갖춘마디로 시작해요.', key=-2, time=(3,4), tempo=80, pickup=True, sub='전래 선율 (New Britain)')
 
 
+# ---------- more scales: written separately (key changes inside the piece) ----------
+add('tp-scale2','trumpet','스케일','중급','트럼펫 장음계 3개 더 (가·내림가·마장조)',
+    scales([('A',3),('Ab',3),('E',4)]), '샵·플랫이 많은 조. 손가락(밸브)을 미리 생각하고 천천히.', tempo=76)
+add('tp-minor','trumpet','스케일','중급','트럼펫 단음계 4개 (화성 단음계)',
+    scales([('Am',3),('Dm',4),('Em',4),('Gm',3)]), '가·라·마·사단조. 7번째 음이 반음 올라가요(♯). 그 음의 음정을 튜너로 꼭 확인.', tempo=76)
+add('tb-scale2','trombone','스케일','중급','트롬본 장음계 3개 더 (라·내림라·가장조)',
+    scales([('D',3),('Db',3),('A',2)]), '샵·플랫이 많은 조. 포지션을 미리 생각하고 천천히.', key=2, tempo=76)
+add('tb-minor','trombone','스케일','중급','트롬본 단음계 4개 (화성 단음계)',
+    scales([('Gm',2),('Cm',3),('Dm',3),('Fm',2)]), '사·다·라·바단조. 7번째 음이 반음 올라가요. 그 음의 포지션과 음정을 꼭 확인.', key=-2, tempo=76)
+
 # ---------------- more public-domain melodies: written once for B♭ trumpet, trombone version derived (same concert key) ----------------
 NAT = {'C':0,'D':2,'E':4,'F':5,'G':7,'A':9,'B':11}
 def tr_pitch(p, oct_shift):
@@ -243,6 +263,49 @@ pair('largo','클래식 주제','초중급','라르고 주제 (신세계 교향�
   ['E4:q. G4:e G4:h','E4:q. D4:e C4:h','D4:q E4:q G4:q E4:q','D4:w','E4:q. G4:e G4:h','E4:q. D4:e C4:h','D4:q E4:q D4:q C4:q','C4:w'],
   '아주 느리게. 한 호흡에 2마디씩 노래하듯.', tempo=60, sub='A. 드보르작 (1841–1904)')
 
+# ---------- more original exercises for brass (trumpet written once, trombone derived) ----------
+pair('long3','롱톤','중급','롱톤 3 · 크레셴도·디미누엔도',
+  dyn_longtone(['C4','E4','G4','C5','G4','E4','C4']),
+  '작게 시작해 2마디 동안 점점 크게, 다시 2마디 동안 점점 작게. 소리가 커지고 작아져도 튜너 바늘은 가운데에 있어야 해요.', tempo=60)
+pair('int45','음정','중급','4도·5도 음정',
+  [{'n':'C4:q F4:q D4:q G4:q','words':'4도'},'E4:q A4:q F4:q B4:q','G4:q C5:q A4:q D5:q','E4:q A4:q D4:q G4:q','C4:w',
+   {'n':'C4:q G4:q D4:q A4:q','words':'5도'},'E4:q B4:q F4:q C5:q','C5:q F4:q B4:q E4:q','A4:q D4:q G4:q C4:q','C4:w'],
+  '넓게 건너뛰는 음을 미리 귀로 떠올린 뒤 내기. 첫 소리가 바로 맞는지 튜너로 확인하세요.', tempo=72)
+pair('rhythm1','리듬','초급','리듬 연습 1 · 점음표와 쉼표',
+  ['C4:q. D4:e E4:q. F4:e','G4:h r:h','G4:q. F4:e E4:q. D4:e','C4:h r:h','C4:e C4:e D4:q E4:e E4:e F4:q','G4:q r:q G4:q r:q','G4:e F4:e E4:e D4:e C4:q r:q','C4:w'],
+  '점4분음표는 길게, 뒤의 8분음표는 짧게. 쉼표에서도 박을 세며 메트로놈에 맞추기.', tempo=80)
+pair('rhythm2','리듬','중급','리듬 연습 2 · 당김음',
+  ['C4:e E4:q E4:e G4:h','G4:e F4:q F4:e E4:h','E4:e D4:q D4:e C4:h','r:e C4:q C4:e D4:e E4:q.','C4:e E4:q E4:e G4:h','G4:e F4:q F4:e E4:h','D4:e E4:q D4:e C4:h','C4:w'],
+  '박과 박 사이에서 시작하는 음(당김음)을 또렷하게. 메트로놈의 쪼개기(8분음표)를 켜면 쉬워요.', tempo=72)
+pair('artic','아티큘레이션','초중급','슬러와 텅잉 번갈아',
+  ['C4:q( D4:q E4:q F4:q)','G4:q F4:q E4:q D4:q','C4:e( D4:e) E4:e( F4:e) G4:e( A4:e) G4:q','F4:e E4:e D4:e E4:e C4:h','E4:q( F4:q G4:q A4:q)','B4:q A4:q G4:q F4:q','E4:e( F4:e) G4:e( A4:e) B4:e( C5:e) B4:q','C5:w'],
+  '곡선(슬러)이 있는 음은 혀를 쓰지 않고 이어서, 없는 음은 하나씩 혀로 끊어서.', tempo=80)
+FLEX = [{'n':'C4:e( G4:e C5:e G4:e C4:e G4:e C5:e G4:e)','words':'0'},'C4:w',{'n':'B3:e( F#4:e B4:e F#4:e B3:e F#4:e B4:e F#4:e)','words':'2'},'B3:w',
+   {'n':'Bb3:e( F4:e Bb4:e F4:e Bb3:e F4:e Bb4:e F4:e)','words':'1'},'Bb3:w',{'n':'A3:e( E4:e A4:e E4:e A3:e E4:e A4:e E4:e)','words':'1-2'},'A3:w']
+add('tp-flex','trumpet','립 슬러','중급','트럼펫 립 슬러 3 · 빠른 오르내림', FLEX,
+  '립 슬러 2를 8분음표로 빠르게. 위에 적힌 밸브를 누른 채 바람 속도만 바꾸기.', tempo=66)
+add('tb-flex','trombone','립 슬러','중급','트롬본 립 슬러 3 · 빠른 오르내림',
+  [dict(m, words={'0':'1포지션','2':'2포지션','1':'3포지션','1-2':'4포지션'}[m['words']]) if m.get('words') else m for m in to_trombone(FLEX)],
+  '립 슬러 2를 8분음표로 빠르게. 위에 적힌 포지션에 슬라이드를 고정하고 바람 속도만 바꾸기.', key=-2, tempo=66)
+pair('butterfly','쉬운 곡','초급','나비야 (Lightly Row)',
+  ['G4:q E4:q E4:h','F4:q D4:q D4:h','C4:q D4:q E4:q F4:q','G4:q G4:q G4:h','G4:q E4:q E4:h','F4:q D4:q D4:h','C4:q E4:q G4:q G4:q','E4:q E4:q E4:h',
+   'D4:q D4:q D4:q D4:q','D4:q E4:q F4:h','E4:q E4:q E4:q E4:q','E4:q F4:q G4:h','G4:q E4:q E4:h','F4:q D4:q D4:h','C4:q E4:q G4:q G4:q','C4:w'],
+  '다섯 음(도~솔)만 쓰는 첫 곡. 같은 음이 이어질 때 혀로 가볍게 끊어 주세요.', tempo=96, sub='독일 민요')
+pair('hotcross','쉬운 곡','초급','핫 크로스 번',
+  ['E4:q D4:q C4:h','E4:q D4:q C4:h','C4:e C4:e C4:e C4:e D4:e D4:e D4:e D4:e','E4:q D4:q C4:h'],
+  '세 음으로 된 아주 짧은 곡. 8분음표는 혀를 짧고 가볍게.', tempo=88, sub='영국 전래 동요')
+pair('clair','쉬운 곡','초급','달빛 아래서 (Au clair de la lune)',
+  ['C4:q C4:q C4:q D4:q','E4:h D4:h','C4:q E4:q D4:q D4:q','C4:w','C4:q C4:q C4:q D4:q','E4:h D4:h','C4:q E4:q D4:q D4:q','C4:w',
+   'D4:q D4:q D4:q D4:q','A3:h A3:h','D4:q C4:q B3:q A3:q','G3:w','C4:q C4:q C4:q D4:q','E4:h D4:h','C4:q E4:q D4:q D4:q','C4:w'],
+  '가운데 부분에서 낮은 음으로 내려갈 때 소리가 작아지지 않게.', tempo=92, sub='프랑스 민요 (18세기)')
+pair('yankee','쉬운 곡','초급','양키 두들',
+  ['C4:q C4:q D4:q E4:q','C4:q E4:q D4:q G3:q','C4:q C4:q D4:q E4:q','C4:h B3:h','C4:q C4:q D4:q E4:q','F4:q E4:q D4:q C4:q','B3:q G3:q A3:q B3:q','C4:h C4:h'],
+  '빠르고 경쾌하게. 4분음표를 모두 같은 길이로.', tempo=112, sub='미국 민요 (18세기)')
+pair('saints','쉬운 곡','초중급','성자의 행진',
+  ['r:q C4:q E4:q F4:q','G4:w','r:q C4:q E4:q F4:q','G4:w','r:q C4:q E4:q F4:q','G4:h E4:h','C4:h E4:h','D4:w',
+   'r:q E4:q E4:q D4:q','C4:h. C4:q','E4:h G4:h','G4:q F4:h.','r:q E4:q F4:q G4:q','E4:h C4:h','D4:h D4:h','C4:w'],
+  '쉼표 다음 박에서 들어가는 연습. 긴 음(온음표)은 4박 끝까지.', tempo=104, sub='미국 흑인 영가')
+
 # ---------------- strings: written for violin, viola = a fifth lower, cello = an octave below viola ----------------
 def tr_gen(p, letters, semis):
     m = re.match(r'^([A-G])(#|b)?(\d)$', p); L, acc, o = m.group(1), m.group(2), int(m.group(3))
@@ -263,7 +326,7 @@ SPFX = {'violin':'vn','viola':'va','cello':'vc'}
 def strings(pid, cat, level, name, vn_measures, desc, key, **kw):
     for inst, letters, semis, dk in (('violin',0,0,0), ('viola',-4,-7,-1), ('cello',-11,-19,-1)):
         ms = vn_measures if inst == 'violin' else tr_meas(vn_measures, letters, semis)
-        add(f'{SPFX[inst]}-{pid}', inst, cat, level, name.replace('{i}', SNAME[inst]), ms, desc, key=key+(0 if pid == 'open' else dk), **kw)
+        add(f'{SPFX[inst]}-{pid}', inst, cat, level, name.replace('{i}', SNAME[inst]), ms, desc, key=key+(0 if pid in ('open','bow1','cross') else dk), **kw)
 
 strings('open','개방현','초급','{i} 개방현 롱톤',
   [{'n':'G3:w','words':'4번 줄'},'G3:w',{'n':'D4:w','words':'3번 줄'},'D4:w',{'n':'A4:w','words':'2번 줄'},'A4:w',{'n':'E5:w','words':'1번 줄'},'E5:w','A4:w','D4:w','G3:w~','G3:w'],
@@ -290,11 +353,41 @@ for pid, cat, lvl, nm, src_id, desc, kw in [
     ('silent','캐럴','초중급','고요한 밤 거룩한 밤 ({i})','tp-silent','6/8박자. 긴 음에서 음정이 처지지 않게.', dict(tempo=84, time=(6,8), sub='F. X. 그루버 (1818)')),
     ('minuet','클래식 주제','중급','미뉴에트 G장조 ({i})','tp-minuet','C. 페촐트 작. 8분음표를 고른 활로.', dict(tempo=100, time=(3,4), sub='C. 페촐트 (1677–1733)')),
     ('canon','클래식 주제','중급','캐논 주제 ({i})','tp-canon','앞은 긴 음으로 음정, 뒤는 손가락 이동 연습.', dict(tempo=72, sub='J. 파헬벨 (1653–1706)')),
+    ('hotcross','쉬운 곡','초급','핫 크로스 번 ({i})','tp-hotcross','세 음 곡. 8분음표는 활을 짧게.', dict(tempo=88, sub='영국 전래 동요')),
+    ('mary','쉬운 곡','초급','메리의 어린 양 ({i})','tp-mary','세 음으로 시작하는 첫 곡. 활을 고르게.', dict(tempo=96, sub='미국 동요 (1830)')),
+    ('butterfly','쉬운 곡','초급','나비야 (Lightly Row) ({i})','tp-butterfly','한 줄 안에서 손가락 네 개를 모두 쓰는 곡.', dict(tempo=96, sub='독일 민요')),
+    ('jacques','쉬운 곡','초급','프레르 자크 ({i})','tp-jacques','두 명이 2마디 간격으로 들어가면 돌림노래.', dict(tempo=100, sub='프랑스 민요')),
+    ('clair','쉬운 곡','초급','달빛 아래서 ({i})','tp-clair','낮은 줄로 넘어가는 부분에서 음정 확인.', dict(tempo=92, sub='프랑스 민요 (18세기)')),
+    ('saints','쉬운 곡','초중급','성자의 행진 ({i})','tp-saints','쉼표 다음 박에서 활을 시작하는 연습.', dict(tempo=104, sub='미국 흑인 영가')),
+    ('jingle','캐럴','초급','징글벨 (후렴) ({i})','tp-jingle','같은 음을 짧은 활로 반복.', dict(tempo=120, sub='J. 피어폰트 (1857)')),
+    ('largo','클래식 주제','초중급','라르고 주제 (신세계 교향곡) ({i})','tp-largo','아주 느리게, 긴 활로 노래하듯.', dict(tempo=60, sub='A. 드보르작 (1841–1904)')),
+    ('greensleeves','클래식 주제','중급','그린슬리브스 ({i})','tp-greensleeves','단조 3/4박자. 올림표(♯) 음의 자리를 정확히.', dict(tempo=108, time=(3,4), sub='영국 전래 선율 (16세기)')),
 ]:
     src = SRC[src_id]
     shift = (0,0,0) if pid == 'minuet' else (1,2,2)      # trumpet C major -> violin D major (minuet stays in G)
     vn = tr_meas(src['m'], shift[0], shift[1]) if shift[0] else src['m']
     strings(pid, cat, lvl, nm, vn, desc, key=src['key'] + shift[2], pickup=src.get('pickup', False), **kw)
+
+# ---------- more string exercises (violin written, viola/cello derived) ----------
+strings('bow1','활 쓰기','초급','{i} 개방현 리듬 활쓰기',
+  [{'n':'D4:q D4:q D4:q D4:q','words':'4분음표'},{'n':'D4:e D4:e D4:e D4:e D4:e D4:e D4:e D4:e','words':'8분음표'},{'n':'D4:s D4:s D4:s D4:s D4:s D4:s D4:s D4:s D4:h','words':'16분음표'},
+   'A4:q A4:q A4:q A4:q','A4:e A4:e A4:e A4:e A4:e A4:e A4:e A4:e','A4:s A4:s A4:s A4:s A4:s A4:s A4:s A4:s A4:h',
+   'G3:q G3:q G3:q G3:q','G3:e G3:e G3:e G3:e G3:e G3:e G3:e G3:e','G3:s G3:s G3:s G3:s G3:s G3:s G3:s G3:s G3:h',
+   'E5:q E5:q E5:q E5:q','E5:e E5:e E5:e E5:e E5:e E5:e E5:e E5:e','E5:s E5:s E5:s E5:s E5:s E5:s E5:s E5:s E5:h','D4:w'],
+  '왼손은 쉬고 오른손(활)만. 음이 짧아질수록 활을 조금만, 활 가운데에서.', key=0, tempo=72)
+strings('cross','줄 넘기기','초중급','{i} 줄 넘기기 (개방현)',
+  [{'n':'G3:e D4:e G3:e D4:e G3:e D4:e G3:e D4:e','words':'4·3번 줄'},'G3:e D4:e G3:e D4:e D4:h',{'n':'D4:e A4:e D4:e A4:e D4:e A4:e D4:e A4:e','words':'3·2번 줄'},'D4:e A4:e D4:e A4:e A4:h',
+   {'n':'A4:e E5:e A4:e E5:e A4:e E5:e A4:e E5:e','words':'2·1번 줄'},'A4:e E5:e A4:e E5:e E5:h',{'n':'G3:e( D4:e) G3:e( D4:e) D4:e( A4:e) D4:e( A4:e)','words':'두 음씩 이어서'},'A4:e( E5:e) A4:e( E5:e) A4:h','G3:w'],
+  '팔꿈치 높이로 줄을 바꾸고, 손목은 부드럽게. 곡선(슬러)이 있는 두 음은 한 활에.', key=0, tempo=72)
+strings('scaleG','스케일','초급','{i} 사장조 한 옥타브 (낮은 음역)',
+  ['G3:h A3:h','B3:h C4:h','D4:h E4:h','F#4:h G4:h','G4:h F#4:h','E4:h D4:h','C4:h B3:h','A3:h G3:h','G3:q A3:q B3:q C4:q','D4:q E4:q F#4:q G4:q','G4:q F#4:q E4:q D4:q','C4:q B3:q A3:q G3:q','G3:w'],
+  '가장 낮은 개방현에서 시작하는 음계. 반음 자리(3–4음, 7–8음)에서 손가락을 붙여 짚기.', key=1, tempo=72)
+strings('scaleA','스케일','초중급','{i} 가장조 한 옥타브 (높은 음역)',
+  ['A4:q B4:q C#5:q D5:q','E5:q F#5:q G#5:q A5:q','A5:q G#5:q F#5:q E5:q','D5:q C#5:q B4:q A4:q','A4:e B4:e C#5:e D5:e E5:e F#5:e G#5:e A5:e','A5:e G#5:e F#5:e E5:e D5:e C#5:e B4:e A4:e','A4:w'],
+  '높은 두 줄에서 하는 음계. 8분음표에서도 손가락을 미리 내려놓기.', key=3, tempo=72)
+strings('minor','스케일','중급','{i} 단음계 (화성 단음계)',
+  ['D4:h E4:h','F4:h G4:h','A4:h Bb4:h','C#5:h D5:h','D5:h C#5:h','Bb4:h A4:h','G4:h F4:h','E4:h D4:h','D4:q E4:q F4:q G4:q','A4:q Bb4:q C#5:q D5:q','D5:q C#5:q Bb4:q A4:q','G4:q F4:q E4:q D4:q','D4:w'],
+  '단조 음계는 손가락 사이가 장조와 달라요. 6–7음 사이가 넓게 벌어지니 튜너로 확인.', key=-1, tempo=66)
 
 for p in pieces:
     if p['inst'] == 'trumpet' and p['cat'] in ('곡',) : pass

@@ -577,7 +577,7 @@ function renderSongs(){
   if ($('tabMine')) { $('tabMine').classList.toggle('on', tabMine); $('tabBuiltin').classList.toggle('on', !tabMine); $('mineBox').hidden = !tabMine; $('builtinBox').hidden = tabMine; }
   if ($('builtinList')) {
     const q0 = ($('songSearch') && $('songSearch').value.trim().toLowerCase()) || '';
-    const cats = ['개방현','롱톤','립 슬러','텅잉','스케일','아르페지오','음정','반음계','쉬운 곡','캐럴','클래식 주제'];
+    const cats = ['개방현','활 쓰기','줄 넘기기','롱톤','립 슬러','텅잉','아티큘레이션','리듬','스케일','아르페지오','음정','반음계','쉬운 곡','캐럴','클래식 주제'];
     const list = builtins().filter(p => (builtinInst === 'all' || p.inst === builtinInst) && (!q0 || (p.title + p.cat).toLowerCase().includes(q0)));
     $('builtinList').innerHTML = cats.map(c => { const xs = list.filter(p => p.cat === c); return xs.length ? `<div class="bi-cat">${c}</div>` + xs.map(builtinCard).join('') : ''; }).join('') || '<p class="msg">찾는 연습곡이 없어요.</p>';
     document.querySelectorAll('[data-bi-inst]').forEach(b => b.classList.toggle('on', b.dataset.biInst === builtinInst));
@@ -638,7 +638,7 @@ function showPicker(){
     <p class="ns-help">악보를 열면 튜너를 함께 보면서 연습할 수 있어요. 다 하면 [✕ 악보 닫기]를 누르세요.</p>
     <div class="pick-btns"><label class="btn" for="fileIn">악보 파일 열기</label><button class="btn" type="button" id="pickSample">샘플 악보</button></div>
     <div class="ns-shelf">
-      <div class="ns-bi"><b>기본 연습곡</b>${Object.entries(BI_INST).map(([k, l]) => `<button class="btn sm" type="button" data-shelf-bi="${k}">${l} ${builtins().filter(p => p.inst === k).length}곡</button>`).join('')}<span class="msg">롱톤 · 개방현 · 스케일 · 음정 · 쉬운 곡 · 캐럴 · 클래식</span></div>
+      <div class="ns-bi"><b>기본 연습곡</b>${Object.entries(BI_INST).map(([k, l]) => `<button class="btn sm" type="button" data-shelf-bi="${k}">${l} ${builtins().filter(p => p.inst === k).length}곡</button>`).join('')}<span class="msg">롱톤 · 립 슬러 · 리듬 · 활 쓰기 · 줄 넘기기 · 스케일 · 음정 · 쉬운 곡 · 캐럴 · 클래식</span></div>
       <div class="ns-sh"><b>내 곡에서 꺼내 연습하기</b><span style="flex:1"></span><label class="btn sm" for="fileIn">+ 곡 추가</label><button class="btn sm" type="button" onclick="document.getElementById('songsBtn').click()">모두 보기</button></div>
       <div class="shelf" id="shelfList"></div>
     </div>
