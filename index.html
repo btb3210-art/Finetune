@@ -1333,7 +1333,7 @@ function setModeUI(){
 }
 
 /* ---------------- file loading ---------------- */
-$('fileIn').addEventListener('change', async (ev) => {
+$('fileIn').addEventListener('change', async (ev) => { fromDrawer = null;
   const f = ev.target.files[0]; if (!f) return; ev.target.value = '';
   closeDrawer(); await openFileAsSong(f);
 });
@@ -1496,9 +1496,19 @@ function renderSongs(){
 function openDrawer(tab, inst){ if (tab) drawerTab = tab; if (inst) builtinInst = inst; return openDrawer0(); }
 function openDrawer0(){ $('songDrawer').hidden = false; renderSongs(); setTimeout(() => $('songSearch').focus(), 50); }
 function closeDrawer(){ if ($('songDrawer')) $('songDrawer').hidden = true; }
+let fromDrawer = null;   // the song list a score was opened from, so [악보 닫기] can show it again
+function noteDrawer(el){
+  const inDrawer = el.closest('#songDrawer'); const box = inDrawer && inDrawer.querySelector('.drawer-box');
+  fromDrawer = inDrawer ? { tab: drawerTab, inst: builtinInst, scroll: box ? box.scrollTop : 0 } : null;
+}
+function reopenDrawer(){
+  const f = fromDrawer; if (!f) return;
+  drawerTab = f.tab; builtinInst = f.inst; $('songDrawer').hidden = false; renderSongs();
+  const box = $('songDrawer').querySelector('.drawer-box'); requestAnimationFrame(() => { if (box) box.scrollTop = f.scroll; });
+}
 document.addEventListener('click', async (ev) => {
-  const o = ev.target.closest('[data-open-song]'); if (o) { openSong(o.dataset.openSong); return; }
-  const bi = ev.target.closest('[data-open-bi]'); if (bi) { openBuiltin(bi.dataset.openBi); return; }
+  const o = ev.target.closest('[data-open-song]'); if (o) { noteDrawer(o); openSong(o.dataset.openSong); return; }
+  const bi = ev.target.closest('[data-open-bi]'); if (bi) { noteDrawer(bi); openBuiltin(bi.dataset.openBi); return; }
   const bt = ev.target.closest('[data-bi-inst]'); if (bt) { builtinInst = bt.dataset.biInst; renderSongs(); return; }
   const sb = ev.target.closest('[data-shelf-bi]'); if (sb) { openDrawer('builtin', sb.dataset.shelfBi); return; }
   const d = ev.target.closest('[data-del-song]');
@@ -1561,14 +1571,15 @@ $('tabTuner').onclick = () => { if (!noScore) goTuner(); };
 $('tabScore').onclick = () => goScore();
 $('closeScore').onclick = () => {
   lastScore = null;
-  if (screenBefore === 'tuner') { curSongId = null; curBuiltin = null; loadNoScore(); renderSongs(); flash('악보를 닫았어요.'); }
-  else { showPicker(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  if (screenBefore === 'tuner') { curSongId = null; curBuiltin = null; loadNoScore(); renderSongs(); }
+  else { showPicker(); window.scrollTo({ top: 0 }); }
+  if (fromDrawer) reopenDrawer(); else if (screenBefore === 'tuner') flash('악보를 닫았어요.');
 };
 $('songsBtn').onclick = () => openDrawer();
 $('tabMine').onclick = () => { drawerTab = 'mine'; renderSongs(); }; $('tabBuiltin').onclick = () => { drawerTab = 'builtin'; renderSongs(); }; $('songClose').onclick = closeDrawer; $('songSearch').addEventListener('input', renderSongs);
 $('songDrawer').addEventListener('click', (ev) => { if (ev.target === $('songDrawer')) closeDrawer(); });
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeDrawer(); });
-$('sampleBtn').onclick = async () => { curSongId = null; curBuiltin = null; stopAll(false); $('report').hidden = true; lastSession=null; S.transpose = 0; $('transpose').value = 0; saveSettings(); await loadMusicXML(SAMPLE_XML, '샘플 에튀드'); };
+$('sampleBtn').onclick = async () => { fromDrawer = null; curSongId = null; curBuiltin = null; stopAll(false); $('report').hidden = true; lastSession=null; S.transpose = 0; $('transpose').value = 0; saveSettings(); await loadMusicXML(SAMPLE_XML, '샘플 에튀드'); };
 
 /* ---------------- tuner UI ---------------- */
 const G = { cx:130, cy:110, r:92 };
