@@ -596,6 +596,47 @@ body.ns-mode .stage > .paper,body.ns-mode #history,body.ns-mode #demoGroup{displ
 body.ns-mode .stage{grid-template-columns:minmax(0,1fr)!important}
 body.ns-mode .side{width:100%;max-width:980px;margin-inline:auto}
 body.ns-mode .foot{display:none}
+/* score size buttons */
+.zoom-ctl{display:inline-flex;align-items:center;gap:4px;order:8;margin-left:auto}
+.zoom-ctl b{min-width:44px;text-align:center;font-size:13px;color:#1f2a3a}
+.zoom-ctl .btn,.paper-head .close-score{background:#fff;color:#1f2a3a;border-color:#c9d1dc}
+.zoom-ctl .btn{min-width:34px;font-size:16px;font-weight:700;padding:2px 8px}
+.zoom-ctl + .close-score{margin-left:0}
+.paper-head .note-hint{order:10;margin-left:0!important}
+body.ns-mode .zoom-ctl,body.pick-mode .zoom-ctl{display:none}
+#pdfView canvas,#pdfView img{width:calc(100% * var(--pz,1));max-width:none}
+#pdfView{align-items:flex-start}
+/* tablets, score open: the score takes the full width; tuner and beat sit in one slim bar above it */
+@media (min-width:701px) and (max-width:1199px){
+  body:not(.ns-mode):not(.pick-mode) .stage{grid-template-columns:minmax(0,1fr)}
+  body:not(.ns-mode):not(.pick-mode) .side{order:-1;position:sticky;top:0;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;
+    background:var(--bg);padding-block:6px;align-items:stretch}
+  body:not(.ns-mode):not(.pick-mode) .side .card{padding:8px 14px}
+  body:not(.ns-mode):not(.pick-mode) .side .card h3,
+  body:not(.ns-mode):not(.pick-mode) .side .card:nth-child(3),
+  body:not(.ns-mode):not(.pick-mode) .side #gauge,
+  body:not(.ns-mode):not(.pick-mode) .side .tpad,
+  body:not(.ns-mode):not(.pick-mode) .side #tLevel{display:none}
+  body:not(.ns-mode):not(.pick-mode) .side .card.tuner{grid-column:auto;display:grid;align-items:center;gap:2px 14px;
+    grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"note cents meter target" "note status status hz"}
+  body:not(.ns-mode):not(.pick-mode) .side .tuner-note{grid-area:note;min-width:70px}
+  body:not(.ns-mode):not(.pick-mode) .side .tuner-note .big{font-size:40px}
+  body:not(.ns-mode):not(.pick-mode) .side .tuner-note .oct{font-size:16px}
+  body:not(.ns-mode):not(.pick-mode) .side .cents-read{grid-area:cents;font-size:18px;min-width:64px}
+  body:not(.ns-mode):not(.pick-mode) .side .tuner-target{grid-area:target;font-size:13px;min-height:0;text-align:right;white-space:nowrap}
+  body:not(.ns-mode):not(.pick-mode) .side .tuner-status{grid-area:status;text-align:left;font-size:13px;min-height:0;margin:0}
+  body:not(.ns-mode):not(.pick-mode) .side .tuner-meta{display:contents}
+  body:not(.ns-mode):not(.pick-mode) .side #tHz{grid-area:hz;text-align:right;font-size:12px;color:var(--ink-3)}
+  body:not(.ns-mode):not(.pick-mode) .side .mini-meter{grid-area:meter;display:block;position:relative;height:14px;border-radius:7px;background:var(--surface-2);overflow:hidden}
+  body:not(.ns-mode):not(.pick-mode) .side .mini-meter .mm-tol{position:absolute;top:0;bottom:0;left:calc(50% - var(--tol, 20%) / 2);width:var(--tol,20%);background:var(--good);opacity:.3}
+  body:not(.ns-mode):not(.pick-mode) .side .mini-meter .mm-mid{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--ink-3)}
+  body:not(.ns-mode):not(.pick-mode) .side .mini-meter i{position:absolute;top:1px;bottom:1px;width:4px;margin-left:-2px;left:50%;border-radius:2px;background:var(--ink-3);transition:left .08s linear}
+  body:not(.ns-mode):not(.pick-mode) .side .card:nth-child(2){display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-width:120px}
+  body:not(.ns-mode):not(.pick-mode) .side .beats{gap:5px}
+  body:not(.ns-mode):not(.pick-mode) .side .beats i{width:14px;height:14px}
+  body:not(.ns-mode):not(.pick-mode) .side #posText{font-size:12px;margin-top:0!important}
+  body:not(.ns-mode):not(.pick-mode) .score-scroll{height:calc(100dvh - 150px);min-height:420px}
+}
 </style></head><body>
 <div class="wrap">
   <header class="appbar">
@@ -730,11 +771,12 @@ body.ns-mode .foot{display:none}
     <div class="paper">
       <div class="paper-head">
         <span class="mode" id="modeLabel">분석 모드 · MusicXML</span>
-        <button type="button" class="btn sm close-score" id="closeScore" hidden>✕ 악보 닫기</button>
         <span id="scoreInfo"></span>
         <a class="omr-link" id="omrLink" href="https://claude.ai/artifact/TuXUUgCZYA79qY67MGP9Vp" target="_blank" rel="noopener" hidden>예시 듣기·분석을 하려면 → 악보 인식기로 변환</a>
         <div class="legend" id="noteLegend" hidden>
           <span><i style="background:#1e8a4c"></i>정확</span><span><i style="background:#b86e00"></i>음정·박자 벗어남</span><span><i style="background:#c8323c"></i>틀린 음·놓침</span></div>
+        <span class="zoom-ctl" id="zoomCtl" role="group" aria-label="악보 크기"><button type="button" class="btn sm" id="zoomOut" aria-label="악보 작게">−</button><b class="num" id="zoomVal">100%</b><button type="button" class="btn sm" id="zoomIn" aria-label="악보 크게">+</button></span>
+        <button type="button" class="btn sm close-score" id="closeScore" hidden>✕ 악보 닫기</button>
         <span class="note-hint" id="noteHint">음표: 그 음 듣기 · 오선 빈 곳 세 번: 그 마디부터 예시 · 한 번: 정지</span>
       </div>
       <div class="score-scroll" id="scoreScroll">
@@ -916,7 +958,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>
 
 /* ---------------- settings ---------------- */
 const LS_SET = 'practice-coach-settings-v1', LS_HIST = 'practice-coach-history-v1';
-const S = { bpm:80, countIn:1, vol:1, a4:440, transpose:0, octFree:true, tolC:20, tolMs:60, gate:0.008, clickFilter:true, latency:0, freeMeter:'4/4', freeGrid:2, theme:'', toneVol:0.6, guide:false, toneInst:'piano', subdiv:1, refNote:69, clickSound:'wood', demoCountIn:0, nsAnalyze:false, glideFilter:true, stringMode:'auto' };
+const S = { bpm:80, countIn:1, vol:1, a4:440, transpose:0, octFree:true, tolC:20, tolMs:60, gate:0.008, clickFilter:true, latency:0, freeMeter:'4/4', freeGrid:2, theme:'', toneVol:0.6, guide:false, toneInst:'piano', subdiv:1, refNote:69, clickSound:'wood', demoCountIn:0, nsAnalyze:false, glideFilter:true, stringMode:'auto', zoom:1 };
 try { Object.assign(S, JSON.parse(localStorage.getItem(LS_SET) || '{}')); } catch(e) {}
 const saveSettings = () => { try { localStorage.setItem(LS_SET, JSON.stringify(S)); } catch(e) {} };
 
@@ -1123,12 +1165,14 @@ async function loadMusicXML(content, name){
   const t = osmd.Sheet.DefaultStartTempoInBpm; if (t && t>0 && name !== '__keep') setBpm(t);
   if (ins.length > 1) flash(`이 악보에는 파트가 ${ins.length}개 있어요. 위쪽 [파트]에서 연주할 파트를 고르세요. 지금은 '${(ins[partIdx].Name||'').trim()}' 파트예요.`);
 }
+let zoomBase = 1;
 async function applyPart(i, first){
   const ins = osmd.Sheet.Instruments; partIdx = i;
   if (ins.length > 1) ins.forEach((x, k) => { x.Visible = viewAll || (k === i); });
   try { osmd.EngravingRules.RenderPartNames = viewAll && ins.length > 1; } catch(e) {}
   const narrow = window.innerWidth < 700;
-  osmd.zoom = viewAll && ins.length > 1 ? (narrow ? 0.45 : 0.6) : (narrow ? 0.72 : 1);
+  zoomBase = viewAll && ins.length > 1 ? (narrow ? 0.45 : 0.6) : (narrow ? 0.72 : 1);
+  osmd.zoom = zoomBase * (S.zoom || 1);
   try { osmd.render(); } catch(e) { console.error(e); flash('악보를 그리지 못했어요.', true); return; }
   // transposition of this part (sounding = written + transpose)
   let tr = null;
@@ -2643,7 +2687,19 @@ const SAMPLE_XML = buildSampleXML();
 
 /* ---------------- boot ---------------- */
 let resizeT = null;
-window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (mode==='score' && osmd && osmd.Sheet && !session) { osmd.render(); osmd.cursor.show(); buildCursorTimes(); attachNoteHandlers(); addPracticeHotspots(); if (lastSession && lastSession.results && lastSession.mode==='score') colorNotes(lastSession.results); } }, 300); });
+function rerenderScore(){ if (mode==='score' && osmd && osmd.Sheet && !session) { osmd.zoom = zoomBase * (S.zoom || 1); osmd.render(); osmd.cursor.show(); buildCursorTimes(); attachNoteHandlers(); addPracticeHotspots(); if (lastSession && lastSession.results && lastSession.mode==='score') colorNotes(lastSession.results); } }
+const scheduleRerender = (ms) => { clearTimeout(resizeT); resizeT = setTimeout(rerenderScore, ms); };
+// re-draw whenever the score box changes width (rotating a tablet, tuner panel moving), so bars never run off the edge
+(() => { let lastW = 0; const box = $('scoreScroll'); if (!box || !window.ResizeObserver) { window.addEventListener('resize', () => scheduleRerender(300)); return; }
+  new ResizeObserver(() => { const w = box.clientWidth; if (Math.abs(w - lastW) < 4) return; lastW = w; if (w) scheduleRerender(250); }).observe(box); })();
+// score size: − / + in the score header (remembered on this device)
+const ZOOMS = [0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.25, 1.4, 1.6, 1.8];
+function showZoom(){ $('zoomVal').textContent = Math.round((S.zoom || 1) * 100) + '%'; document.documentElement.style.setProperty('--pz', S.zoom || 1); }
+function stepZoom(d){ if (session) { flash('연습 중에는 크기를 바꿀 수 없어요. 연습을 멈춘 뒤 바꿔 주세요.'); return; }
+  const cur = S.zoom || 1; let i = ZOOMS.findIndex(z => z >= cur - 0.001); if (i < 0) i = ZOOMS.length - 1;
+  i = Math.max(0, Math.min(ZOOMS.length - 1, (Math.abs(ZOOMS[i] - cur) < 0.001 ? i : (d > 0 ? i - 1 : i)) + d));
+  S.zoom = ZOOMS[i]; saveSettings(); showZoom(); scheduleRerender(60); }
+$('zoomOut').onclick = () => stepZoom(-1); $('zoomIn').onclick = () => stepZoom(1); showZoom();
 // a playing reference tone follows a new A4
 function refRetune(){ if ($('refA4')) $('refA4').textContent = S.a4; if (refOsc) { const f = S.a4*Math.pow(2, (S.refNote - 69)/12); refOsc.o.frequency.value = f; refOsc.o2.frequency.value = f; } }
 // settings popover: keep it inside the screen, close on outside tap or [완료]

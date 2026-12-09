@@ -12,7 +12,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>
 
 /* ---------------- settings ---------------- */
 const LS_SET = 'practice-coach-settings-v1', LS_HIST = 'practice-coach-history-v1';
-const S = { bpm:80, countIn:1, vol:1, a4:440, transpose:0, octFree:true, tolC:20, tolMs:60, gate:0.008, clickFilter:true, latency:0, freeMeter:'4/4', freeGrid:2, theme:'', toneVol:0.6, guide:false, toneInst:'piano', subdiv:1, refNote:69, clickSound:'wood', demoCountIn:0, nsAnalyze:false, glideFilter:true, stringMode:'auto' };
+const S = { bpm:80, countIn:1, vol:1, a4:440, transpose:0, octFree:true, tolC:20, tolMs:60, gate:0.008, clickFilter:true, latency:0, freeMeter:'4/4', freeGrid:2, theme:'', toneVol:0.6, guide:false, toneInst:'piano', subdiv:1, refNote:69, clickSound:'wood', demoCountIn:0, nsAnalyze:false, glideFilter:true, stringMode:'auto', zoom:1 };
 try { Object.assign(S, JSON.parse(localStorage.getItem(LS_SET) || '{}')); } catch(e) {}
 const saveSettings = () => { try { localStorage.setItem(LS_SET, JSON.stringify(S)); } catch(e) {} };
 
@@ -219,12 +219,14 @@ async function loadMusicXML(content, name){
   const t = osmd.Sheet.DefaultStartTempoInBpm; if (t && t>0 && name !== '__keep') setBpm(t);
   if (ins.length > 1) flash(`이 악보에는 파트가 ${ins.length}개 있어요. 위쪽 [파트]에서 연주할 파트를 고르세요. 지금은 '${(ins[partIdx].Name||'').trim()}' 파트예요.`);
 }
+let zoomBase = 1;
 async function applyPart(i, first){
   const ins = osmd.Sheet.Instruments; partIdx = i;
   if (ins.length > 1) ins.forEach((x, k) => { x.Visible = viewAll || (k === i); });
   try { osmd.EngravingRules.RenderPartNames = viewAll && ins.length > 1; } catch(e) {}
   const narrow = window.innerWidth < 700;
-  osmd.zoom = viewAll && ins.length > 1 ? (narrow ? 0.45 : 0.6) : (narrow ? 0.72 : 1);
+  zoomBase = viewAll && ins.length > 1 ? (narrow ? 0.45 : 0.6) : (narrow ? 0.72 : 1);
+  osmd.zoom = zoomBase * (S.zoom || 1);
   try { osmd.render(); } catch(e) { console.error(e); flash('악보를 그리지 못했어요.', true); return; }
   // transposition of this part (sounding = written + transpose)
   let tr = null;
@@ -1739,7 +1741,19 @@ const SAMPLE_XML = buildSampleXML();
 
 /* ---------------- boot ---------------- */
 let resizeT = null;
-window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (mode==='score' && osmd && osmd.Sheet && !session) { osmd.render(); osmd.cursor.show(); buildCursorTimes(); attachNoteHandlers(); addPracticeHotspots(); if (lastSession && lastSession.results && lastSession.mode==='score') colorNotes(lastSession.results); } }, 300); });
+function rerenderScore(){ if (mode==='score' && osmd && osmd.Sheet && !session) { osmd.zoom = zoomBase * (S.zoom || 1); osmd.render(); osmd.cursor.show(); buildCursorTimes(); attachNoteHandlers(); addPracticeHotspots(); if (lastSession && lastSession.results && lastSession.mode==='score') colorNotes(lastSession.results); } }
+const scheduleRerender = (ms) => { clearTimeout(resizeT); resizeT = setTimeout(rerenderScore, ms); };
+// re-draw whenever the score box changes width (rotating a tablet, tuner panel moving), so bars never run off the edge
+(() => { let lastW = 0; const box = $('scoreScroll'); if (!box || !window.ResizeObserver) { window.addEventListener('resize', () => scheduleRerender(300)); return; }
+  new ResizeObserver(() => { const w = box.clientWidth; if (Math.abs(w - lastW) < 4) return; lastW = w; if (w) scheduleRerender(250); }).observe(box); })();
+// score size: − / + in the score header (remembered on this device)
+const ZOOMS = [0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.25, 1.4, 1.6, 1.8];
+function showZoom(){ $('zoomVal').textContent = Math.round((S.zoom || 1) * 100) + '%'; document.documentElement.style.setProperty('--pz', S.zoom || 1); }
+function stepZoom(d){ if (session) { flash('연습 중에는 크기를 바꿀 수 없어요. 연습을 멈춘 뒤 바꿔 주세요.'); return; }
+  const cur = S.zoom || 1; let i = ZOOMS.findIndex(z => z >= cur - 0.001); if (i < 0) i = ZOOMS.length - 1;
+  i = Math.max(0, Math.min(ZOOMS.length - 1, (Math.abs(ZOOMS[i] - cur) < 0.001 ? i : (d > 0 ? i - 1 : i)) + d));
+  S.zoom = ZOOMS[i]; saveSettings(); showZoom(); scheduleRerender(60); }
+$('zoomOut').onclick = () => stepZoom(-1); $('zoomIn').onclick = () => stepZoom(1); showZoom();
 // a playing reference tone follows a new A4
 function refRetune(){ if ($('refA4')) $('refA4').textContent = S.a4; if (refOsc) { const f = S.a4*Math.pow(2, (S.refNote - 69)/12); refOsc.o.frequency.value = f; refOsc.o2.frequency.value = f; } }
 // settings popover: keep it inside the screen, close on outside tap or [완료]
