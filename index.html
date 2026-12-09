@@ -591,6 +591,11 @@ body.pick-mode .score-scroll{height:auto;max-height:none;min-height:0}
 .pick-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .pick-btns .btn{background:#fff;color:#1f2a3a;border-color:#d6dce5;font-weight:700;padding:10px 18px}
 @media (max-width:700px){ .tabs button{font-size:15px;padding:10px 6px} }
+/* [튜너·박자기] tab: only the tuner and the metronome */
+body.ns-mode .stage > .paper,body.ns-mode #history,body.ns-mode #demoGroup{display:none}
+body.ns-mode .stage{grid-template-columns:minmax(0,1fr)!important}
+body.ns-mode .side{width:100%;max-width:980px;margin-inline:auto}
+body.ns-mode .foot{display:none}
 </style></head><body>
 <div class="wrap">
   <header class="appbar">
@@ -1008,7 +1013,7 @@ function getClickBus(){
 function playClick(t, kind){
   if (S.vol <= 0) return;
   const s = ctx.createBufferSource(); s.buffer = clickBufs[kind] || clickBufs.norm;
-  const g = ctx.createGain(); g.gain.value = S.vol * 1.8;            // volume slider goes up to 200%
+  const g = ctx.createGain(); g.gain.value = S.vol * 2.7;            // volume slider goes up to 200% (2.7 = 1.5x louder than before)
   s.connect(g).connect(getClickBus()); s.start(Math.max(t, ctx.currentTime));
 }
 async function ensureMic(){

@@ -109,7 +109,7 @@ function getClickBus(){
 function playClick(t, kind){
   if (S.vol <= 0) return;
   const s = ctx.createBufferSource(); s.buffer = clickBufs[kind] || clickBufs.norm;
-  const g = ctx.createGain(); g.gain.value = S.vol * 1.8;            // volume slider goes up to 200%
+  const g = ctx.createGain(); g.gain.value = S.vol * 2.7;            // volume slider goes up to 200% (2.7 = 1.5x louder than before)
   s.connect(g).connect(getClickBus()); s.start(Math.max(t, ctx.currentTime));
 }
 async function ensureMic(){
