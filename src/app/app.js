@@ -109,7 +109,7 @@ function getClickBus(){
 function playClick(t, kind){
   if (S.vol <= 0) return;
   const s = ctx.createBufferSource(); s.buffer = clickBufs[kind] || clickBufs.norm;
-  const g = ctx.createGain(); g.gain.value = S.vol * 1.8;            // volume slider goes up to 200%
+  const g = ctx.createGain(); g.gain.value = S.vol * 2.7;            // volume slider goes up to 200% (2.7 = 1.5x louder than before)
   s.connect(g).connect(getClickBus()); s.start(Math.max(t, ctx.currentTime));
 }
 async function ensureMic(){
@@ -348,11 +348,6 @@ function loadNoScore(){
       <small>마이크가 없는 태블릿·휴대폰에서도 귀로 음을 맞출 수 있어요 (A4 = <span id="refA4">${S.a4}</span>Hz 기준)</small>
     </div>
     <div class="ns-time"><span>이번 연습 <b class="num" id="nsElapsed">0:00</b></span><span>오늘 누적 <b class="num" id="nsToday">0분</b></span></div>
-    <div class="ns-shelf">
-      <div class="ns-bi"><b>기본 연습곡</b>${Object.entries(BI_INST).map(([k, l]) => `<button class="btn sm" type="button" data-shelf-bi="${k}">${l} ${builtins().filter(p => p.inst === k).length}곡</button>`).join('')}<span class="msg">롱톤 · 개방현 · 스케일 · 음정 · 쉬운 곡 · 캐럴 · 클래식</span></div>
-      <div class="ns-sh"><b>내 곡에서 꺼내 연습하기</b><span style="flex:1"></span><label class="btn sm" for="fileIn">+ 곡 추가</label><button class="btn sm" type="button" onclick="document.getElementById('songsBtn').click()">모두 보기</button></div>
-      <div class="shelf" id="shelfList"></div>
-    </div>
   </div>`;
   renderSongs();
   renderLiveNotes(null);
@@ -419,6 +414,7 @@ function updatePracticeClock(){
 }
 setInterval(updatePracticeClock, 1000);
 function setModeUI(){
+  document.body.classList.remove('pick-mode'); setTimeout(markTabs, 0);
   const free = mode === 'free';
   if (!free) { noScore = false; document.body.classList.remove('ns-mode'); padMark(); }
   $('modeLabel').textContent = !free ? '분석 모드 · MusicXML' : noScore ? '개인 연습 · 악보 없이' : '자유 연습 모드 · 보기 전용 악보';
@@ -427,13 +423,13 @@ function setModeUI(){
   $('demoBtn').disabled = free; $('demoBtn').title = free ? '사진·PDF 악보는 악보 인식기로 MusicXML로 바꾼 뒤 예시를 들을 수 있어요' : '';
   $('noteHint').hidden = free;
   $('omrLink').hidden = !free || noScore;
-  if (free && !noScore) flash('PDF·사진 악보는 보기 전용이에요. 악보 위의 [악보 인식기로 변환]을 누르면 MusicXML로 바꿔 예시 듣기와 분석을 쓸 수 있어요.');
+  if (free && !noScore && !pickingNow) flash('PDF·사진 악보는 보기 전용이에요. 악보 위의 [악보 인식기로 변환]을 누르면 MusicXML로 바꿔 예시 듣기와 분석을 쓸 수 있어요.');
   $('noteLegend').hidden = true;
   $('tTarget').style.visibility = free && !noScore ? 'hidden' : 'visible';
 }
 
 /* ---------------- file loading ---------------- */
-$('fileIn').addEventListener('change', async (ev) => {
+$('fileIn').addEventListener('change', async (ev) => { fromDrawer = null;
   const f = ev.target.files[0]; if (!f) return; ev.target.value = '';
   closeDrawer(); await openFileAsSong(f);
 });
@@ -581,7 +577,7 @@ function renderSongs(){
   if ($('tabMine')) { $('tabMine').classList.toggle('on', tabMine); $('tabBuiltin').classList.toggle('on', !tabMine); $('mineBox').hidden = !tabMine; $('builtinBox').hidden = tabMine; }
   if ($('builtinList')) {
     const q0 = ($('songSearch') && $('songSearch').value.trim().toLowerCase()) || '';
-    const cats = ['개방현','롱톤','립 슬러','텅잉','스케일','아르페지오','음정','반음계','쉬운 곡','캐럴','클래식 주제'];
+    const cats = ['개방현','활 쓰기','줄 넘기기','롱톤','립 슬러','텅잉','아티큘레이션','리듬','스케일','아르페지오','음정','반음계','쉬운 곡','캐럴','클래식 주제','오케스트라 주제'];
     const list = builtins().filter(p => (builtinInst === 'all' || p.inst === builtinInst) && (!q0 || (p.title + p.cat).toLowerCase().includes(q0)));
     $('builtinList').innerHTML = cats.map(c => { const xs = list.filter(p => p.cat === c); return xs.length ? `<div class="bi-cat">${c}</div>` + xs.map(builtinCard).join('') : ''; }).join('') || '<p class="msg">찾는 연습곡이 없어요.</p>';
     document.querySelectorAll('[data-bi-inst]').forEach(b => b.classList.toggle('on', b.dataset.biInst === builtinInst));
@@ -596,9 +592,19 @@ function renderSongs(){
 function openDrawer(tab, inst){ if (tab) drawerTab = tab; if (inst) builtinInst = inst; return openDrawer0(); }
 function openDrawer0(){ $('songDrawer').hidden = false; renderSongs(); setTimeout(() => $('songSearch').focus(), 50); }
 function closeDrawer(){ if ($('songDrawer')) $('songDrawer').hidden = true; }
+let fromDrawer = null;   // the song list a score was opened from, so [악보 닫기] can show it again
+function noteDrawer(el){
+  const inDrawer = el.closest('#songDrawer'); const box = inDrawer && inDrawer.querySelector('.drawer-box');
+  fromDrawer = inDrawer ? { tab: drawerTab, inst: builtinInst, scroll: box ? box.scrollTop : 0 } : null;
+}
+function reopenDrawer(){
+  const f = fromDrawer; if (!f) return;
+  drawerTab = f.tab; builtinInst = f.inst; $('songDrawer').hidden = false; renderSongs();
+  const box = $('songDrawer').querySelector('.drawer-box'); requestAnimationFrame(() => { if (box) box.scrollTop = f.scroll; });
+}
 document.addEventListener('click', async (ev) => {
-  const o = ev.target.closest('[data-open-song]'); if (o) { openSong(o.dataset.openSong); return; }
-  const bi = ev.target.closest('[data-open-bi]'); if (bi) { openBuiltin(bi.dataset.openBi); return; }
+  const o = ev.target.closest('[data-open-song]'); if (o) { noteDrawer(o); openSong(o.dataset.openSong); return; }
+  const bi = ev.target.closest('[data-open-bi]'); if (bi) { noteDrawer(bi); openBuiltin(bi.dataset.openBi); return; }
   const bt = ev.target.closest('[data-bi-inst]'); if (bt) { builtinInst = bt.dataset.biInst; renderSongs(); return; }
   const sb = ev.target.closest('[data-shelf-bi]'); if (sb) { openDrawer('builtin', sb.dataset.shelfBi); return; }
   const d = ev.target.closest('[data-del-song]');
@@ -610,12 +616,66 @@ function readAs(file, kind){ return new Promise((res, rej) => { const r = new Fi
 $('viewSel').addEventListener('change', async () => { viewAll = $('viewSel').value === 'all'; setTimeout(rememberSongSoon, 0); if (session) stopAll(false); clearNoteColors(); await applyPart(partIdx, false); flash(viewAll ? `전체 스코어를 보여 줘요. 커서·분석·예시는 '${(osmd.Sheet.Instruments[partIdx].Name||'').trim()}' 파트 기준이에요.` : '고른 파트만 보여 줘요.'); });
 $('partSel').addEventListener('change', async () => { if (session) stopAll(false); clearNoteColors(); await applyPart(+$('partSel').value, false); rememberSongSoon(); });
 $('moreBtn').onclick = () => { const r = $('moreBtn').closest('.rail'); r.classList.toggle('open'); $('moreBtn').textContent = r.classList.contains('open') ? '설정 접기 ▴' : '구간·메트로놈·설정 ▾'; };
-$('noScoreBtn').onclick = () => { curSongId = null; curBuiltin = null; loadNoScore(); renderSongs(); };
+$('noScoreBtn').onclick = () => goTuner();
+/* two screens: [튜너·박자기] (practice without a score) and [악보 연습] (score + compact tuner) */
+let lastScore = null, pickingNow = false, screenNow = 'tuner', screenBefore = 'pick', reopening = false;
+const picking = () => document.body.classList.contains('pick-mode');
+function markTabs(){
+  const t1 = noScore;
+  $('tabTuner').classList.toggle('on', t1); $('tabTuner').setAttribute('aria-selected', t1);
+  $('tabScore').classList.toggle('on', !t1); $('tabScore').setAttribute('aria-selected', !t1);
+  $('closeScore').hidden = t1 || picking();
+  // remember which screen a score was opened from, so [악보 닫기] can go back there
+  const now = t1 ? 'tuner' : picking() ? 'pick' : 'score';
+  if (now === 'score' && screenNow !== 'score') screenBefore = (screenNow === 'tuner' && !reopening) ? 'tuner' : 'pick';
+  if (now === 'score') reopening = false;
+  screenNow = now;
+}
+function rememberScore(){
+  if (noScore || picking()) return;
+  lastScore = curSongId ? { song: curSongId } : curBuiltin ? { bi: curBuiltin } : scoreTitle === '샘플 에튀드' ? { sample: true } : null;
+}
+function goTuner(){ rememberScore(); curSongId = null; curBuiltin = null; loadNoScore(); renderSongs(); }
+async function goScore(){
+  if (!noScore && !picking()) return;
+  const L = lastScore; reopening = !!L;
+  if (L && L.song && songs.some(x => x.id === L.song)) await openSong(L.song);
+  else if (L && L.bi && builtins().some(x => x.id === L.bi)) await openBuiltin(L.bi);
+  else if (L && L.sample) $('sampleBtn').click();
+  else showPicker();
+}
+function showPicker(){
+  stopAll(false); $('report').hidden = true; lastSession = null; curSongId = null; curBuiltin = null;
+  noScore = false; mode = 'free'; document.body.classList.remove('ns-mode'); padMark();
+  const view = $('pdfView'); view.hidden = false; $('osmd').hidden = true; if (osmd) { try { osmd.cursor.hide(); } catch(e){} }
+  view.innerHTML = `<div class="noscore pick">
+    <h2 class="pick-h">연습할 악보를 골라 주세요</h2>
+    <p class="ns-help">악보를 열면 튜너를 함께 보면서 연습할 수 있어요. 다 하면 [✕ 악보 닫기]를 누르세요.</p>
+    <div class="pick-btns"><label class="btn" for="fileIn">악보 파일 열기</label><button class="btn" type="button" id="pickSample">샘플 악보</button></div>
+    <div class="ns-shelf">
+      <div class="ns-bi"><b>기본 연습곡</b>${Object.entries(BI_INST).map(([k, l]) => `<button class="btn sm" type="button" data-shelf-bi="${k}">${l} ${builtins().filter(p => p.inst === k).length}곡</button>`).join('')}<span class="msg">롱톤 · 립 슬러 · 리듬 · 활 쓰기 · 줄 넘기기 · 스케일 · 음정 · 쉬운 곡 · 캐럴 · 클래식 · 오케스트라 주제</span></div>
+      <div class="ns-sh"><b>내 곡에서 꺼내 연습하기</b><span style="flex:1"></span><label class="btn sm" for="fileIn">+ 곡 추가</label><button class="btn sm" type="button" onclick="document.getElementById('songsBtn').click()">모두 보기</button></div>
+      <div class="shelf" id="shelfList"></div>
+    </div>
+  </div>`;
+  $('pickSample').onclick = () => $('sampleBtn').click();
+  pickingNow = true; setModeUI(); pickingNow = false; document.body.classList.add('pick-mode'); $('omrLink').hidden = true; markTabs();
+  scoreTitle = ''; $('fileName').textContent = '악보 고르기'; $('scoreInfo').textContent = ''; $('modeLabel').textContent = '악보 연습';
+  renderSongs();
+}
+$('tabTuner').onclick = () => { if (!noScore) goTuner(); };
+$('tabScore').onclick = () => goScore();
+$('closeScore').onclick = () => {
+  lastScore = null;
+  if (screenBefore === 'tuner') { curSongId = null; curBuiltin = null; loadNoScore(); renderSongs(); }
+  else { showPicker(); window.scrollTo({ top: 0 }); }
+  if (fromDrawer) reopenDrawer(); else if (screenBefore === 'tuner') flash('악보를 닫았어요.');
+};
 $('songsBtn').onclick = () => openDrawer();
 $('tabMine').onclick = () => { drawerTab = 'mine'; renderSongs(); }; $('tabBuiltin').onclick = () => { drawerTab = 'builtin'; renderSongs(); }; $('songClose').onclick = closeDrawer; $('songSearch').addEventListener('input', renderSongs);
 $('songDrawer').addEventListener('click', (ev) => { if (ev.target === $('songDrawer')) closeDrawer(); });
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeDrawer(); });
-$('sampleBtn').onclick = async () => { curSongId = null; curBuiltin = null; stopAll(false); $('report').hidden = true; lastSession=null; S.transpose = 0; $('transpose').value = 0; saveSettings(); await loadMusicXML(SAMPLE_XML, '샘플 에튀드'); };
+$('sampleBtn').onclick = async () => { fromDrawer = null; curSongId = null; curBuiltin = null; stopAll(false); $('report').hidden = true; lastSession=null; S.transpose = 0; $('transpose').value = 0; saveSettings(); await loadMusicXML(SAMPLE_XML, '샘플 에튀드'); };
 
 /* ---------------- tuner UI ---------------- */
 const G = { cx:130, cy:110, r:92 };
