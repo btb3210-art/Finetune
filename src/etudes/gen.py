@@ -4,11 +4,11 @@ DIV = 4
 DUR = {'w':(16,'whole'),'h':(8,'half'),'q':(4,'quarter'),'e':(2,'eighth'),'s':(1,'16th')}
 STEPS = 'CDEFGAB'
 def pitch_xml(p):
-    m = re.match(r'^([A-G])(#|b)?(\d)$', p); st, acc, o = m.groups()
-    alt = {'#':1,'b':-1}.get(acc, 0)
+    m = re.match(r'^([A-G])(##|#|bb|b)?(\d)$', p); st, acc, o = m.groups()
+    alt = {'##':2,'#':1,'b':-1,'bb':-2}.get(acc, 0)
     return f'<pitch><step>{st}</step>{f"<alter>{alt}</alter>" if alt else ""}<octave>{o}</octave></pitch>'
 def note_xml(tok, state):
-    m = re.match(r'^(r|[A-G][#b]?\d):([whqes])(\.?)(~?)([()]?)$', tok); assert m, tok
+    m = re.match(r'^(r|[A-G](?:##|#|bb|b)?\d):([whqes])(\.?)(~?)([()]?)$', tok); assert m, tok
     p, d, dot, tie, slur = m.groups()
     ln, typ = DUR[d]; ln = int(ln*1.5) if dot else ln
     x = '<note>' + ('<rest/>' if p == 'r' else pitch_xml(p)) + f'<duration>{ln}</duration>'
@@ -284,9 +284,9 @@ pair('largo','클래식 주제','초중급','라르고 주제 (신세계 교향�
 pair('long3','롱톤','중급','롱톤 3 · 크레셴도·디미누엔도',
   dyn_longtone(['C4','E4','G4','C5','G4','E4','C4']),
   '작게 시작해 2마디 동안 점점 크게, 다시 2마디 동안 점점 작게. 소리가 커지고 작아져도 튜너 바늘은 가운데에 있어야 해요.', tempo=60)
-pair('int45','음정','중급','4도·5도 음정',
-  [{'n':'C4:q F4:q D4:q G4:q','words':'4도'},'E4:q A4:q F4:q B4:q','G4:q C5:q A4:q D5:q','E4:q A4:q D4:q G4:q','C4:w',
-   {'n':'C4:q G4:q D4:q A4:q','words':'5도'},'E4:q B4:q F4:q C5:q','C5:q F4:q B4:q E4:q','A4:q D4:q G4:q C4:q','C4:w'],
+INT45 = [{'n':'C4:q F4:q D4:q G4:q','words':'4도'},'E4:q A4:q G4:q C5:q','C5:q G4:q A4:q E4:q','G4:q D4:q F4:q C4:q','C4:w',
+   {'n':'C4:q G4:q D4:q A4:q','words':'5도'},'E4:q B4:q F4:q C5:q','C5:q F4:q A4:q D4:q','G4:q C4:q B4:q E4:q','C4:w']
+pair('int45','음정','중급','4도·5도 음정', INT45,
   '넓게 건너뛰는 음을 미리 귀로 떠올린 뒤 내기. 첫 소리가 바로 맞는지 튜너로 확인하세요.', tempo=72)
 pair('rhythm1','리듬','초급','리듬 연습 1 · 점음표와 쉼표',
   ['C4:q. D4:e E4:q. F4:e','G4:h r:h','G4:q. F4:e E4:q. D4:e','C4:h r:h','C4:e C4:e D4:q E4:e E4:e F4:q','G4:q r:q G4:q r:q','G4:e F4:e E4:e D4:e C4:q r:q','C4:w'],
@@ -442,6 +442,91 @@ GRI = ['B2:e C#3:e D3:e E3:e F#3:e D3:e F#3:q', 'E#3:e C#3:e E#3:q E3:e C3:e E3:
 orch('grieg', '그리그 「산속 마왕의 궁전에서」 · 주제', 'E. 그리그 (1875)', {
     'trombone': (GRI, 2), 'cello': (GRI, 2), 'viola': (octv(GRI, 1), 2), 'violin': (octv(GRI, 1), 2)},
     '「페르 귄트」 모음곡. 처음엔 아주 여리고 짧게(첼로·바순이 시작). 반음(E#, C) 음정을 튜너로 확인하고, 익숙해지면 템포를 올려 보세요.', tempo=100)
+
+# ================= every exercise type in all 12 keys, one score each =================
+SCALES.update({'Gb':['Gb','Ab','Bb','Cb','Db','Eb','F'], 'B':['B','C#','D#','E','F#','G#','A#'],
+  'Bm':['B','C#','D','E','F#','G','A#'], 'F#m':['F#','G#','A','B','C#','D','E#'], 'C#m':['C#','D#','E','F#','G#','A','B#'],
+  'G#m':['G#','A#','B','C#','D#','E','F##'], 'Bbm':['Bb','C','Db','Eb','F','Gb','A'], 'Ebm':['Eb','F','Gb','Ab','Bb','Cb','D']})
+FIFTHS.update({'Gb':-6,'B':5,'Bm':2,'F#m':3,'C#m':4,'G#m':5,'Bbm':-5,'Ebm':-6})
+KEYKO.update({'Gb':'내림사장조','B':'나장조','Bm':'나단조','F#m':'올림바단조','C#m':'올림다단조','G#m':'올림사단조','Bbm':'내림나단조','Ebm':'내림마단조'})
+KNAME = lambda k: f'{KEYKO[k]} ({k.replace("m","").replace("b","♭")}{"m" if k.endswith("m") else ""})'
+def midi_of(n):
+    m = re.match(r'^([A-G])(##|#|bb|b)?(\d)$', n); return (int(m.group(3))+1)*12 + NAT[m.group(1)] + {'##':2,'#':1,'b':-1,'bb':-2}.get(m.group(2), 0)
+START = {'trumpet':55, 'trombone':44, 'violin':55, 'viola':48, 'cello':36}     # lowest start note of a one-octave scale (written)
+def octave_for(k, inst):
+    for o in range(1, 7):
+        if START[inst] <= midi_of(scale_notes(k, o, SCALES[k], 1)[0]) <= START[inst] + 11: return o
+MAJ12 = {'trumpet':  ['C','F','Bb','Eb','Ab','Db','Gb','B','E','A','D','G'],
+         'trombone': ['Bb','Eb','Ab','Db','Gb','B','E','A','D','G','C','F'],
+         'violin':   ['G','D','A','E','B','Gb','Db','Ab','Eb','Bb','F','C']}
+MAJ12['viola'] = MAJ12['cello'] = ['C','G','D','A','E','B','Gb','Db','Ab','Eb','Bb','F']
+MIN12 = ['Am','Em','Bm','F#m','C#m','G#m','Ebm','Bbm','Fm','Cm','Gm','Dm']
+def degree_map(measures, k, inst):
+    """measures written in C major (naturals only, C4 = degree 0) -> the same pattern in key k"""
+    o = octave_for(k, inst); full = scale_notes(k, o - 1, SCALES[k], 7*4)
+    def conv(t):
+        m = re.match(r'^([A-G])(\d)(:.*)$', t)
+        if not m: return t
+        d = (int(m.group(2)) - 4)*7 + STEPS.index(m.group(1)); return full[d + 7] + m.group(3)
+    out = []
+    for ms in measures:
+        dd = dict(ms) if isinstance(ms, dict) else {'n': ms}
+        dd['n'] = ' '.join(t if t.startswith('r:') else conv(t) for t in dd['n'].split()); dd.pop('key', None); out.append(dd)
+    return out
+def all_keys(measures_c, keys, inst, oct_shift=0):
+    out = []
+    for k in keys:
+        ms = degree_map(measures_c, k, inst)
+        if oct_shift: ms = octv(ms, oct_shift)
+        first = dict(ms[0]); first['key'] = FIFTHS[k]; first['words'] = KNAME(k) + (' · ' + first['words'] if first.get('words') else '')
+        out += [first] + ms[1:]
+    return out
+TIP = ' 조마다 첫 마디 위에 조 이름이 있어요. 한 조만 하려면 [연습 구간]에 그 조의 마디 번호를 넣으세요.'
+REPLACED = set()
+def add12(pid, inst, cat, level, title, measures, desc, **kw):
+    REPLACED.add(pid); old = [i for i, x in enumerate(pieces) if x['id'] == pid]
+    pieces[:] = [x for x in pieces if x['id'] != pid]
+    add(pid, inst, cat, level, title, measures, desc + TIP, key=measures[0]['key'], **kw)
+    if old: pieces.insert(old[0], pieces.pop())      # keep the place of the piece it replaces
+
+C_LONG = [f'{n}:w' if i % 2 == 0 else 'r:w' for i, n in enumerate(sum([[x, x] for x in ['C4','D4','E4','F4','G4','A4','B4','C5']], []))]
+C_TONGUE = tonguing(['C4','D4','E4','F4','G4']) + ['C4:w']
+BASE = {k: SRC['tp-'+k]['m'] for k in ('long3','third','rhythm1','rhythm2','artic')}
+for inst in ('trumpet', 'trombone'):
+    pf = IPFX[inst]; nm = INAME[inst]; keys = MAJ12[inst]
+    # drop the single-key versions that the 12-key scores replace
+    pieces[:] = [x for x in pieces if not re.match(rf'^{pf}-(longk|tongk)-', x['id']) and x['id'] not in (f'{pf}-scale2',)]
+    add12(f'{pf}-long1', inst, '롱톤', '초급–중급', f'{nm} 롱톤 · 12개 조 음계', all_keys(C_LONG, keys, inst),
+          '조마다 음계를 한 음씩 4박 동안 길게. 조표의 ♯·♭ 음에서 음정이 흔들리지 않는지 튜너로 확인.', tempo=60)
+    add12(f'{pf}-long3', inst, '롱톤', '중급', f'{nm} 롱톤 3 · 크레셴도·디미누엔도 · 12개 조', all_keys(BASE['long3'], keys, inst),
+          '1·3·5·8음을 작게 → 크게 → 작게. 소리 크기가 바뀌어도 튜너 바늘은 가운데에.', tempo=60)
+    add12(f'{pf}-tongue', inst, '텅잉', '초급–중급', f'{nm} 텅잉 · 12개 조', all_keys(C_TONGUE, keys, inst),
+          '조마다 1~5음을 4분음표·8분음표로 반복. 혀는 가볍게, 소리는 길게.', tempo=80)
+    sc = []
+    for k in keys: sc += scales([(k, octave_for(k, inst))])
+    add12(f'{pf}-scale', inst, '스케일', '초급–중급', f'{nm} 장음계 · 12개 조', sc, '한 옥타브 올라갔다 내려오기. 처음엔 느리게, 고른 소리로.', tempo=80)
+    mn = []
+    for k in [m for m in MIN12]: mn += scales([(k, octave_for(k, inst))])
+    pieces[:] = [x for x in pieces if x['id'] != f'{pf}-minor']
+    add12(f'{pf}-minor', inst, '스케일', '중급', f'{nm} 화성 단음계 · 12개 조', mn, '7번째 음이 반음 올라가요. 그 음의 음정을 튜너로 꼭 확인.', tempo=76)
+    ar = []
+    for k in keys: ar += arps([(k, octave_for(k, inst))])
+    add12(f'{pf}-arp', inst, '아르페지오', '초중급–중급', f'{nm} 아르페지오 (1-3-5-8) · 12개 조', ar, '화음 음을 건너뛰며 음정 감각 익히기.', tempo=80)
+    add12(f'{pf}-third', inst, '음정', '중급', f'{nm} 3도 음정 · 12개 조', all_keys(BASE['third'], keys, inst), '3도씩 건너뛰며 정확한 음 찾기.', tempo=76)
+    add12(f'{pf}-int45', inst, '음정', '중급', f'{nm} 4도·5도 음정 · 12개 조', all_keys(INT45, keys, inst), '넓게 건너뛰는 음을 미리 귀로 떠올린 뒤 내기.', tempo=72)
+    add12(f'{pf}-rhythm1', inst, '리듬', '초급–중급', f'{nm} 리듬 연습 1 · 점음표와 쉼표 · 12개 조', all_keys(BASE['rhythm1'], keys, inst), '점4분음표는 길게, 뒤의 8분음표는 짧게.', tempo=80)
+    add12(f'{pf}-rhythm2', inst, '리듬', '중급', f'{nm} 리듬 연습 2 · 당김음 · 12개 조', all_keys(BASE['rhythm2'], keys, inst), '박과 박 사이에서 시작하는 음을 또렷하게.', tempo=72)
+    add12(f'{pf}-artic', inst, '아티큘레이션', '초중급–중급', f'{nm} 슬러와 텅잉 번갈아 · 12개 조', all_keys(BASE['artic'], keys, inst), '슬러 음은 이어서, 나머지는 혀로 하나씩.', tempo=80)
+# strings: scales in 12 keys
+for inst in ('violin', 'viola', 'cello'):
+    pf = IPFX[inst]; nm = INAME[inst]
+    pieces[:] = [x for x in pieces if x['id'] not in (f'{pf}-scaleG', f'{pf}-scaleA')]
+    C_SC = ['C4:h D4:h','E4:h F4:h','G4:h A4:h','B4:h C5:h','C5:h B4:h','A4:h G4:h','F4:h E4:h','D4:h C4:h','C4:q D4:q E4:q F4:q','G4:q A4:q B4:q C5:q','C5:q B4:q A4:q G4:q','F4:q E4:q D4:q C4:q','C4:w']
+    add12(f'{pf}-scale1', inst, '스케일', '초급–중급', f'{nm} 장음계 한 옥타브 · 12개 조', all_keys(C_SC, MAJ12[inst], inst),
+          '2분음표로 한 번, 4분음표로 한 번. 반음 자리(3–4음, 7–8음)에서 손가락을 붙여 짚기.', tempo=72)
+    mn = []
+    for k in MIN12: mn += scales([(k, octave_for(k, inst))])
+    add12(f'{pf}-minor', inst, '스케일', '중급', f'{nm} 화성 단음계 · 12개 조', mn, '6–7음 사이가 넓게 벌어져요. 튜너로 확인.', tempo=66)
 
 for p in pieces:
     if p['inst'] == 'trumpet' and p['cat'] in ('곡',) : pass

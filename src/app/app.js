@@ -640,7 +640,7 @@ async function goScore(){
   if (!noScore && !picking()) return;
   const L = lastScore; reopening = !!L;
   if (L && L.song && songs.some(x => x.id === L.song)) await openSong(L.song);
-  else if (L && L.bi) await openBuiltin(L.bi);
+  else if (L && L.bi && builtins().some(x => x.id === L.bi)) await openBuiltin(L.bi);
   else if (L && L.sample) $('sampleBtn').click();
   else showPicker();
 }
