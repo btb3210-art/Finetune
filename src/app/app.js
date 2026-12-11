@@ -1896,6 +1896,16 @@ function initDock(){
   };
   const scoreMeterText = () => { const t = ($('scoreInfo').textContent || '').match(/(\d+\/\d+)/); return t ? t[1] : ''; };
   setInterval(sync, 250); sync();
+  // tuner screen: tempo / meter / metronome controls live inside the beat card instead of the top box
+  const box = document.createElement('div'); box.className = 'ns-ctl'; box.id = 'nsCtl'; card.appendChild(box);
+  const moveIds = ['tempoGroup', 'freeGroup', 'metroGroup', 'metroBtn', 'tunerBtn'];
+  let marks = null;
+  const place = () => {
+    const on = document.body.classList.contains('ns-mode');
+    if (on && !marks) { marks = moveIds.map(id => { const el = $(id), c = document.createComment('ns-' + id); el.before(c); box.appendChild(el); return [c, el]; }); }
+    else if (!on && marks) { marks.forEach(([c, el]) => { c.after(el); c.remove(); }); marks = null; }
+  };
+  new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ['class'] }); place();
 }
 boot();
 })();
