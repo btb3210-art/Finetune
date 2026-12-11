@@ -932,6 +932,84 @@ body.ns-mode .stage{display:block!important}
 body.ns-mode .side{width:100%!important;align-items:stretch!important;position:static!important;transform:none!important}
 body.ns-mode .side > .card{width:auto!important;max-width:none!important}
 @media (min-width:701px){ body.ns-mode .side .card.tuner #gauge{max-width:400px} }
+
+/* ===== v37: report card, beat timeline, 악기별 맞춤 모드 ===== */
+.bi-tempo{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left}
+@media (max-width:1199px){ body.rep-view:not(.ns-mode):not(.pick-mode) .side{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(30px)!important} 
+  body:not(.ns-mode):not(.pick-mode) .side{transition:opacity .2s,transform .2s} }
+/* overall score card */
+.rep-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:18px;border-radius:18px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:12px}
+.rh-ring{position:relative;width:132px;height:132px}
+.rh-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rh-bg{fill:none;stroke:var(--line);stroke-width:10}
+.rh-fg{fill:none;stroke-width:10;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--glow));transition:stroke-dasharray .6s}
+.rh-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rh-num b{font-size:38px;font-weight:800;color:var(--ink);line-height:1;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.rh-num b small{font-size:18px;color:var(--ink-2);margin-left:1px}
+.rh-num span{font-size:12px;color:var(--ink-3);font-weight:600;margin-top:3px}
+.rh-word{font-size:20px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.rh-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.rh-b{display:inline-flex;gap:6px;align-items:baseline;padding:6px 12px;border-radius:999px;border:1px solid var(--c);color:var(--ink-2);font-size:13px;font-weight:600;background:color-mix(in srgb,var(--c) 12%,transparent)}
+.rh-b b{color:var(--c);font-size:15px;font-variant-numeric:tabular-nums}
+.rh-flow span{display:block;font-size:11.5px;color:var(--ink-3);margin-bottom:4px}
+.rh-flow svg{width:100%;height:64px;display:block;background:var(--bg);border-radius:10px}
+.rh-mid{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 4;opacity:.6}
+@media (max-width:520px){ .rep-hero{grid-template-columns:1fr;justify-items:center;text-align:center} .rh-badges{justify-content:center} .rh-body{width:100%} }
+.report .tiles .tile:nth-child(-n+2){display:none}
+.report .tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+/* coaching like cards */
+.coach li{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+/* beat timeline */
+.beat-tl .tl-sum{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);margin:6px 0 10px}
+.beat-tl .tl-sum i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tl-wrap{position:relative;padding-left:34px}
+.tl-wrap svg{width:100%;height:150px;display:block;background:var(--bg);border-radius:12px}
+.tl-band{fill:var(--good);opacity:.12}
+.tl-mid{stroke:var(--good);stroke-width:1.5;opacity:.6}
+.tl-lab{position:absolute;left:0;font-size:11px;color:var(--ink-3);font-weight:700}
+.tl-lab.up{top:8px} .tl-lab.dn{bottom:8px}
+/* history chart bars and colours */
+#histChart{background:var(--bg);border-radius:12px}
+/* mode sheet */
+.mode-sheet{position:fixed;inset:0;z-index:80;background:rgba(3,8,14,.62);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 12px 24px}
+.mode-sheet[hidden]{display:none}
+body.sheet-open{overflow:hidden}
+.ms-box{width:min(560px,100%);background:var(--bg);background-image:var(--bg-img);border:1px solid var(--line);border-radius:22px;padding:14px 16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.ms-head{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:6px;margin-bottom:2px}
+.ms-head b{text-align:center;font-size:18px;color:var(--ink)}
+.ms-x{display:inline-flex!important}
+.ms-lead{margin:0 0 12px;color:var(--ink-3);font-size:13px;text-align:center}
+.ms-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.ms-row{display:flex;gap:12px;align-items:center}
+.ms-ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.ms-ic svg,.ms-grid svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ms-grid svg .fill{fill:currentColor;stroke:none}
+.ms-t{flex:1;min-width:0}
+.ms-t b{display:block;color:var(--ink);font-size:15px}
+.ms-t small{display:block;color:var(--ink-3);font-size:12.5px;line-height:1.45;margin-top:2px}
+.ms-sw{flex:none;width:54px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);position:relative;cursor:pointer;padding:0;transition:background .15s}
+.ms-sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--ink-3);transition:left .15s,background .15s}
+.ms-sw.on{background:var(--accent);border-color:var(--accent);box-shadow:0 0 14px var(--glow)}
+.ms-sw.on i{left:25px;background:var(--accent-ink)}
+.ms-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:12px;padding:4px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.ms-seg button{border:0;background:none;color:var(--ink-2);font-weight:700;font-size:14px;padding:9px 4px;border-radius:9px;cursor:pointer;font-variant-numeric:tabular-nums}
+.ms-seg button.on{background:var(--accent);color:var(--accent-ink);box-shadow:0 0 12px var(--glow)}
+.ms-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:12px}
+.ms-chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink-2);border-radius:12px;padding:8px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
+.ms-chips button b{font-size:15px;color:var(--ink)}
+.ms-chips button small{font-size:11px;color:var(--ink-3)}
+.ms-chips button.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 12px var(--glow)}
+.ms-chips button.on b{color:var(--accent)}
+.ms-a4{display:flex;align-items:center;gap:6px;flex:none}
+.ms-a4 b{font-size:22px;color:var(--ink);min-width:44px;text-align:center}
+.ms-a4 span{color:var(--ink-3);font-size:13px;margin-right:2px}
+.ms-sub{font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.06em;margin:16px 4px 8px}
+.ms-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ms-grid button{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:16px;padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}
+.ms-grid button span{color:var(--ink);font-size:13px;font-weight:600;text-align:center;line-height:1.3}
+.ms-grid button:hover{border-color:var(--accent)}
+.ms-foot{font-size:12px;color:var(--ink-3);line-height:1.5;margin:14px 4px 0}
+@media (max-width:420px){ .ms-row{flex-wrap:wrap} .ms-a4{width:100%;justify-content:flex-end} }
 </style></head><body>
 <div class="wrap">
   <header class="appbar">
@@ -2805,6 +2883,7 @@ function analyzeAndReport(s, fresh){
     R.map((r,i) => `<tr><td class="n">${i+1}</td><td class="n">${r.measure ?? '–'}</td><td>${midiName(r.written)}${r.wrong?` → ${midiName(r.played)}`:''}</td>${isScore?`<td>${r.durLabel}</td>`:''}<td>${r.tags.join(', ')}</td>
       <td class="n">${r.cents!=null?fmtSigned(r.cents):r.missed?'소리 없음':'–'}</td>${SR.length?`<td class="n">${r.str?fmtSigned(r.str.land)+(r.str.scoop?' ↗':r.str.gliss?' (글리산도)':''):'–'}</td><td class="n">${r.str&&r.str.findMs!=null?r.str.findMs:'–'}</td>`:''}<td class="n">${r.err!=null?fmtSigned(r.err):'–'}</td><td><span class="verdict ${r.verdict}">${vtxt[r.verdict]}</span></td></tr>`).join('') + '</tbody>';
 
+  renderRepExtras(R, pitchAcc, rhythmAcc, s);
   if (isScore) colorNotes(R);
   if (fresh) {
     saveHistory({ at: s.startedAt, title: s.title, mode: s.mode, bpm: s.bpm, pitch: pitchAcc, rhythm: rhythmAcc, n: total, range: isScore ? `${s.measures[0].num}–${s.measures[s.measures.length-1].num}` : '' });
@@ -3139,7 +3218,7 @@ function initDock(){
   $('dkLive').onclick = () => $('tunerBtn').click();
   $('dkTap').onclick = () => { $('tapBtn').click(); $('dkTap').classList.add('hit'); setTimeout(() => $('dkTap').classList.remove('hit'), 120); };
   const openSettings = () => { const d = $('settings'); const r = d.closest('.rail'); if (r && !r.classList.contains('open') && getComputedStyle(d).display === 'none') { r.classList.add('open'); d.dataset.dockOpened = '1'; } setTimeout(() => { d.open = true; }, 0); };
-  $('hdSet').onclick = openSettings;
+  $('hdSet').onclick = () => openModeSheet(openSettings);
   $('settings').addEventListener('toggle', () => { const d = $('settings'); if (!d.open && d.dataset.dockOpened) { delete d.dataset.dockOpened; const r = d.closest('.rail'); if (r) r.classList.remove('open'); } });
   $('hdMenu').onclick = () => $('songsBtn').click();
   // beat card: big BPM (tap to open tempo controls) and meter
@@ -3230,7 +3309,110 @@ function initDock(){
     else if (!on && marks) { marks.forEach(([c, el]) => { c.after(el); c.remove(); }); marks = null; }
   };
   new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ['class'] }); place();
+  // tablet/phone score screen: the floating feedback box steps aside while reading the results below
+  if ('IntersectionObserver' in window) { const seen = new Set(); const io = new IntersectionObserver((es) => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); document.body.classList.toggle('rep-view', seen.size > 0); }, { threshold: 0.01 }); ['report','history'].forEach(id => $(id) && io.observe($(id))); }
 }
+
+/* ---------- report: overall score card + beat timeline (display only) ---------- */
+function renderRepExtras(R, pitchAcc, rhythmAcc, s){
+  const rep = $('report'); if (!rep) return;
+  let hero = $('repHero');
+  if (!hero) { hero = document.createElement('div'); hero.id = 'repHero'; hero.className = 'rep-hero'; $('tiles').before(hero); }
+  const overall = Math.round(rhythmAcc == null ? pitchAcc : (pitchAcc + rhythmAcc) / 2);
+  const col = (v) => v == null ? 'var(--ink-3)' : v >= 85 ? 'var(--good)' : v >= 65 ? 'var(--warn)' : 'var(--bad)';
+  const C = 2*Math.PI*52, word = overall >= 90 ? '아주 좋아요' : overall >= 75 ? '좋아요' : overall >= 55 ? '조금 더 연습해요' : '천천히 다시 해 봐요';
+  // per-note flow: one bar per note, up = high / late, coloured by result
+  const W = 600, H = 70, n = R.length, bw = W / Math.max(n, 1);
+  const bars = R.map((r, i) => {
+    const c = r.cents != null ? clamp(r.cents, -50, 50) : 0, h = r.missed ? 4 : Math.max(4, Math.abs(c) / 50 * (H/2 - 4) + 4);
+    const y = c >= 0 ? H/2 - h : H/2, fill = r.verdict === 'good' ? 'var(--good)' : r.verdict === 'warn' ? 'var(--warn)' : 'var(--bad)';
+    return `<rect x="${(i*bw + bw*0.18).toFixed(1)}" y="${(r.missed ? H/2-2 : y).toFixed(1)}" width="${Math.max(1.5, bw*0.64).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="${fill}" opacity="${r.missed ? .35 : .9}"/>`;
+  }).join('');
+  hero.innerHTML = `<div class="rh-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="rh-bg"/><circle cx="60" cy="60" r="52" class="rh-fg" style="stroke:${col(overall)};stroke-dasharray:${(C*overall/100).toFixed(1)} ${C.toFixed(1)}"/></svg>
+      <div class="rh-num"><b class="num">${overall}<small>%</small></b><span>정확도</span></div></div>
+    <div class="rh-body"><div class="rh-word">${word}</div>
+      <div class="rh-badges"><span class="rh-b" style="--c:${col(pitchAcc)}">음정 <b class="num">${pitchAcc}%</b></span><span class="rh-b" style="--c:${col(rhythmAcc)}">박자 <b class="num">${rhythmAcc == null ? '–' : rhythmAcc + '%'}</b></span></div>
+      <div class="rh-flow"><span>음마다 음정 (위 = 높게, 아래 = 낮게)</span><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" y1="${H/2}" x2="${W}" y2="${H/2}" class="rh-mid"/>${bars}</svg></div></div>`;
+  // beat timeline: each note's start, early (rush) below the line, late (drag) above
+  let tl = $('beatTimeline');
+  if (!tl) { tl = document.createElement('div'); tl.id = 'beatTimeline'; tl.className = 'panel beat-tl'; const cols = rep.querySelector('.cols'); cols.after(tl); }
+  const T = R.filter(r => r.err != null);
+  if (!T.length) { tl.hidden = true; return; }
+  tl.hidden = false;
+  const TW = 600, TH = 150, mid = TH/2, lim = Math.max(150, S.tolMs*2), py = (e) => mid - clamp(e, -lim, lim) / lim * (mid - 12);
+  const step = TW / Math.max(T.length, 1), rush = T.filter(r => r.err < -S.tolMs).length, drag = T.filter(r => r.err > S.tolMs).length;
+  const dots = T.map((r, i) => { const x = (i + .5) * step, y = py(r.err), k = Math.abs(r.err) <= S.tolMs ? 'var(--good)' : r.err < 0 ? 'var(--sharp)' : 'var(--flat)';
+    return `<line x1="${x.toFixed(1)}" y1="${mid}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${k}" stroke-width="2" opacity=".45"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${k}"><title>${r.measure ?? ''}마디 ${midiName(r.written)} · ${fmtSigned(r.err)}ms</title></circle>`; }).join('');
+  tl.innerHTML = `<h3>박자 타임라인</h3><div class="cap">음이 시작된 순간을 차례대로. 가운데 띠 안이면 정확, 아래는 <b style="color:var(--sharp)">서두름(빨리)</b>, 위는 <b style="color:var(--flat)">끌림(늦게)</b>.</div>
+    <div class="tl-sum"><span><i style="background:var(--good)"></i>정확 ${T.length - rush - drag}</span><span><i style="background:var(--sharp)"></i>서두름 ${rush}</span><span><i style="background:var(--flat)"></i>끌림 ${drag}</span></div>
+    <div class="tl-wrap"><span class="tl-lab up">늦게</span><span class="tl-lab dn">빨리</span><svg viewBox="0 0 ${TW} ${TH}" preserveAspectRatio="none" role="img" aria-label="박자 타임라인">
+      <rect x="0" y="${py(S.tolMs).toFixed(1)}" width="${TW}" height="${(py(-S.tolMs) - py(S.tolMs)).toFixed(1)}" class="tl-band"/><line x1="0" y1="${mid}" x2="${TW}" y2="${mid}" class="tl-mid"/>${dots}</svg></div>`;
+}
+
+/* ---------- 악기별 맞춤 모드 (settings sheet in the mockup style) ---------- */
+let modeSheetBuilt = false;
+function openModeSheet(openDetail){
+  if (!modeSheetBuilt) buildModeSheet(openDetail);
+  syncModeSheet(); $('modeSheet').hidden = false; document.body.classList.add('sheet-open');
+}
+function closeModeSheet(){ $('modeSheet').hidden = true; document.body.classList.remove('sheet-open'); }
+const MS_TRANS = [['0','C 악기','피아노·플루트·바이올린'],['-2','B♭','트럼펫·클라리넷'],['-7','F','호른'],['-9','E♭','알토 색소폰'],['-14','B♭ 테너','테너 색소폰'],['-21','E♭ 바리톤','바리톤 색소폰'],['-3','A','A 클라리넷'],['3','E♭ 소','E♭ 클라리넷'],['12','8va','피콜로'],['-12','8vb','콘트라베이스·기타']];
+function buildModeSheet(openDetail){
+  modeSheetBuilt = true;
+  const ic = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+  const el = document.createElement('div'); el.id = 'modeSheet'; el.className = 'mode-sheet'; el.hidden = true;
+  el.innerHTML = `<div class="ms-box" role="dialog" aria-label="악기별 맞춤 모드">
+    <div class="ms-head"><button type="button" class="hd-btn ms-x" id="msClose" aria-label="닫기">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button><b>악기별 맞춤 모드</b><button type="button" class="btn primary sm" id="msDone">완료</button></div>
+    <p class="ms-lead">관악기와 현악기에 맞춰 소리를 듣는 방법을 바꿔요.</p>
+    <div class="ms-card ms-row"><span class="ms-ic">${ic('<path d="M3 12h11M14 8v8M14 12h7M18 9v6"/>')}</span><div class="ms-t"><b>트롬본·금관 슬라이드 거르기</b><small>슬라이드를 움직이거나 글리산도로 미끄러지는 중간 음은 세지 않고, 도착한 음만 판정해요.</small></div><button type="button" class="ms-sw" id="msGlide" role="switch" aria-label="트롬본·금관 슬라이드 거르기"><i></i></button></div>
+    <div class="ms-card"><div class="ms-row"><span class="ms-ic">${ic('<path d="M2 12c2-5 4-5 6 0s4 5 6 0 4-5 6 0"/>')}</span><div class="ms-t"><b>현악기 비브라토 중심음 모드</b><small>비브라토는 흔들림의 가운데 음으로 판정하고, 처음 짚은 자리와 음을 찾는 데 걸린 시간도 따로 봐요.</small></div></div>
+      <div class="ms-seg" id="msString" role="radiogroup" aria-label="현악기 모드"><button type="button" data-v="auto">자동</button><button type="button" data-v="on">항상 켜기</button><button type="button" data-v="off">끄기</button></div></div>
+    <div class="ms-card"><div class="ms-row"><span class="ms-ic">${ic('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>')}</span><div class="ms-t"><b>이조 악기</b><small>악보에 적힌 음과 실제 울리는 음이 다른 악기는 여기서 골라요. 악보 파일에 이조 정보가 있으면 자동으로 맞춰요.</small></div></div>
+      <div class="ms-chips" id="msTrans">${MS_TRANS.map(([v,a,b]) => `<button type="button" data-v="${v}"><b>${a}</b><small>${b}</small></button>`).join('')}</div></div>
+    <div class="ms-card"><div class="ms-row"><span class="ms-ic">${ic('<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l3-6"/>')}</span><div class="ms-t"><b>기준음</b><small>합주에서 맞추는 A 음 높이예요.</small></div>
+      <div class="ms-a4"><button type="button" class="btn sm" id="msA4Down" aria-label="1Hz 내리기">−</button><b class="num" id="msA4">440</b><span>Hz</span><button type="button" class="btn sm" id="msA4Up" aria-label="1Hz 올리기">+</button></div></div>
+      <div class="ms-seg ms-a4q" id="msA4Quick"><button type="button" data-v="440">440</button><button type="button" data-v="441">441</button><button type="button" data-v="442">442</button><button type="button" data-v="443">443</button></div></div>
+    <div class="ms-sub">빠른 연습 · 점검</div>
+    <div class="ms-grid">
+      <button type="button" data-go="tuner">${ic('<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l3-6"/><circle cx="12" cy="16" r="1.3" class="fill"/>')}<span>튜너</span></button>
+      <button type="button" data-go="wave">${ic('<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/>')}<span>소리 모양</span></button>
+      <button type="button" data-go="etude">${ic('<path d="M4 18h4V14h4v-4h4V6h4"/>')}<span>음계·음정 연습곡</span></button>
+      <button type="button" data-go="metro">${ic('<path d="M9 3h6l3 18H6z"/><path d="M12 15l5-8"/>')}<span>박자 맞추기</span></button>
+      <button type="button" data-go="hist">${ic('<path d="M4 19V5M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/>')}<span>연습 기록</span></button>
+      <button type="button" data-go="detail">${ic('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>')}<span>자세한 설정</span></button>
+    </div>
+    <p class="ms-foot">이어폰으로 박자기를 들으면 클릭 소리가 마이크에 섞이지 않아 더 정확해요. 모든 소리는 이 기기 안에서만 분석하고, 녹음하거나 어디로 보내지 않아요.</p>
+  </div>`;
+  document.body.appendChild(el);
+  const fire = (id, v) => { const t = $(id); if (t.type === 'checkbox') t.checked = v; else t.value = v; t.dispatchEvent(new Event('change')); syncModeSheet(); };
+  el.addEventListener('click', (ev) => { if (ev.target === el) closeModeSheet(); });
+  $('msClose').onclick = closeModeSheet; $('msDone').onclick = closeModeSheet;
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !el.hidden) closeModeSheet(); });
+  $('msGlide').onclick = () => fire('glideFilter', !S.glideFilter);
+  $('msString').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('stringMode', b.dataset.v); };
+  $('msTrans').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('transpose', b.dataset.v); };
+  $('msA4Quick').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('a4', b.dataset.v); };
+  $('msA4Down').onclick = () => fire('a4', Math.max(415, S.a4 - 1)); $('msA4Up').onclick = () => fire('a4', Math.min(450, S.a4 + 1));
+  el.querySelector('.ms-grid').onclick = (ev) => {
+    const b = ev.target.closest('button'); if (!b) return; const go = b.dataset.go; closeModeSheet();
+    const toTuner = () => { if (!document.body.classList.contains('ns-mode')) $('tabTuner').click(); };
+    if (go === 'tuner') { toTuner(); if (!$('tunerBtn').classList.contains('on')) setTimeout(() => $('tunerBtn').click(), 60); }
+    else if (go === 'wave') { toTuner(); setTimeout(() => { const w = $('waveCard'); if (w && w.classList.contains('off')) $('hdWave').click(); if (w) w.scrollIntoView({ behavior:'smooth', block:'center' }); }, 80); }
+    else if (go === 'etude') openDrawer('builtin');
+    else if (go === 'metro') { toTuner(); setTimeout(() => { if (!metro.on) $('metroBtn').click(); }, 60); }
+    else if (go === 'hist') { const h = $('history'); if (h && h.offsetParent) h.scrollIntoView({ behavior:'smooth', block:'start' }); else { $('tabScore').click(); setTimeout(() => { const h2 = $('history'); if (h2 && h2.offsetParent) h2.scrollIntoView({ behavior:'smooth', block:'start' }); }, 400); } }
+    else if (go === 'detail') openDetail();
+  };
+}
+function syncModeSheet(){
+  if (!modeSheetBuilt) return;
+  $('msGlide').classList.toggle('on', !!S.glideFilter); $('msGlide').setAttribute('aria-checked', !!S.glideFilter);
+  $('msString').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === S.stringMode));
+  $('msTrans').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === +S.transpose));
+  $('msA4').textContent = S.a4;
+  $('msA4Quick').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === +S.a4));
+}
+
 boot();
 })();
 
