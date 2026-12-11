@@ -1010,6 +1010,8 @@ body.sheet-open{overflow:hidden}
 .ms-grid button:hover{border-color:var(--accent)}
 .ms-foot{font-size:12px;color:var(--ink-3);line-height:1.5;margin:14px 4px 0}
 @media (max-width:420px){ .ms-row{flex-wrap:wrap} .ms-a4{width:100%;justify-content:flex-end} }
+/* score screen side tuner already shows note and status below the dial */
+body:not(.ns-mode) #gauge .g-line1,body:not(.ns-mode) #gauge .g-line2{display:none}
 </style></head><body>
 <div class="wrap">
   <header class="appbar">
@@ -3310,7 +3312,7 @@ function initDock(){
   };
   new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ['class'] }); place();
   // tablet/phone score screen: the floating feedback box steps aside while reading the results below
-  if ('IntersectionObserver' in window) { const seen = new Set(); const io = new IntersectionObserver((es) => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); document.body.classList.toggle('rep-view', seen.size > 0); }, { threshold: 0.01 }); ['report','history'].forEach(id => $(id) && io.observe($(id))); }
+  if ('IntersectionObserver' in window) { const seen = new Set(); const io = new IntersectionObserver((es) => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); document.body.classList.toggle('rep-view', seen.size > 0); }, { threshold: 0, rootMargin: '0px 0px -45% 0px' }); ['report','history'].forEach(id => $(id) && io.observe($(id))); }
 }
 
 /* ---------- report: overall score card + beat timeline (display only) ---------- */

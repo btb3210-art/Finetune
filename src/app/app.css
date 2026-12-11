@@ -997,3 +997,5 @@ body.sheet-open{overflow:hidden}
 .ms-grid button:hover{border-color:var(--accent)}
 .ms-foot{font-size:12px;color:var(--ink-3);line-height:1.5;margin:14px 4px 0}
 @media (max-width:420px){ .ms-row{flex-wrap:wrap} .ms-a4{width:100%;justify-content:flex-end} }
+/* score screen side tuner already shows note and status below the dial */
+body:not(.ns-mode) #gauge .g-line1,body:not(.ns-mode) #gauge .g-line2{display:none}

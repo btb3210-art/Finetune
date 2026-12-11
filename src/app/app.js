@@ -1976,7 +1976,7 @@ function initDock(){
   };
   new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ['class'] }); place();
   // tablet/phone score screen: the floating feedback box steps aside while reading the results below
-  if ('IntersectionObserver' in window) { const seen = new Set(); const io = new IntersectionObserver((es) => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); document.body.classList.toggle('rep-view', seen.size > 0); }, { threshold: 0.01 }); ['report','history'].forEach(id => $(id) && io.observe($(id))); }
+  if ('IntersectionObserver' in window) { const seen = new Set(); const io = new IntersectionObserver((es) => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); document.body.classList.toggle('rep-view', seen.size > 0); }, { threshold: 0, rootMargin: '0px 0px -45% 0px' }); ['report','history'].forEach(id => $(id) && io.observe($(id))); }
 }
 
 /* ---------- report: overall score card + beat timeline (display only) ---------- */
