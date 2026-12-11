@@ -386,7 +386,8 @@ function stopRef(){
 let padNote = null, padOct = 4;
 function padMark(){
   document.querySelectorAll('#tPadKeys button').forEach(b => b.classList.toggle('on', padNote != null && +b.dataset.pc === ((padNote%12)+12)%12));
-  if (padNote != null) $('tTarget').innerHTML = `기준음: <b>${midiName(padNote)}</b> <span style="color:var(--ink-3)">(${SOLFA[((padNote%12)+12)%12]}) 울리는 중</span>`;
+  if (padNote != null) { const pc = ((padNote%12)+12)%12, o = Math.floor(padNote/12) - 1, ENH = { 1:'C♯ = D♭', 3:'D♯ = E♭', 6:'F♯ = G♭', 8:'G♯ = A♭', 10:'A♯ = B♭' }, KO = { 1:'도♯ = 레♭', 3:'레♯ = 미♭', 6:'파♯ = 솔♭', 8:'솔♯ = 라♭', 10:'라♯ = 시♭' };
+    $('tTarget').innerHTML = ENH[pc] ? `기준음: <b>${ENH[pc]} (${o}옥타브)</b> <span style="color:var(--ink-3)">(${KO[pc]}) 울리는 중</span>` : `기준음: <b>${midiName(padNote)}</b> <span style="color:var(--ink-3)">(${SOLFA[pc]}) 울리는 중</span>`; }
   else if (!session) $('tTarget').innerHTML = noScore ? '아래 음을 누르면 그 소리가 나요' : '악보 음: <b>–</b>';
 }
 async function padPlay(written){
@@ -397,8 +398,12 @@ async function padPlay(written){
   startRef(); padNote = written; padMark();
 }
 function initNotePad(){
-  const keys = [0,2,4,5,7,9,11];   // C D E F G A B
-  $('tPadKeys').innerHTML = keys.map(k => `<button type="button" class="tkey" data-pc="${k}"><b>${NAMES[k]}</b><small>${SOLFA[k]}</small></button>`).join('');
+  // piano layout: 7 white keys on the bottom row, 5 sharp/flat keys on the top row between them
+  const whites = [0,2,4,5,7,9,11];   // C D E F G A B
+  const blacks = [[1,'C♯','D♭'],[3,'D♯','E♭'],[6,'F♯','G♭'],[8,'G♯','A♭'],[10,'A♯','B♭']];
+  const col = { 1: 2, 3: 4, 6: 8, 8: 10, 10: 12 };
+  $('tPadKeys').innerHTML = blacks.map(([k, sh, fl]) => `<button type="button" class="tkey blk" data-pc="${k}" style="grid-row:1;grid-column:${col[k]} / span 2" aria-label="${sh} 또는 ${fl}"><b>${sh}</b><b>${fl}</b></button>`).join('')
+    + whites.map((k, i) => `<button type="button" class="tkey" data-pc="${k}" style="grid-row:2;grid-column:${2*i+1} / span 2"><b>${NAMES[k]}</b><small>${SOLFA[k]}</small></button>`).join('');
   $('tPadKeys').onclick = (ev) => { const b = ev.target.closest('button'); if (b) padPlay((padOct+1)*12 + +b.dataset.pc); };
   const setOct = (d) => { padOct = clamp(padOct + d, 1, 7); $('tPadOct').textContent = padOct; if (padNote != null && refOsc) { const pc = ((padNote%12)+12)%12; stopRef(); padPlay((padOct+1)*12 + pc); } };
   $('tPadDown').onclick = () => setOct(-1); $('tPadUp').onclick = () => setOct(1);

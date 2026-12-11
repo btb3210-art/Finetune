@@ -156,7 +156,7 @@ details.settings.placed > .settings-panel{position:fixed;right:auto}
 .rp-grid button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .rp-grid button.on small{color:var(--accent-ink)}
 .tpad{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;display:flex;gap:6px;align-items:stretch}
-.tpad-keys{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.tpad-keys{flex:1;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
 .tkey{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;min-width:0}
 .tkey b{font-size:18px;line-height:1.1}
 .tkey small{font-size:10.5px;color:var(--ink-3)}
@@ -637,6 +637,14 @@ body.ns-mode .zoom-ctl,body.pick-mode .zoom-ctl{display:none}
   body:not(.ns-mode):not(.pick-mode) .side #posText{font-size:12px;margin-top:0!important}
   body:not(.ns-mode):not(.pick-mode) .score-scroll{height:calc(100dvh - 150px);min-height:420px}
 }
+/* sharp/flat keys on the note pad */
+.tkey.blk{background:#2a3140;border-color:#2a3140;color:#fff;padding:5px 0;gap:0;margin-inline:3px}
+.tkey.blk b{font-size:13px;line-height:1.15}
+.tkey.blk b + b{color:#c9d3e3}
+.tkey.blk.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tkey.blk.on b + b{color:var(--accent-ink)}
+body.ns-mode .tkey.blk{padding:6px 0} body.ns-mode .tkey.blk b{font-size:15px}
+@media (min-width:701px){ body.ns-mode .tkey.blk b{font-size:17px} }
 </style></head><body>
 <div class="wrap">
   <header class="appbar">
@@ -1332,7 +1340,8 @@ function stopRef(){
 let padNote = null, padOct = 4;
 function padMark(){
   document.querySelectorAll('#tPadKeys button').forEach(b => b.classList.toggle('on', padNote != null && +b.dataset.pc === ((padNote%12)+12)%12));
-  if (padNote != null) $('tTarget').innerHTML = `기준음: <b>${midiName(padNote)}</b> <span style="color:var(--ink-3)">(${SOLFA[((padNote%12)+12)%12]}) 울리는 중</span>`;
+  if (padNote != null) { const pc = ((padNote%12)+12)%12, o = Math.floor(padNote/12) - 1, ENH = { 1:'C♯ = D♭', 3:'D♯ = E♭', 6:'F♯ = G♭', 8:'G♯ = A♭', 10:'A♯ = B♭' }, KO = { 1:'도♯ = 레♭', 3:'레♯ = 미♭', 6:'파♯ = 솔♭', 8:'솔♯ = 라♭', 10:'라♯ = 시♭' };
+    $('tTarget').innerHTML = ENH[pc] ? `기준음: <b>${ENH[pc]} (${o}옥타브)</b> <span style="color:var(--ink-3)">(${KO[pc]}) 울리는 중</span>` : `기준음: <b>${midiName(padNote)}</b> <span style="color:var(--ink-3)">(${SOLFA[pc]}) 울리는 중</span>`; }
   else if (!session) $('tTarget').innerHTML = noScore ? '아래 음을 누르면 그 소리가 나요' : '악보 음: <b>–</b>';
 }
 async function padPlay(written){
@@ -1343,8 +1352,12 @@ async function padPlay(written){
   startRef(); padNote = written; padMark();
 }
 function initNotePad(){
-  const keys = [0,2,4,5,7,9,11];   // C D E F G A B
-  $('tPadKeys').innerHTML = keys.map(k => `<button type="button" class="tkey" data-pc="${k}"><b>${NAMES[k]}</b><small>${SOLFA[k]}</small></button>`).join('');
+  // piano layout: 7 white keys on the bottom row, 5 sharp/flat keys on the top row between them
+  const whites = [0,2,4,5,7,9,11];   // C D E F G A B
+  const blacks = [[1,'C♯','D♭'],[3,'D♯','E♭'],[6,'F♯','G♭'],[8,'G♯','A♭'],[10,'A♯','B♭']];
+  const col = { 1: 2, 3: 4, 6: 8, 8: 10, 10: 12 };
+  $('tPadKeys').innerHTML = blacks.map(([k, sh, fl]) => `<button type="button" class="tkey blk" data-pc="${k}" style="grid-row:1;grid-column:${col[k]} / span 2" aria-label="${sh} 또는 ${fl}"><b>${sh}</b><b>${fl}</b></button>`).join('')
+    + whites.map((k, i) => `<button type="button" class="tkey" data-pc="${k}" style="grid-row:2;grid-column:${2*i+1} / span 2"><b>${NAMES[k]}</b><small>${SOLFA[k]}</small></button>`).join('');
   $('tPadKeys').onclick = (ev) => { const b = ev.target.closest('button'); if (b) padPlay((padOct+1)*12 + +b.dataset.pc); };
   const setOct = (d) => { padOct = clamp(padOct + d, 1, 7); $('tPadOct').textContent = padOct; if (padNote != null && refOsc) { const pc = ((padNote%12)+12)%12; stopRef(); padPlay((padOct+1)*12 + pc); } };
   $('tPadDown').onclick = () => setOct(-1); $('tPadUp').onclick = () => setOct(1);

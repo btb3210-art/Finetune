@@ -143,7 +143,7 @@ details.settings.placed > .settings-panel{position:fixed;right:auto}
 .rp-grid button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .rp-grid button.on small{color:var(--accent-ink)}
 .tpad{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;display:flex;gap:6px;align-items:stretch}
-.tpad-keys{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.tpad-keys{flex:1;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
 .tkey{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;min-width:0}
 .tkey b{font-size:18px;line-height:1.1}
 .tkey small{font-size:10.5px;color:var(--ink-3)}
@@ -624,3 +624,11 @@ body.ns-mode .zoom-ctl,body.pick-mode .zoom-ctl{display:none}
   body:not(.ns-mode):not(.pick-mode) .side #posText{font-size:12px;margin-top:0!important}
   body:not(.ns-mode):not(.pick-mode) .score-scroll{height:calc(100dvh - 150px);min-height:420px}
 }
+/* sharp/flat keys on the note pad */
+.tkey.blk{background:#2a3140;border-color:#2a3140;color:#fff;padding:5px 0;gap:0;margin-inline:3px}
+.tkey.blk b{font-size:13px;line-height:1.15}
+.tkey.blk b + b{color:#c9d3e3}
+.tkey.blk.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tkey.blk.on b + b{color:var(--accent-ink)}
+body.ns-mode .tkey.blk{padding:6px 0} body.ns-mode .tkey.blk b{font-size:15px}
+@media (min-width:701px){ body.ns-mode .tkey.blk b{font-size:17px} }
