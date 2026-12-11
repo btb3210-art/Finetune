@@ -839,3 +839,83 @@ body.ns-mode .side .card.tuner{position:relative!important;top:auto!important}
 body.ns-mode .ns-ctl #countIn{display:none!important}
 body.ns-mode .ns-ctl #clickSound{grid-column:1/-1}
 #tunerBtn.on{color:var(--accent-ink)!important}
+
+/* ===== tuner screen = mockup (v36) ===== */
+/* header: ≡  Finetune  ~ ⚙ */
+.hd-btn{display:none;width:42px;height:42px;border-radius:12px;border:0;background:none;color:var(--ink-2);align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.hd-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hd-btn:hover{color:var(--ink)} .hd-btn.on{color:var(--accent)}
+#hdSet{display:inline-flex}
+body.ns-mode .hd-btn{display:inline-flex}
+body.ns-mode .appbar{display:grid!important;grid-template-columns:42px 1fr 42px 42px;align-items:center;gap:4px;max-width:560px;margin:0 auto 6px!important;padding:4px 0!important}
+body.ns-mode .appbar > :not(.hd-btn):not(.brand){display:none!important}
+body.ns-mode .brand{justify-content:center;gap:0!important}
+body.ns-mode .brand > svg,body.ns-mode .brand h1 > :not(.brand-en){display:none}
+body.ns-mode .brand h1{font-size:0!important}
+body.ns-mode .brand .brand-en{font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.01em;display:inline!important}
+/* one centred column like a phone */
+body.ns-mode .side{display:flex!important;flex-direction:column;max-width:560px!important;margin:0 auto!important;gap:12px!important;grid-template-columns:none!important}
+/* the dial */
+body.ns-mode .side .card.tuner{display:block!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+body.ns-mode .side .card.tuner > :not(#gauge){display:none!important}
+body.ns-mode .side .card.tuner #gauge{width:100%;max-width:440px;margin:0 auto!important;display:block!important;filter:none}
+#gauge text:not(.g-lab){display:inline}
+#gauge .g-arc{stroke:var(--accent)!important;filter:drop-shadow(0 0 6px var(--glow))}
+#gauge #gTol{stroke:var(--accent);stroke-opacity:.35}
+#gauge .g-lab{fill:var(--ink-2)}
+#gauge .g-cents{fill:var(--ink-3);font-size:11px}
+#gauge #gTicks line{stroke:var(--ink-3)}
+#gNeedle{stroke:var(--ink-3);transition:x2 .08s linear,y2 .08s linear}
+#gNeedle.live{stroke:var(--accent);filter:drop-shadow(0 0 5px var(--glow))}
+#gauge .g-line1{font-family:var(--f-mono)}
+/* beat card: rings, then "120 BPM ……… 4/4" */
+body.ns-mode .side .card:nth-child(2){display:grid!important;grid-template-columns:1fr auto!important;grid-template-areas:"beats beats" "tempo meter" "ctl ctl"!important;
+  gap:10px 8px!important;padding:16px 18px!important;border-radius:18px!important}
+body.ns-mode .side .beat-info{display:contents!important}
+body.ns-mode .side .bi-tempo{grid-area:tempo;display:flex;align-items:baseline;gap:6px;background:none;border:0;padding:0;color:inherit;cursor:pointer;font:inherit;justify-self:start}
+body.ns-mode .side .bi-meter{grid-area:meter;display:flex;align-items:baseline}
+body.ns-mode .side .beat-info small{display:none}
+body.ns-mode .side .beat-info b{font-size:26px;font-weight:700;color:var(--ink);line-height:1;font-family:var(--f-mono)}
+body.ns-mode .side .bi-tempo span{font-size:16px;font-weight:700;color:var(--ink-2)}
+.bi-caret{font-style:normal;font-size:12px;color:var(--ink-3);margin-left:2px;transition:transform .15s}
+.ctl-open .bi-caret{transform:rotate(180deg)}
+body.ns-mode .side #posText{display:none!important}
+body.ns-mode .ns-ctl{display:none!important}
+body.ns-mode .card.ctl-open .ns-ctl{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;border-top:1px solid var(--line);padding-top:12px}
+body.ns-mode .ns-ctl > .group{grid-column:1/-1!important;grid-row:auto!important}
+body.ns-mode .side .beats i{width:44px!important;height:44px!important;font-size:17px!important}
+/* sound-wave panel */
+.wave-card{display:none}
+body.ns-mode .wave-card{display:block;position:relative;padding:0!important;height:120px;border-radius:18px!important;overflow:hidden}
+body.ns-mode .wave-card.off{display:none}
+.wave-card canvas{width:100%;height:100%;display:block}
+.wave-hint{position:absolute;left:12px;bottom:8px;font-size:12px;color:var(--ink-3)}
+/* reference-note keys */
+.pad-card{display:none}
+body.ns-mode .pad-card{display:block;padding:0!important;border-radius:18px!important}
+.pad-card > summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;color:var(--ink);display:flex;align-items:baseline;gap:10px}
+.pad-card > summary::-webkit-details-marker{display:none}
+.pad-card > summary::after{content:'▾';margin-left:auto;color:var(--ink-3)}
+.pad-card[open] > summary::after{content:'▴'}
+.pad-card > summary small{font-weight:500;color:var(--ink-3);font-size:12px}
+.pad-card[open]{padding-bottom:14px!important}
+.pad-card .tuner-target,.pad-card .tpad{margin:0 14px!important;display:grid}
+.pad-card .tuner-target{display:block;margin-bottom:8px!important}
+/* bottom bar: 4 buttons */
+.dock{grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:center!important;padding:8px!important}
+.dock button{padding:8px 0 4px!important}
+.dk-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dk-ic svg .fill{fill:currentColor;stroke:none}
+body.ns-mode .dk-sc,body:not(.ns-mode) .dk-ns{display:none!important}
+#dkMetro .i-pause{display:none} #dkMetro.on .i-play{display:none} #dkMetro.on .i-pause{display:block}
+#dkLive.on .dk-ic{filter:drop-shadow(0 0 8px var(--glow))}
+.dk-play .dk-pi{margin-top:0!important;width:44px!important;height:44px!important;box-shadow:0 4px 18px var(--glow)!important}
+body.ns-mode .side{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
+body.ns-mode .side .stat-card{display:none!important}
+body.ns-mode .side .wave-card:not(.off){display:block!important}
+body.ns-mode .side .pad-card{display:block!important}
+#gauge .g-cents{font-size:10px}
+body.ns-mode .stage{display:block!important}
+body.ns-mode .side{width:100%!important;align-items:stretch!important;position:static!important;transform:none!important}
+body.ns-mode .side > .card{width:auto!important;max-width:none!important}
+@media (min-width:701px){ body.ns-mode .side .card.tuner #gauge{max-width:400px} }

@@ -685,14 +685,17 @@ document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeDra
 $('sampleBtn').onclick = async () => { fromDrawer = null; curSongId = null; curBuiltin = null; stopAll(false); $('report').hidden = true; lastSession=null; S.transpose = 0; $('transpose').value = 0; saveSettings(); await loadMusicXML(SAMPLE_XML, '샘플 에튀드'); };
 
 /* ---------------- tuner UI ---------------- */
-const G = { cx:130, cy:110, r:92 };
-function gaugePoint(c, r){ const a = Math.PI*(1 - (clamp(c,-50,50)+50)/100); return [G.cx + r*Math.cos(a), G.cy - r*Math.sin(a)]; }
+const G = { cx:130, cy:130, r:92 };
+// 270° dial: −50 cents at lower left, 0 at the top, +50 at lower right
+function gaugePoint(c, r){ const a = (225 - (clamp(c,-50,50)+50)*2.7) * Math.PI/180; return [G.cx + r*Math.cos(a), G.cy - r*Math.sin(a)]; }
 function drawGaugeTicks(){
-  let s=''; for (let c=-50;c<=50;c+=5){ const major = c%10===0; const [x1,y1]=gaugePoint(c,104), [x2,y2]=gaugePoint(c, c===0?86:major?93:98); s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--ink-3)" stroke-width="${c===0?2:major?1.2:.7}" opacity="${major?1:.6}"/>`;
-    if (major) { const [tx,ty]=gaugePoint(c,76); s+=`<text class="g-lab" x="${tx.toFixed(1)}" y="${(ty+3).toFixed(1)}" text-anchor="middle" font-size="${c===0?10:8.5}" fill="var(--ink-3)">${c>0?'+'+c:c}</text>`; } }
-  $('gTicks').innerHTML = s; drawGaugeTol();
+  let s=''; for (let c=-50;c<=50;c+=2){ const major = c%10===0; const [x1,y1]=gaugePoint(c,103), [x2,y2]=gaugePoint(c, major?91:97); s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${major?'var(--ink-2)':'var(--ink-3)'}" stroke-width="${major?1.6:.8}" stroke-linecap="round" opacity="${major?1:.7}"/>`;
+    if (major) { const [tx,ty]=gaugePoint(c,77); s+=`<text class="g-lab" x="${tx.toFixed(1)}" y="${(ty+4).toFixed(1)}" text-anchor="middle" font-size="${c===0?11:10}" fill="var(--ink-2)">${c>0?'+'+c:c}</text>`; } }
+  $('gTicks').innerHTML = s;
+  const [ax,ay]=gaugePoint(-50,110), [bx,by]=gaugePoint(50,110); $('gArc').setAttribute('d', `M${ax.toFixed(1)} ${ay.toFixed(1)} A110 110 0 1 1 ${bx.toFixed(1)} ${by.toFixed(1)}`);
+  drawGaugeTol();
 }
-function drawGaugeTol(){ document.documentElement.style.setProperty('--tol', (2*S.tolC) + '%'); const [x1,y1]=gaugePoint(-S.tolC,110), [x2,y2]=gaugePoint(S.tolC,110); $('gTol').setAttribute('d', `M${x1} ${y1} A110 110 0 0 1 ${x2} ${y2}`); }
+function drawGaugeTol(){ document.documentElement.style.setProperty('--tol', (2*S.tolC) + '%'); const [x1,y1]=gaugePoint(-S.tolC,97), [x2,y2]=gaugePoint(S.tolC,97); $('gTol').setAttribute('d', `M${x1} ${y1} A97 97 0 0 1 ${x2} ${y2}`); }
 let needleC = 0, lastTunerVoice = 0;
 const TUNER_GATE = 0.0025;
 const TUNER_STATUS = { ok: '정확해요 ✓', sharp: '높아요 ▼ 조금 내리세요', flat: '낮아요 ▲ 조금 올리세요', wait: '소리를 기다리는 중…', quiet: '소리가 작아요 — 휴대폰을 악기 가까이 두거나 [설정] → 마이크 감도 "높음"', off: '[튜너 켜기]를 누르면 소리를 들어요', demo: '예시 음', '': '' };
@@ -1875,27 +1878,92 @@ function initDock(){
   const goTab = (id) => $(id).click();
   $('dkTuner').onclick = () => goTab('tabTuner');
   $('dkScore').onclick = () => goTab('tabScore');
-  $('dkPlay').onclick = () => { const b = $('playBtn'); if (b && !b.disabled && b.offsetParent !== null) b.click(); else if (document.body.classList.contains('pick-mode')) flash('먼저 연습할 악보를 골라 주세요.'); };
+  $('dkPlay').onclick = () => { const b = $('playBtn'); if (b && !b.disabled) b.click(); else if (document.body.classList.contains('pick-mode')) flash('먼저 연습할 악보를 골라 주세요.'); };
+  $('dkMetro').onclick = () => $('metroBtn').click();
+  $('dkLive').onclick = () => $('tunerBtn').click();
   $('dkTap').onclick = () => { $('tapBtn').click(); $('dkTap').classList.add('hit'); setTimeout(() => $('dkTap').classList.remove('hit'), 120); };
-  $('dkSet').onclick = () => { const d = $('settings'); const r = d.closest('.rail'); if (r && !r.classList.contains('open') && getComputedStyle(d).display === 'none') { r.classList.add('open'); d.dataset.dockOpened = '1'; } setTimeout(() => { d.open = true; }, 0); };
+  const openSettings = () => { const d = $('settings'); const r = d.closest('.rail'); if (r && !r.classList.contains('open') && getComputedStyle(d).display === 'none') { r.classList.add('open'); d.dataset.dockOpened = '1'; } setTimeout(() => { d.open = true; }, 0); };
+  $('hdSet').onclick = openSettings;
   $('settings').addEventListener('toggle', () => { const d = $('settings'); if (!d.open && d.dataset.dockOpened) { delete d.dataset.dockOpened; const r = d.closest('.rail'); if (r) r.classList.remove('open'); } });
-  // beat card: big BPM and meter, plus TEMPO / MEASURE labels for the score HUD
+  $('hdMenu').onclick = () => $('songsBtn').click();
+  // beat card: big BPM (tap to open tempo controls) and meter
   const card = $('beats').closest('.card');
   const info = document.createElement('div'); info.className = 'beat-info';
-  info.innerHTML = '<div class="bi-tempo"><small>템포</small><b class="num" id="biBpm">80</b><span>BPM</span></div><div class="bi-meter"><small>박자</small><b class="num" id="biMeter">4/4</b></div>';
+  info.innerHTML = '<button type="button" class="bi-tempo" id="biTempo" aria-expanded="false"><small>템포</small><b class="num" id="biBpm">80</b><span>BPM</span><i class="bi-caret">▾</i></button><div class="bi-meter"><small>박자</small><b class="num" id="biMeter">4/4</b></div>';
   card.appendChild(info);
+  $('biTempo').onclick = () => { const o = card.classList.toggle('ctl-open'); $('biTempo').setAttribute('aria-expanded', o); };
   $('posText').insertAdjacentHTML('beforebegin', '<small class="pos-lab">마디</small>');
+  // sound-wave panel: microphone wave on the left, pitch steadiness line on the right
+  const wave = document.createElement('div'); wave.className = 'card wave-card'; wave.id = 'waveCard';
+  wave.innerHTML = '<canvas id="waveCv" aria-label="소리 모양과 음정 흐름"></canvas><span class="wave-hint" id="waveHint">튜너를 켜면 소리 모양이 보여요</span>';
+  card.parentElement.appendChild(wave);
+  let showWave = true; try { showWave = localStorage.getItem('practice-coach-ui-wave') !== '0'; } catch(e) {}
+  const applyWave = () => { wave.classList.toggle('off', !showWave); $('hdWave').classList.toggle('on', showWave); };
+  $('hdWave').onclick = () => { showWave = !showWave; try { localStorage.setItem('practice-coach-ui-wave', showWave ? '1' : '0'); } catch(e) {} applyWave(); };
+  applyWave();
+  // reference-note keys: their own folding card under the wave panel on the tuner screen
+  const padCard = document.createElement('details'); padCard.className = 'card pad-card'; padCard.id = 'padCard';
+  padCard.innerHTML = '<summary>기준음 듣기 <small>C · C♯ · D … 누르면 그 음이 나요</small></summary>';
+  wave.after(padCard); card.parentElement.querySelector(':scope > .card:nth-child(3)').classList.add('stat-card'); padCard.appendChild($('tTarget')); padCard.appendChild($('tPad'));
+  const hist = new Array(160).fill(null); let lastPush = 0;
+  const cv = $('waveCv'), g2 = cv.getContext('2d');
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#34d399';
+  const drawWave = (now) => {
+    requestAnimationFrame(drawWave);
+    if (!document.body.classList.contains('ns-mode') || !showWave || document.hidden) return;
+    const w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== Math.round(w*dpr)) { cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); }
+    g2.setTransform(dpr,0,0,dpr,0,0); g2.clearRect(0,0,w,h);
+    const mid = w*0.5, acc = css('--accent'), cy = css('--cyan'), line = css('--line');
+    // grid on the right half
+    g2.strokeStyle = line; g2.lineWidth = 1; g2.globalAlpha = .6;
+    for (let x = mid; x <= w; x += (w-mid)/6) { g2.beginPath(); g2.moveTo(x,0); g2.lineTo(x,h); g2.stroke(); }
+    for (let k = 1; k < 4; k++) { const y = h*k/4; g2.beginPath(); g2.moveTo(mid,y); g2.lineTo(w,y); g2.stroke(); }
+    g2.globalAlpha = 1;
+    // left: live wave (bars)
+    const live = analyser && buf && (tunerOnly || session || metro.on);
+    $('waveHint').hidden = !!live;
+    const bars = 46, bw = mid/bars;
+    for (let i = 0; i < bars; i++) {
+      let a = 0; if (live) { const seg = Math.floor(buf.length/bars); for (let k = 0; k < seg; k += 4) a = Math.max(a, Math.abs(buf[i*seg+k])); a = Math.min(1, a*6); }
+      const bh = Math.max(2, a*h*0.85); const x = i*bw + bw*0.2;
+      const grd = g2.createLinearGradient(0, h/2 - bh/2, 0, h/2 + bh/2); grd.addColorStop(0, cy); grd.addColorStop(.5, acc); grd.addColorStop(1, cy);
+      g2.fillStyle = grd; g2.globalAlpha = live ? .9 : .25; g2.fillRect(x, h/2 - bh/2, bw*0.6, bh);
+    }
+    g2.globalAlpha = 1;
+    // right: pitch steadiness (cents over time)
+    if (now - lastPush > 40) { lastPush = now; hist.shift(); hist.push($('tNote').textContent !== '–' ? clamp(needleC, -50, 50) : null); }
+    g2.strokeStyle = acc; g2.lineWidth = 2; g2.shadowColor = acc; g2.shadowBlur = 6; g2.beginPath();
+    let pen = false; const step = (w - mid)/(hist.length - 1);
+    hist.forEach((c, i) => { const x = mid + i*step; if (c == null) { pen = false; return; } const y = h/2 - (c/50)*(h*0.42); if (!pen) { g2.moveTo(x,y); pen = true; } else g2.lineTo(x,y); });
+    g2.stroke(); g2.shadowBlur = 0;
+    const lastC = hist[hist.length-1]; if (lastC != null) { g2.fillStyle = acc; g2.beginPath(); g2.arc(w - 3, h/2 - (lastC/50)*(h*0.42), 3.5, 0, 7); g2.fill(); }
+    // centre line
+    g2.fillStyle = acc; g2.shadowColor = acc; g2.shadowBlur = 8; g2.fillRect(mid - 1, 0, 2, h); g2.shadowBlur = 0;
+  };
+  requestAnimationFrame(drawWave);
+  // words inside the dial: "A4 = 440.0 Hz" and "정확해요 (+3 cents)"
+  const STAT = { ok:'정확해요', sharp:'높아요', flat:'낮아요', wait:'소리를 기다리는 중', quiet:'소리가 작아요 — 악기에 더 가까이', off:'아래 (•) 튜너 켜기를 누르세요', demo:'예시 음', '':'' };
   const sync = () => {
     const b = $('playBtn'), stop = b.classList.contains('stop');
     $('dkPlay').classList.toggle('stop', stop); $('dkPlayLab').textContent = stop ? '정지' : '연습 시작';
-    $('dkTuner').classList.toggle('on', $('tabTuner').classList.contains('on')); $('dkScore').classList.toggle('on', $('tabScore').classList.contains('on'));
     $('dkPlay').classList.toggle('off', document.body.classList.contains('pick-mode'));
+    $('dkMetro').classList.toggle('on', metro.on);
+    const tOn = $('tunerBtn').classList.contains('on'); $('dkLive').classList.toggle('on', tOn); $('dkLiveLab').textContent = tOn ? '튜너 끄기' : '튜너 켜기';
+    $('dkTuner').classList.toggle('on', $('tabTuner').classList.contains('on'));
     $('biBpm').textContent = $('bpm').value || S.bpm;
     $('biMeter').textContent = noScore ? ($('freeMeter').value || '4/4') : (scoreMeterText() || '');
     $('a4Line').textContent = `A4 = ${S.a4} Hz`;
+    const note = $('tNote').textContent, k = $('tStatus').dataset.k || '';
+    $('gLine1').textContent = note && note !== '–' ? `${note}${$('tOct').textContent} = ${$('tHz').textContent}` : `A4 = ${S.a4} Hz`;
+    const c = Math.round(needleC);
+    $('gLine2').textContent = (k === 'ok' || k === 'sharp' || k === 'flat') ? `${STAT[k]} (${c > 0 ? '+' + c : c} cents)` : (STAT[k] != null ? STAT[k] : '');
+    $('gLine2').setAttribute('fill', k === 'ok' ? 'var(--good)' : k === 'sharp' ? 'var(--sharp)' : k === 'flat' ? 'var(--flat)' : 'var(--ink-3)');
+    $('gNeedle').classList.toggle('live', !!(note && note !== '–'));
   };
   const scoreMeterText = () => { const t = ($('scoreInfo').textContent || '').match(/(\d+\/\d+)/); return t ? t[1] : ''; };
-  setInterval(sync, 250); sync();
+  setInterval(sync, 120); sync();
   // tuner screen: tempo / meter / metronome controls live inside the beat card instead of the top box
   const box = document.createElement('div'); box.className = 'ns-ctl'; box.id = 'nsCtl'; card.appendChild(box);
   const moveIds = ['tempoGroup', 'freeGroup', 'metroGroup', 'metroBtn', 'tunerBtn'];

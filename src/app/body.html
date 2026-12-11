@@ -1,10 +1,13 @@
 <div class="wrap">
   <header class="appbar">
+    <button type="button" class="hd-btn hd-menu" id="hdMenu" aria-label="악보함 열기"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <div class="brand">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/><g stroke="var(--accent-ink)" stroke-width="1.4" opacity=".55"><line x1="6" y1="10" x2="26" y2="10"/><line x1="6" y1="14" x2="26" y2="14"/><line x1="6" y1="18" x2="26" y2="18"/><line x1="6" y1="22" x2="26" y2="22"/></g><ellipse cx="13" cy="20" rx="3.6" ry="2.7" fill="var(--accent-ink)" transform="rotate(-20 13 20)"/><rect x="15.6" y="7" width="1.8" height="13" fill="var(--accent-ink)"/></svg>
       <div><h1>파인튠 <span class="brand-en">Finetune</span></h1><small>연주를 듣고 음정·박자를 짚어 주는 연습 앱</small></div>
     </div>
     <div class="spacer"></div>
+    <button type="button" class="hd-btn" id="hdWave" aria-label="소리 모양 보기 켜기/끄기"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/></svg></button>
+    <button type="button" class="hd-btn" id="hdSet" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <span class="chip" id="micChip"><span class="dot"></span><span id="micText">마이크 꺼짐</span></span>
     <span class="chip" id="latChip" title="소리 지연 보정값"><span class="num" id="latText">지연 보정 0ms</span></span>
     <span class="cur-title" id="curTitle">개인 연습</span>
@@ -151,13 +154,17 @@
         <h3>튜너</h3>
         <div class="tuner-target" id="tTarget">악보 음: <b>–</b></div>
         <div class="tuner-note"><span class="big" id="tNote">–</span><span class="oct" id="tOct"></span></div>
-        <svg id="gauge" viewBox="0 0 260 120" role="img" aria-label="음정 게이지">
-          <path d="M20 110 A110 110 0 0 1 240 110" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/>
-          <path id="gTol" fill="none" stroke="var(--good)" stroke-opacity=".28" stroke-width="14"/>
+        <svg id="gauge" viewBox="0 0 260 236" role="img" aria-label="음정 게이지">
+          <defs><radialGradient id="gHubG" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#1d3346"/><stop offset="1" stop-color="#0d1b28"/></radialGradient></defs>
+          <path id="gArc" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" class="g-arc"/>
+          <path id="gTol" fill="none" stroke="var(--good)" stroke-opacity=".16" stroke-width="18"/>
           <g id="gTicks"></g>
-          <line id="gNeedle" x1="130" y1="110" x2="130" y2="18" stroke="var(--ink-3)" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="130" cy="110" r="6" fill="var(--ink)"/>
-          <text x="18" y="98" font-size="12" fill="var(--flat)">♭ 낮음</text><text x="242" y="98" font-size="12" fill="var(--sharp)" text-anchor="end">높음 ♯</text>
+          <text class="g-cents" x="130" y="176" text-anchor="middle" font-size="9" fill="var(--ink-3)">cents</text>
+          <circle class="g-hub-ring" cx="130" cy="130" r="27" fill="url(#gHubG)" stroke="var(--line)" stroke-width="2"/>
+          <line id="gNeedle" x1="130" y1="130" x2="130" y2="38" stroke="var(--ink-3)" stroke-width="4.5" stroke-linecap="round"/>
+          <circle class="g-hub" cx="130" cy="130" r="9" fill="var(--accent)"/>
+          <text id="gLine1" class="g-line1" x="130" y="206" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">A4 = 440 Hz</text>
+          <text id="gLine2" class="g-line2" x="130" y="226" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink-3)"></text>
         </svg>
         <div class="cents-read" id="tCents">±0 c</div>
         <div class="tuner-status" id="tStatus"></div>
@@ -256,9 +263,10 @@
   </div>
 </div>
 <nav class="dock" id="dock" aria-label="주요 버튼">
-    <button type="button" id="dkTuner"><span class="dk-ic">♪</span><span>튜너</span></button>
-    <button type="button" id="dkScore"><span class="dk-ic">𝄞</span><span>악보</span></button>
-    <button type="button" id="dkPlay" class="dk-play"><span class="dk-ic dk-pi" aria-hidden="true"></span><span id="dkPlayLab">연습 시작</span></button>
-    <button type="button" id="dkTap"><span class="dk-ic">☝</span><span>탭 템포</span></button>
-    <button type="button" id="dkSet"><span class="dk-ic">⚙</span><span>설정</span></button>
-  </nav>
+  <button type="button" id="dkMetro" class="dk-ns"><span class="dk-ic"><svg viewBox="0 0 24 24" class="i-play"><path d="M7 5l12 7-12 7z" class="fill"/></svg><svg viewBox="0 0 24 24" class="i-pause"><rect x="6" y="5" width="4" height="14" rx="1" class="fill"/><rect x="14" y="5" width="4" height="14" rx="1" class="fill"/></svg></span><span>박자기</span></button>
+  <button type="button" id="dkTuner" class="dk-sc"><span class="dk-ic"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l3-6"/><circle cx="12" cy="16" r="1.4" class="fill"/></svg></span><span>튜너</span></button>
+  <button type="button" id="dkPlay" class="dk-play dk-sc"><span class="dk-ic dk-pi" aria-hidden="true"></span><span id="dkPlayLab">연습 시작</span></button>
+  <button type="button" id="dkTap"><span class="dk-ic"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L4 14.6a1.4 1.4 0 0 1 2.2-1.7L9 15"/></svg></span><span>탭 템포</span></button>
+  <button type="button" id="dkLive"><span class="dk-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" class="fill"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></span><span id="dkLiveLab">튜너 켜기</span></button>
+  <button type="button" id="dkScore" class="dk-ns"><span class="dk-ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M10 13l-2 2 2 2M14 13l2 2-2 2"/></svg></span><span>악보</span></button>
+</nav>
