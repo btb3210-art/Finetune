@@ -831,7 +831,7 @@ body.ns-mode .ns-ctl #freeGroup .row,body.ns-mode .ns-ctl #metroGroup .row{displ
 body.ns-mode .ns-ctl #freeGroup select,body.ns-mode .ns-ctl #metroGroup select{width:100%;height:44px}
 body.ns-mode .ns-ctl #vol{grid-column:1/-1;width:100%!important}
 body.ns-mode .ns-ctl #metroBtn,body.ns-mode .ns-ctl #tunerBtn{height:48px;font-size:16px;font-weight:700}
-body.ns-mode .ns-ctl #metroBtn.on,body.ns-mode .ns-ctl #tunerBtn.on{border-color:var(--accent);color:var(--accent)}
+body.ns-mode .ns-ctl #metroBtn.on,body.ns-mode .ns-ctl #tunerBtn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 0 18px var(--glow)}
 @media (min-width:701px){
   body.ns-mode .ns-ctl{grid-template-columns:minmax(0,1.3fr) minmax(0,.5fr) minmax(0,.5fr);gap:12px 14px}
   body.ns-mode .ns-ctl > .group{grid-column:auto}
@@ -848,6 +848,10 @@ body.ns-mode .side .card.tuner{position:relative!important;top:auto!important}
   body.ns-mode .ns-ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
   body.ns-mode .ns-ctl > .group{grid-column:1/-1!important;grid-row:auto!important}
 }
+/* tuner screen: the metronome starts on beat 1 right away, so no count-in box here */
+body.ns-mode .ns-ctl #countIn{display:none!important}
+body.ns-mode .ns-ctl #clickSound{grid-column:1/-1}
+#tunerBtn.on{color:var(--accent-ink)!important}
 </style></head><body>
 <div class="wrap">
   <header class="appbar">
