@@ -688,7 +688,8 @@ $('sampleBtn').onclick = async () => { fromDrawer = null; curSongId = null; curB
 const G = { cx:130, cy:110, r:92 };
 function gaugePoint(c, r){ const a = Math.PI*(1 - (clamp(c,-50,50)+50)/100); return [G.cx + r*Math.cos(a), G.cy - r*Math.sin(a)]; }
 function drawGaugeTicks(){
-  let s=''; for (let c=-50;c<=50;c+=10){ const [x1,y1]=gaugePoint(c,104), [x2,y2]=gaugePoint(c, c%50===0||c===0?88:95); s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--ink-3)" stroke-width="${c===0?2:1}"/>`; }
+  let s=''; for (let c=-50;c<=50;c+=5){ const major = c%10===0; const [x1,y1]=gaugePoint(c,104), [x2,y2]=gaugePoint(c, c===0?86:major?93:98); s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--ink-3)" stroke-width="${c===0?2:major?1.2:.7}" opacity="${major?1:.6}"/>`;
+    if (major) { const [tx,ty]=gaugePoint(c,76); s+=`<text class="g-lab" x="${tx.toFixed(1)}" y="${(ty+3).toFixed(1)}" text-anchor="middle" font-size="${c===0?10:8.5}" fill="var(--ink-3)">${c>0?'+'+c:c}</text>`; } }
   $('gTicks').innerHTML = s; drawGaugeTol();
 }
 function drawGaugeTol(){ document.documentElement.style.setProperty('--tol', (2*S.tolC) + '%'); const [x1,y1]=gaugePoint(-S.tolC,110), [x2,y2]=gaugePoint(S.tolC,110); $('gTol').setAttribute('d', `M${x1} ${y1} A110 110 0 0 1 ${x2} ${y2}`); }
@@ -1858,7 +1859,7 @@ function initPhoneLayout(){
 }
 async function boot(){
   if (window.claude) document.body.classList.add('nomic');
-  bindSettings(); initSettingsPopover(); initScoreMenu(); initNotePad(); initSubButtons(); initTapTempo(); initPhoneLayout(); drawGaugeTicks(); initSongs();
+  bindSettings(); initSettingsPopover(); initScoreMenu(); initNotePad(); initSubButtons(); initTapTempo(); initPhoneLayout(); drawGaugeTicks(); initSongs(); initDock();
   try { pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([$('pdfWorkerSrc').textContent], { type:'text/javascript' })); } catch(e) {}
   initOSMD();
   loadNoScore();
@@ -1868,5 +1869,34 @@ async function boot(){
 }
 // test hooks
 window.__coach = { get master(){return master;}, updateTuner, get ctx(){return ctx;}, loadInstrument, instCache, playTone, makeProcessor, yin, detectOnsets, analyzeScore, analyzeFree, analyzeAndReport, get score(){return score;}, S, setLast(s){ lastSession = s; }, buildClicks };
+/* ---------- screen layout only: bottom dock, beat info row, score HUD labels (no analysis code here) ---------- */
+function initDock(){
+  const dock = $('dock'); if (!dock) return;
+  const goTab = (id) => $(id).click();
+  $('dkTuner').onclick = () => goTab('tabTuner');
+  $('dkScore').onclick = () => goTab('tabScore');
+  $('dkPlay').onclick = () => { const b = $('playBtn'); if (b && !b.disabled && b.offsetParent !== null) b.click(); else if (document.body.classList.contains('pick-mode')) flash('먼저 연습할 악보를 골라 주세요.'); };
+  $('dkTap').onclick = () => { $('tapBtn').click(); $('dkTap').classList.add('hit'); setTimeout(() => $('dkTap').classList.remove('hit'), 120); };
+  $('dkSet').onclick = () => { const d = $('settings'); const r = d.closest('.rail'); if (r && !r.classList.contains('open') && getComputedStyle(d).display === 'none') { r.classList.add('open'); d.dataset.dockOpened = '1'; } setTimeout(() => { d.open = true; }, 0); };
+  $('settings').addEventListener('toggle', () => { const d = $('settings'); if (!d.open && d.dataset.dockOpened) { delete d.dataset.dockOpened; const r = d.closest('.rail'); if (r) r.classList.remove('open'); } });
+  // beat card: big BPM and meter, plus TEMPO / MEASURE labels for the score HUD
+  const card = $('beats').closest('.card');
+  const info = document.createElement('div'); info.className = 'beat-info';
+  info.innerHTML = '<div class="bi-tempo"><small>템포</small><b class="num" id="biBpm">80</b><span>BPM</span></div><div class="bi-meter"><small>박자</small><b class="num" id="biMeter">4/4</b></div>';
+  card.appendChild(info);
+  $('posText').insertAdjacentHTML('beforebegin', '<small class="pos-lab">마디</small>');
+  const sync = () => {
+    const b = $('playBtn'), stop = b.classList.contains('stop');
+    $('dkPlay').classList.toggle('stop', stop); $('dkPlayLab').textContent = stop ? '정지' : '연습 시작';
+    $('dkTuner').classList.toggle('on', $('tabTuner').classList.contains('on')); $('dkScore').classList.toggle('on', $('tabScore').classList.contains('on'));
+    $('dkPlay').classList.toggle('off', document.body.classList.contains('pick-mode'));
+    $('biBpm').textContent = $('bpm').value || S.bpm;
+    $('biMeter').textContent = noScore ? ($('freeMeter').value || '4/4') : (scoreMeterText() || '');
+    $('a4Line').textContent = `A4 = ${S.a4} Hz`;
+  };
+  const scoreMeterText = () => { const t = ($('scoreInfo').textContent || '').match(/(\d+\/\d+)/); return t ? t[1] : ''; };
+  setInterval(sync, 250); sync();
+}
 boot();
 })();
+

@@ -637,7 +637,7 @@ body.ns-mode .tkey.blk{padding:6px 0} body.ns-mode .tkey.blk b{font-size:15px}
 @media (min-width:701px){ body.ns-mode .tkey.blk b{font-size:17px} }
 
 /* ===== dark studio look (visual only) ===== */
-.card,.rail,.tabs,.history,.report,.panel,.settings-panel{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.settings-panel{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .card,.rail,.tabs,.history,.report{box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px rgba(0,0,0,.18)}
 .brand svg{filter:drop-shadow(0 0 10px var(--glow))}
 .brand h1{letter-spacing:-.02em}
@@ -682,3 +682,116 @@ select.inp,.inp,.rail select,.rail input:not([type=range]):not([type=checkbox]){
 .toast{background:#e8f1f5;color:#0b1622;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 :root[data-theme="light"] .toast{background:var(--ink);color:var(--surface)}
 .drawer-box{background:var(--bg);background-image:var(--bg-img)}
+
+/* ===== mockup layout (screen layout only) ===== */
+/* bottom dock replaces the top tabs */
+.tabs{display:none!important}
+.dock{position:fixed;z-index:35;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:min(560px,calc(100% - 20px));
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:2px;padding:6px 8px 8px;background:rgba(13,27,40,.94);border:1px solid var(--line);
+  border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.45)}
+:root[data-theme="light"] .dock{background:rgba(255,255,255,.96);box-shadow:0 8px 30px rgba(10,20,40,.18)}
+.dock button{border:0;background:none;color:var(--ink-3);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:600;padding:6px 0 2px;border-radius:12px;cursor:pointer;touch-action:manipulation;min-width:0;white-space:nowrap}
+.dk-ic{font-size:21px;line-height:1;height:24px;display:flex;align-items:center;transition:transform .1s}
+.dock button.on{color:var(--accent)} .dock button.on .dk-ic{text-shadow:0 0 12px var(--glow)}
+.dock .dk-play{color:var(--ink)}
+.dk-play .dk-pi{width:56px;height:56px;border-radius:50%;background:var(--accent);margin-top:-26px;box-shadow:0 0 0 5px var(--bg),0 6px 26px var(--glow);justify-content:center}
+.dk-pi::before{content:'';border-left:17px solid var(--accent-ink);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.dk-play.stop .dk-pi{background:var(--bad);box-shadow:0 0 0 5px var(--bg),0 6px 26px rgba(239,68,68,.45)}
+.dk-play.stop .dk-pi::before{border:0;width:17px;height:17px;background:#fff;border-radius:3px;margin:0}
+.dk-play.off{opacity:.4}
+#dkTap.hit .dk-ic{color:var(--accent);transform:scale(1.2)}
+body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 100px)!important}
+.toast{bottom:calc(env(safe-area-inset-bottom,0px) + 100px)!important}
+.brand small{display:none}
+@media (max-width:1199px){ #latChip{display:none} }
+
+/* gauge numbers */
+.g-lab{font-family:var(--f-mono);font-weight:600}
+.a4-line,.beat-info,.pos-lab{display:none}
+
+/* [튜너·박자기]: big gauge, note name, "A4 = 440 Hz", status — like the tuner mockup */
+body.ns-mode .side .card.tuner{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-areas:"gauge gauge gauge" "note note note" "a4 a4 a4" "status status status" "cents hz level" "target target target" "pad pad pad"!important;
+  gap:2px 8px!important;padding:16px 16px 14px!important;align-items:center}
+body.ns-mode .side .card.tuner h3{display:none}
+body.ns-mode .side .card.tuner #gauge{grid-area:gauge!important;display:block;width:100%;max-width:520px;max-height:none!important;justify-self:center;margin:0!important}
+body.nomic.ns-mode .side .card.tuner #gauge{display:none}
+body.nomic.ns-mode .side .card.tuner .mini-meter{grid-area:gauge;height:16px;margin:8px 0}
+body.ns-mode .side .card.tuner .tuner-note{grid-area:note!important;justify-content:center!important;align-self:center!important;margin-top:-6px;min-width:0}
+body.ns-mode .side .card.tuner .tuner-note .big{font-size:clamp(60px,15vw,104px)!important}
+body.ns-mode .side .card.tuner .tuner-note .oct{font-size:clamp(20px,4.5vw,32px)!important}
+body.ns-mode .side .card.tuner .tuner-meta{display:contents!important}
+body.ns-mode .side .card.tuner .a4-line{display:block;grid-area:a4;text-align:center;font-size:clamp(17px,3.6vw,22px);font-weight:600;color:var(--ink)}
+body.ns-mode .side .card.tuner .tuner-status{grid-area:status!important;font-size:clamp(15px,3.2vw,19px)!important;padding:2px 0 8px!important}
+body.ns-mode .side .card.tuner .cents-read{grid-area:cents!important;font-size:15px!important;text-align:left!important;color:var(--ink-2)}
+body.ns-mode .side .card.tuner #tHz{grid-area:hz!important;text-align:center!important;font-size:15px!important;font-weight:600;color:var(--ink-2)}
+body.ns-mode .side .card.tuner #tLevel{grid-area:level!important;text-align:right!important;font-size:12px!important;margin:0!important;display:block}
+body.ns-mode .side .card.tuner .tuner-target{grid-area:target!important;margin-top:8px!important}
+body.ns-mode .side .card.tuner .tpad{grid-area:pad!important;max-width:640px;width:100%;justify-self:center}
+
+/* metronome card: 1-2-3-4 rings joined by a line, "80 BPM" left and "4/4" right */
+body.ns-mode .side .card:nth-child(2){display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"beats beats" "tempo meter" "pos pos";
+  gap:14px 12px!important;padding:18px 22px 14px!important;align-items:end;justify-items:stretch}
+body.ns-mode .side .card:nth-child(2) h3{display:none!important}
+body.ns-mode .side .beats{grid-area:beats;display:flex;justify-content:space-between;position:relative;max-width:none!important;width:100%;gap:6px!important}
+body.ns-mode .side .beats::before{content:'';position:absolute;left:24px;right:24px;top:50%;height:2px;background:var(--line);transform:translateY(-1px)}
+body.ns-mode .side .beats i{width:48px!important;height:48px!important;font-size:19px!important;border-width:2px!important;position:relative;z-index:1;background:var(--bg)}
+body.ns-mode .side .beats i.on{background:#0f3a33}
+:root[data-theme="light"] body.ns-mode .side .beats i.on{background:var(--accent-soft)}
+body.ns-mode .side .beat-info{display:contents}
+body.ns-mode .side .bi-tempo{grid-area:tempo;display:flex;align-items:baseline;gap:6px}
+body.ns-mode .side .bi-meter{grid-area:meter;display:flex;align-items:baseline}
+body.ns-mode .side .beat-info small{display:none}
+body.ns-mode .side .beat-info b{font-size:30px;font-weight:700;color:var(--ink);line-height:1}
+body.ns-mode .side .bi-tempo span{font-size:18px;font-weight:700;color:var(--ink-2)}
+body.ns-mode .side #posText{grid-area:pos;text-align:center;margin:0!important;font-size:13px}
+
+/* score screen on phones and tablets: floating feedback bar at the bottom (음정 · 템포 · 마디) */
+@media (max-width:1199px){
+  body:not(.ns-mode):not(.pick-mode){padding-bottom:calc(env(safe-area-inset-bottom,0px) + 210px)!important}
+  body:not(.ns-mode):not(.pick-mode) .stage{grid-template-columns:minmax(0,1fr)!important}
+  body:not(.ns-mode):not(.pick-mode) .side{position:fixed!important;z-index:30;left:50%!important;right:auto!important;transform:translateX(-50%);top:auto!important;
+    bottom:calc(env(safe-area-inset-bottom,0px) + 88px);width:min(720px,calc(100% - 20px));margin:0!important;order:0!important;
+    display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;gap:8px!important;padding:8px!important;
+    background:rgba(11,22,34,.92)!important;border:1px solid rgba(52,211,153,.4);border-radius:18px;
+    box-shadow:0 0 26px rgba(52,211,153,.16),0 12px 40px rgba(0,0,0,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  :root[data-theme="light"] body:not(.ns-mode):not(.pick-mode) .side{background:rgba(255,255,255,.95)!important}
+  body:not(.ns-mode):not(.pick-mode) .side .card{padding:8px 12px!important;background:var(--surface-2)!important;border-radius:12px!important;box-shadow:none!important;min-width:0}
+  body:not(.ns-mode):not(.pick-mode) .side .card:nth-child(3){display:none!important}
+  body:not(.ns-mode):not(.pick-mode) .side .card h3{display:none!important}
+  /* 음정 */
+  body:not(.ns-mode):not(.pick-mode) .side .card.tuner{display:grid!important;grid-template-columns:auto auto minmax(0,1fr)!important;
+    grid-template-areas:"lab lab lab" "note cents meter"!important;gap:2px 10px!important;align-items:center}
+  body:not(.ns-mode):not(.pick-mode) .side .card.tuner::before{content:'음정';grid-area:lab;font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.08em}
+  body:not(.ns-mode):not(.pick-mode) .side .card.tuner > :not(.tuner-note):not(.cents-read):not(.mini-meter){display:none!important}
+  body:not(.ns-mode):not(.pick-mode) .side .tuner-note{grid-area:note!important;min-width:44px!important}
+  body:not(.ns-mode):not(.pick-mode) .side .tuner-note .big{font-size:30px!important}
+  body:not(.ns-mode):not(.pick-mode) .side .tuner-note .oct{font-size:13px!important}
+  body:not(.ns-mode):not(.pick-mode) .side .cents-read{grid-area:cents!important;font-size:15px!important;min-width:52px}
+  body:not(.ns-mode):not(.pick-mode) .side .mini-meter{grid-area:meter!important;display:block!important;position:relative;height:12px;border-radius:6px;background:var(--bg);overflow:hidden;margin:0}
+  body:not(.ns-mode):not(.pick-mode) .side .mini-meter .mm-tol{position:absolute;top:0;bottom:0;left:calc(50% - var(--tol, 20%) / 2);width:var(--tol,20%);background:var(--good);opacity:.35}
+  body:not(.ns-mode):not(.pick-mode) .side .mini-meter .mm-mid{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--ink-3)}
+  body:not(.ns-mode):not(.pick-mode) .side .mini-meter i{position:absolute;top:1px;bottom:1px;width:4px;margin-left:-2px;left:50%;border-radius:2px;background:var(--ink-3);transition:left .08s linear}
+  /* 템포 · 마디 (+ small beat rings) */
+  body:not(.ns-mode):not(.pick-mode) .side .card:nth-child(2){display:grid!important;grid-template-columns:1fr 1fr;grid-template-areas:"beats beats" "tempo plab" "tempo pos";
+    gap:2px 8px!important;align-items:center;justify-items:start;min-width:0!important;flex-direction:initial!important}
+  body:not(.ns-mode):not(.pick-mode) .side .beats{grid-area:beats;gap:4px!important;justify-self:stretch;justify-content:flex-start}
+  body:not(.ns-mode):not(.pick-mode) .side .beats i{width:18px!important;height:18px!important;font-size:0!important;border-width:1.5px!important}
+  body:not(.ns-mode):not(.pick-mode) .side .beat-info{display:contents}
+  body:not(.ns-mode):not(.pick-mode) .side .bi-meter{display:none}
+  body:not(.ns-mode):not(.pick-mode) .side .bi-tempo{grid-area:tempo;display:flex;flex-direction:column;line-height:1.1}
+  body:not(.ns-mode):not(.pick-mode) .side .beat-info small,body:not(.ns-mode):not(.pick-mode) .side .pos-lab{display:block;font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.08em}
+  body:not(.ns-mode):not(.pick-mode) .side .bi-tempo b{font-size:22px;color:var(--accent)}
+  body:not(.ns-mode):not(.pick-mode) .side .bi-tempo span{display:none}
+  body:not(.ns-mode):not(.pick-mode) .side .pos-lab{grid-area:plab}
+  body:not(.ns-mode):not(.pick-mode) .side #posText{grid-area:pos;font-size:13px!important;font-weight:700;color:var(--ink);margin:0!important;text-align:left!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  body:not(.ns-mode):not(.pick-mode) .score-scroll{height:calc(100dvh - 270px)!important;min-height:360px!important}
+}
+/* the gauge now carries numbers; drop the old word labels, and start/tap live in the bottom bar */
+#gauge text:not(.g-lab){display:none}
+.rail .go #playBtn,.rail #tapBtn{display:none!important}
+@media (max-width:700px){
+  .rail:not(.rail2){grid-template-areas:"part part part part part" "label label label label label" "down bpm up sub sub" "range range range range range" "metro metro metro tuner tuner"!important}
+  .rail .sub-btns{justify-self:stretch}
+  .rail .sub-btn{width:100%}
+}

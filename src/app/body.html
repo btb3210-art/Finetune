@@ -162,7 +162,7 @@
         <div class="cents-read" id="tCents">±0 c</div>
         <div class="tuner-status" id="tStatus"></div>
         <div class="mini-meter" aria-hidden="true"><span class="mm-tol"></span><span class="mm-mid"></span><i id="mmNeedle"></i></div>
-        <div class="tuner-meta"><span class="num" id="tHz">– Hz</span><span id="tLevel">입력 –</span></div>
+        <div class="tuner-meta"><span class="num" id="tHz">– Hz</span><span class="num a4-line" id="a4Line">A4 = 440 Hz</span><span id="tLevel">입력 –</span></div>
         <div class="tpad" id="tPad">
           <div class="tpad-keys" id="tPadKeys" role="group" aria-label="기준음 (누르면 소리, 한 번 더 누르면 멈춤)"></div>
           <div class="tpad-oct" role="group" aria-label="옥타브">
@@ -255,3 +255,10 @@
     </div>
   </div>
 </div>
+<nav class="dock" id="dock" aria-label="주요 버튼">
+    <button type="button" id="dkTuner"><span class="dk-ic">♪</span><span>튜너</span></button>
+    <button type="button" id="dkScore"><span class="dk-ic">𝄞</span><span>악보</span></button>
+    <button type="button" id="dkPlay" class="dk-play"><span class="dk-ic dk-pi" aria-hidden="true"></span><span id="dkPlayLab">연습 시작</span></button>
+    <button type="button" id="dkTap"><span class="dk-ic">☝</span><span>탭 템포</span></button>
+    <button type="button" id="dkSet"><span class="dk-ic">⚙</span><span>설정</span></button>
+  </nav>
