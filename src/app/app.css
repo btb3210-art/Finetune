@@ -1,44 +1,47 @@
 /* Layout: practice-room console — control rail on top, score "paper" left, tuner stand right; report reads below like a lesson note. */
 :root{
+  /* dark studio (default) */
+  --bg:#0b1622; --surface:rgba(21,38,54,.86); --surface-2:#1a2f42; --line:#22394d;
+  --ink:#e8f1f5; --ink-2:#a3b6c4; --ink-3:#6f8697;
+  --accent:#34d399; --accent-ink:#04261a; --accent-soft:rgba(52,211,153,.14);
+  --paper:#f7f9f9; --paper-line:#d7dee2;
+  --good:#34d399; --warn:#f59e0b; --bad:#ef4444;
+  --sharp:#f59e0b; --flat:#ef4444; --neutral:#5d7384; --cyan:#22d3ee; --glow:rgba(52,211,153,.35);
+  --seq-0:#15293a; --seq-1:#134e4a; --seq-2:#0f766e; --seq-3:#14b8a6; --seq-4:#34d399;
+  --bg-img:radial-gradient(1200px 600px at 50% -200px,rgba(20,184,166,.20),transparent 70%),radial-gradient(900px 500px at 100% 100%,rgba(16,185,129,.08),transparent 70%);
+  --f-display:"Pretendard Variable","Pretendard","Inter","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-body:"Pretendard Variable","Pretendard","Inter","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"Inter","Pretendard Variable","Noto Sans KR",system-ui,sans-serif;
+  --r:14px; color-scheme:dark;
+}
+:root[data-theme="light"]{
   --bg:#eef1f5; --surface:#ffffff; --surface-2:#f5f7fa; --line:#d6dce5;
   --ink:#141b24; --ink-2:#4a5566; --ink-3:#7b8596;
-  --accent:#2b59c3; --accent-ink:#ffffff; --accent-soft:#e3eafb;
+  --accent:#0f9f6e; --accent-ink:#ffffff; --accent-soft:#dcf5ea;
   --paper:#fffffe; --paper-line:#e2e4e8;
-  --good:#1e8a4c; --warn:#b86e00; --bad:#c8323c;
-  --sharp:#d0603a; --flat:#3a74c9; --neutral:#9aa3b1;
-  --seq-0:#f1f3f7; --seq-1:#cfdcf6; --seq-2:#97b3ea; --seq-3:#5a84d6; --seq-4:#2b59c3;
-  --f-display:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
-  --r:10px;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#10141a; --surface:#181e27; --surface-2:#1f2631; --line:#2c3543;
-  --ink:#e8edf4; --ink-2:#a9b3c2; --ink-3:#7c8798;
-  --accent:#7d9ef0; --accent-ink:#0d1320; --accent-soft:#223155;
-  --paper:#ecebe6; --paper-line:#c9c8c2;
-  --good:#3fbf75; --warn:#e3a23a; --bad:#f06a6f;
-  --sharp:#ef8a62; --flat:#6fa0ec; --neutral:#6d7787;
-  --seq-0:#1f2631; --seq-1:#25365e; --seq-2:#33508f; --seq-3:#4f74c9; --seq-4:#86a6f2;
-  color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#10141a; --surface:#181e27; --surface-2:#1f2631; --line:#2c3543;
-  --ink:#e8edf4; --ink-2:#a9b3c2; --ink-3:#7c8798;
-  --accent:#7d9ef0; --accent-ink:#0d1320; --accent-soft:#223155;
-  --paper:#ecebe6; --paper-line:#c9c8c2;
-  --good:#3fbf75; --warn:#e3a23a; --bad:#f06a6f;
-  --sharp:#ef8a62; --flat:#6fa0ec; --neutral:#6d7787;
-  --seq-0:#1f2631; --seq-1:#25365e; --seq-2:#33508f; --seq-3:#4f74c9; --seq-4:#86a6f2;
-  color-scheme:dark}
+  --good:#0f9f6e; --warn:#c27803; --bad:#dc2626;
+  --sharp:#d97706; --flat:#dc2626; --neutral:#9aa3b1; --cyan:#0891b2; --glow:transparent;
+  --seq-0:#f1f3f7; --seq-1:#cdeee2; --seq-2:#8fdcc0; --seq-3:#3fbf93; --seq-4:#0f9f6e;
+  --bg-img:none; color-scheme:light}
+@media (prefers-color-scheme: light){:root[data-theme="system"]{
+  --bg:#eef1f5; --surface:#ffffff; --surface-2:#f5f7fa; --line:#d6dce5;
+  --ink:#141b24; --ink-2:#4a5566; --ink-3:#7b8596;
+  --accent:#0f9f6e; --accent-ink:#ffffff; --accent-soft:#dcf5ea;
+  --paper:#fffffe; --paper-line:#e2e4e8;
+  --good:#0f9f6e; --warn:#c27803; --bad:#dc2626;
+  --sharp:#d97706; --flat:#dc2626; --neutral:#9aa3b1; --cyan:#0891b2; --glow:transparent;
+  --seq-0:#f1f3f7; --seq-1:#cdeee2; --seq-2:#8fdcc0; --seq-3:#3fbf93; --seq-4:#0f9f6e;
+  --bg-img:none; color-scheme:light}}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{background:var(--bg);color:var(--ink)}
+body{background-image:var(--bg-img);background-attachment:fixed}
 body{font-family:var(--f-body);font-size:15px;line-height:1.5;margin:0;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
 .wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
-.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
@@ -143,7 +146,7 @@ details.settings.placed > .settings-panel{position:fixed;right:auto}
 .rp-grid button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .rp-grid button.on small{color:var(--accent-ink)}
 .tpad{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;display:flex;gap:6px;align-items:stretch}
-.tpad-keys{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.tpad-keys{flex:1;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
 .tkey{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;min-width:0}
 .tkey b{font-size:18px;line-height:1.1}
 .tkey small{font-size:10.5px;color:var(--ink-3)}
@@ -583,3 +586,414 @@ body.ns-mode .stage > .paper,body.ns-mode #history,body.ns-mode #demoGroup{displ
 body.ns-mode .stage{grid-template-columns:minmax(0,1fr)!important}
 body.ns-mode .side{width:100%;max-width:980px;margin-inline:auto}
 body.ns-mode .foot{display:none}
+/* score size buttons */
+.zoom-ctl{display:inline-flex;align-items:center;gap:4px;order:8;margin-left:auto}
+.zoom-ctl b{min-width:44px;text-align:center;font-size:13px;color:#1f2a3a}
+.zoom-ctl .btn,.paper-head .close-score{background:#fff;color:#1f2a3a;border-color:#c9d1dc}
+.zoom-ctl .btn{min-width:34px;font-size:16px;font-weight:700;padding:2px 8px}
+.zoom-ctl + .close-score{margin-left:0}
+.paper-head .note-hint{order:10;margin-left:0!important}
+body.ns-mode .zoom-ctl,body.pick-mode .zoom-ctl{display:none}
+#pdfView canvas,#pdfView img{width:calc(100% * var(--pz,1));max-width:none}
+#pdfView{align-items:flex-start}
+/* tablets, score open: the score takes the full width; tuner and beat sit in one slim bar above it */
+@media (min-width:701px) and (max-width:1199px){
+  body:not(.ns-mode):not(.pick-mode) .stage{grid-template-columns:minmax(0,1fr)}
+  body:not(.ns-mode):not(.pick-mode) .side{order:-1;position:sticky;top:0;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;
+    background:var(--bg);padding-block:6px;align-items:stretch}
+  body:not(.ns-mode):not(.pick-mode) .side .card{padding:8px 14px}
+  body:not(.ns-mode):not(.pick-mode) .side .card h3,
+  body:not(.ns-mode):not(.pick-mode) .side .card:nth-child(3),
+  body:not(.ns-mode):not(.pick-mode) .side #gauge,
+  body:not(.ns-mode):not(.pick-mode) .side .tpad,
+  body:not(.ns-mode):not(.pick-mode) .side #tLevel{display:none}
+  body:not(.ns-mode):not(.pick-mode) .side .card.tuner{grid-column:auto;display:grid;align-items:center;gap:2px 14px;
+    grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"note cents meter target" "note status status hz"}
+  body:not(.ns-mode):not(.pick-mode) .side .tuner-note{grid-area:note;min-width:70px}
+  body:not(.ns-mode):not(.pick-mode) .side .tuner-note .big{font-size:40px}
+  body:not(.ns-mode):not(.pick-mode) .side .tuner-note .oct{font-size:16px}
+  body:not(.ns-mode):not(.pick-mode) .side .cents-read{grid-area:cents;font-size:18px;min-width:64px}
+  body:not(.ns-mode):not(.pick-mode) .side .tuner-target{grid-area:target;font-size:13px;min-height:0;text-align:right;white-space:nowrap}
+  body:not(.ns-mode):not(.pick-mode) .side .tuner-status{grid-area:status;text-align:left;font-size:13px;min-height:0;margin:0}
+  body:not(.ns-mode):not(.pick-mode) .side .tuner-meta{display:contents}
+  body:not(.ns-mode):not(.pick-mode) .side #tHz{grid-area:hz;text-align:right;font-size:12px;color:var(--ink-3)}
+  body:not(.ns-mode):not(.pick-mode) .side .mini-meter{grid-area:meter;display:block;position:relative;height:14px;border-radius:7px;background:var(--surface-2);overflow:hidden}
+  body:not(.ns-mode):not(.pick-mode) .side .mini-meter .mm-tol{position:absolute;top:0;bottom:0;left:calc(50% - var(--tol, 20%) / 2);width:var(--tol,20%);background:var(--good);opacity:.3}
+  body:not(.ns-mode):not(.pick-mode) .side .mini-meter .mm-mid{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--ink-3)}
+  body:not(.ns-mode):not(.pick-mode) .side .mini-meter i{position:absolute;top:1px;bottom:1px;width:4px;margin-left:-2px;left:50%;border-radius:2px;background:var(--ink-3);transition:left .08s linear}
+  body:not(.ns-mode):not(.pick-mode) .side .card:nth-child(2){display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-width:120px}
+  body:not(.ns-mode):not(.pick-mode) .side .beats{gap:5px}
+  body:not(.ns-mode):not(.pick-mode) .side .beats i{width:14px;height:14px}
+  body:not(.ns-mode):not(.pick-mode) .side #posText{font-size:12px;margin-top:0!important}
+  body:not(.ns-mode):not(.pick-mode) .score-scroll{height:calc(100dvh - 150px);min-height:420px}
+}
+/* sharp/flat keys on the note pad */
+.tkey.blk{background:#2a3140;border-color:#2a3140;color:#fff;padding:5px 0;gap:0;margin-inline:3px}
+.tkey.blk b{font-size:13px;line-height:1.15}
+.tkey.blk b + b{color:#c9d3e3}
+.tkey.blk.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tkey.blk.on b + b{color:var(--accent-ink)}
+body.ns-mode .tkey.blk{padding:6px 0} body.ns-mode .tkey.blk b{font-size:15px}
+@media (min-width:701px){ body.ns-mode .tkey.blk b{font-size:17px} }
+
+/* ===== dark studio look (visual only) ===== */
+.settings-panel{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.card,.rail,.tabs,.history,.report{box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px rgba(0,0,0,.18)}
+.brand svg{filter:drop-shadow(0 0 10px var(--glow))}
+.brand h1{letter-spacing:-.02em}
+.btn{border-radius:10px;transition:border-color .15s,background .15s,box-shadow .15s}
+.btn.primary{box-shadow:0 0 0 1px rgba(52,211,153,.4),0 6px 22px var(--glow)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.demo{border-color:var(--accent);color:var(--accent)}
+.chip.on{border-color:rgba(52,211,153,.45);color:var(--accent)}
+.chip.on .dot{box-shadow:0 0 8px var(--accent)}
+.tabs button.on{box-shadow:0 0 18px var(--glow)}
+input[type=range]{accent-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent)}
+select.inp,.inp,.rail select,.rail input:not([type=range]):not([type=checkbox]){background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+/* tuner */
+.card.tuner{background:linear-gradient(180deg,rgba(21,38,54,.92),rgba(13,27,40,.92))}
+:root[data-theme="light"] .card.tuner{background:var(--surface)}
+#gauge{filter:drop-shadow(0 0 10px var(--glow))}
+#gauge path:first-child{stroke:var(--surface-2)}
+#gTol{stroke:var(--accent);stroke-opacity:.55}
+.tuner-note .big{text-shadow:0 0 24px var(--glow);letter-spacing:-.02em}
+.cents-read{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.tuner-status[data-k=ok]{text-shadow:0 0 14px var(--glow)}
+/* beat lights: numbered rings 1-2-3-4 */
+.beats{counter-reset:beat}
+.beats i{counter-increment:beat;display:inline-flex;align-items:center;justify-content:center;font-style:normal;width:30px;height:30px;
+  background:transparent;border:2px solid var(--line);color:var(--ink-3);font-family:var(--f-mono);font-size:13px;font-weight:700}
+.beats i::before{content:counter(beat)}
+.beats i.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);box-shadow:0 0 14px var(--glow)}
+.beats i.on.acc{background:rgba(245,158,11,.15);border-color:var(--warn);color:var(--warn);box-shadow:0 0 14px rgba(245,158,11,.35)}
+@media (min-width:701px) and (max-width:1199px){ body:not(.ns-mode):not(.pick-mode) .side .beats i{width:24px;height:24px;font-size:11px;border-width:1.5px} }
+@media (max-width:700px){ body:not(.ns-mode) .side .beats i{width:26px;height:26px;font-size:12px} }
+/* note pad keys */
+.tkey{border-radius:12px}
+.tkey.on{box-shadow:0 0 14px var(--glow)}
+.tkey.blk{background:#06111a;border-color:#2a4458}
+:root[data-theme="light"] .tkey.blk{background:#2a3140;border-color:#2a3140}
+/* score paper */
+.paper{border-radius:var(--r);overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.paper-head{background:#eef3f4}
+/* report & history */
+.tiles > *{border-radius:12px}
+.toast{background:#e8f1f5;color:#0b1622;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+:root[data-theme="light"] .toast{background:var(--ink);color:var(--surface)}
+.drawer-box{background:var(--bg);background-image:var(--bg-img)}
+
+/* ===== mockup layout (screen layout only) ===== */
+/* bottom dock replaces the top tabs */
+.tabs{display:none!important}
+.dock{position:fixed;z-index:35;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:min(560px,calc(100% - 20px));
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:2px;padding:6px 8px 8px;background:rgba(13,27,40,.94);border:1px solid var(--line);
+  border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.45)}
+:root[data-theme="light"] .dock{background:rgba(255,255,255,.96);box-shadow:0 8px 30px rgba(10,20,40,.18)}
+.dock button{border:0;background:none;color:var(--ink-3);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:600;padding:6px 0 2px;border-radius:12px;cursor:pointer;touch-action:manipulation;min-width:0;white-space:nowrap}
+.dk-ic{font-size:21px;line-height:1;height:24px;display:flex;align-items:center;transition:transform .1s}
+.dock button.on{color:var(--accent)} .dock button.on .dk-ic{text-shadow:0 0 12px var(--glow)}
+.dock .dk-play{color:var(--ink)}
+.dk-play .dk-pi{width:56px;height:56px;border-radius:50%;background:var(--accent);margin-top:-26px;box-shadow:0 0 0 5px var(--bg),0 6px 26px var(--glow);justify-content:center}
+.dk-pi::before{content:'';border-left:17px solid var(--accent-ink);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.dk-play.stop .dk-pi{background:var(--bad);box-shadow:0 0 0 5px var(--bg),0 6px 26px rgba(239,68,68,.45)}
+.dk-play.stop .dk-pi::before{border:0;width:17px;height:17px;background:#fff;border-radius:3px;margin:0}
+.dk-play.off{opacity:.4}
+#dkTap.hit .dk-ic{color:var(--accent);transform:scale(1.2)}
+body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 100px)!important}
+.toast{bottom:calc(env(safe-area-inset-bottom,0px) + 100px)!important}
+.brand small{display:none}
+@media (max-width:1199px){ #latChip{display:none} }
+
+/* gauge numbers */
+.g-lab{font-family:var(--f-mono);font-weight:600}
+.a4-line,.beat-info,.pos-lab{display:none}
+
+/* [튜너·박자기]: big gauge, note name, "A4 = 440 Hz", status — like the tuner mockup */
+body.ns-mode .side .card.tuner{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-areas:"gauge gauge gauge" "note note note" "a4 a4 a4" "status status status" "cents hz level" "target target target" "pad pad pad"!important;
+  gap:2px 8px!important;padding:16px 16px 14px!important;align-items:center}
+body.ns-mode .side .card.tuner h3{display:none}
+body.ns-mode .side .card.tuner #gauge{grid-area:gauge!important;display:block;width:100%;max-width:520px;max-height:none!important;justify-self:center;margin:0!important}
+body.nomic.ns-mode .side .card.tuner #gauge{display:block!important}
+body.ns-mode .side .card.tuner .mini-meter{display:none!important}
+body.ns-mode .side .card.tuner .tuner-note{grid-area:note!important;justify-content:center!important;align-self:center!important;margin-top:-6px;min-width:0}
+body.ns-mode .side .card.tuner .tuner-note .big{font-size:clamp(60px,15vw,104px)!important}
+body.ns-mode .side .card.tuner .tuner-note .oct{font-size:clamp(20px,4.5vw,32px)!important}
+body.ns-mode .side .card.tuner .tuner-meta{display:contents!important}
+body.ns-mode .side .card.tuner .a4-line{display:block;grid-area:a4;text-align:center;font-size:clamp(17px,3.6vw,22px);font-weight:600;color:var(--ink)}
+body.ns-mode .side .card.tuner .tuner-status{grid-area:status!important;font-size:clamp(15px,3.2vw,19px)!important;padding:2px 0 8px!important}
+body.ns-mode .side .card.tuner .cents-read{grid-area:cents!important;font-size:15px!important;text-align:left!important;color:var(--ink-2)}
+body.ns-mode .side .card.tuner #tHz{grid-area:hz!important;text-align:center!important;font-size:15px!important;font-weight:600;color:var(--ink-2)}
+body.ns-mode .side .card.tuner #tLevel{grid-area:level!important;text-align:right!important;font-size:12px!important;margin:0!important;display:block}
+body.ns-mode .side .card.tuner .tuner-target{grid-area:target!important;margin-top:8px!important}
+body.ns-mode .side .card.tuner .tpad{grid-area:pad!important;max-width:640px;width:100%;justify-self:center}
+
+/* metronome card: 1-2-3-4 rings joined by a line, "80 BPM" left and "4/4" right */
+body.ns-mode .side .card:nth-child(2){display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"beats beats" "tempo meter" "pos pos";
+  gap:14px 12px!important;padding:18px 22px 14px!important;align-items:end;justify-items:stretch}
+body.ns-mode .side .card:nth-child(2) h3{display:none!important}
+body.ns-mode .side .beats{grid-area:beats;display:flex;justify-content:space-between;position:relative;max-width:none!important;width:100%;gap:6px!important}
+body.ns-mode .side .beats::before{content:'';position:absolute;left:24px;right:24px;top:50%;height:2px;background:var(--line);transform:translateY(-1px)}
+body.ns-mode .side .beats i{width:48px!important;height:48px!important;font-size:19px!important;border-width:2px!important;position:relative;z-index:1;background:var(--bg)}
+body.ns-mode .side .beats i.on{background:#0f3a33}
+:root[data-theme="light"] body.ns-mode .side .beats i.on{background:var(--accent-soft)}
+body.ns-mode .side .beat-info{display:contents}
+body.ns-mode .side .bi-tempo{grid-area:tempo;display:flex;align-items:baseline;gap:6px}
+body.ns-mode .side .bi-meter{grid-area:meter;display:flex;align-items:baseline}
+body.ns-mode .side .beat-info small{display:none}
+body.ns-mode .side .beat-info b{font-size:30px;font-weight:700;color:var(--ink);line-height:1}
+body.ns-mode .side .bi-tempo span{font-size:18px;font-weight:700;color:var(--ink-2)}
+body.ns-mode .side #posText{grid-area:pos;text-align:center;margin:0!important;font-size:13px}
+
+/* score screen on phones and tablets: floating feedback bar at the bottom (음정 · 템포 · 마디) */
+@media (max-width:1199px){
+  body:not(.ns-mode):not(.pick-mode){padding-bottom:calc(env(safe-area-inset-bottom,0px) + 210px)!important}
+  body:not(.ns-mode):not(.pick-mode) .stage{grid-template-columns:minmax(0,1fr)!important}
+  body:not(.ns-mode):not(.pick-mode) .side{position:fixed!important;z-index:30;left:50%!important;right:auto!important;transform:translateX(-50%);top:auto!important;
+    bottom:calc(env(safe-area-inset-bottom,0px) + 88px);width:min(720px,calc(100% - 20px));margin:0!important;order:0!important;
+    display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;gap:8px!important;padding:8px!important;
+    background:rgba(11,22,34,.92)!important;border:1px solid rgba(52,211,153,.4);border-radius:18px;
+    box-shadow:0 0 26px rgba(52,211,153,.16),0 12px 40px rgba(0,0,0,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  :root[data-theme="light"] body:not(.ns-mode):not(.pick-mode) .side{background:rgba(255,255,255,.95)!important}
+  body:not(.ns-mode):not(.pick-mode) .side .card{padding:8px 12px!important;background:var(--surface-2)!important;border-radius:12px!important;box-shadow:none!important;min-width:0}
+  body:not(.ns-mode):not(.pick-mode) .side .card:nth-child(3){display:none!important}
+  body:not(.ns-mode):not(.pick-mode) .side .card h3{display:none!important}
+  /* 음정 */
+  body:not(.ns-mode):not(.pick-mode) .side .card.tuner{display:grid!important;grid-template-columns:auto auto minmax(0,1fr)!important;
+    grid-template-areas:"lab lab lab" "note cents meter"!important;gap:2px 10px!important;align-items:center}
+  body:not(.ns-mode):not(.pick-mode) .side .card.tuner::before{content:'음정';grid-area:lab;font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.08em}
+  body:not(.ns-mode):not(.pick-mode) .side .card.tuner > :not(.tuner-note):not(.cents-read):not(.mini-meter){display:none!important}
+  body:not(.ns-mode):not(.pick-mode) .side .tuner-note{grid-area:note!important;min-width:44px!important}
+  body:not(.ns-mode):not(.pick-mode) .side .tuner-note .big{font-size:30px!important}
+  body:not(.ns-mode):not(.pick-mode) .side .tuner-note .oct{font-size:13px!important}
+  body:not(.ns-mode):not(.pick-mode) .side .cents-read{grid-area:cents!important;font-size:15px!important;min-width:52px}
+  body:not(.ns-mode):not(.pick-mode) .side .mini-meter{grid-area:meter!important;display:block!important;position:relative;height:12px;border-radius:6px;background:var(--bg);overflow:hidden;margin:0}
+  body:not(.ns-mode):not(.pick-mode) .side .mini-meter .mm-tol{position:absolute;top:0;bottom:0;left:calc(50% - var(--tol, 20%) / 2);width:var(--tol,20%);background:var(--good);opacity:.35}
+  body:not(.ns-mode):not(.pick-mode) .side .mini-meter .mm-mid{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--ink-3)}
+  body:not(.ns-mode):not(.pick-mode) .side .mini-meter i{position:absolute;top:1px;bottom:1px;width:4px;margin-left:-2px;left:50%;border-radius:2px;background:var(--ink-3);transition:left .08s linear}
+  /* 템포 · 마디 (+ small beat rings) */
+  body:not(.ns-mode):not(.pick-mode) .side .card:nth-child(2){display:grid!important;grid-template-columns:1fr 1fr;grid-template-areas:"beats beats" "tempo plab" "tempo pos";
+    gap:2px 8px!important;align-items:center;justify-items:start;min-width:0!important;flex-direction:initial!important}
+  body:not(.ns-mode):not(.pick-mode) .side .beats{grid-area:beats;gap:4px!important;justify-self:stretch;justify-content:flex-start}
+  body:not(.ns-mode):not(.pick-mode) .side .beats i{width:18px!important;height:18px!important;font-size:0!important;border-width:1.5px!important}
+  body:not(.ns-mode):not(.pick-mode) .side .beat-info{display:contents}
+  body:not(.ns-mode):not(.pick-mode) .side .bi-meter{display:none}
+  body:not(.ns-mode):not(.pick-mode) .side .bi-tempo{grid-area:tempo;display:flex;flex-direction:column;line-height:1.1}
+  body:not(.ns-mode):not(.pick-mode) .side .beat-info small,body:not(.ns-mode):not(.pick-mode) .side .pos-lab{display:block;font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.08em}
+  body:not(.ns-mode):not(.pick-mode) .side .bi-tempo b{font-size:22px;color:var(--accent)}
+  body:not(.ns-mode):not(.pick-mode) .side .bi-tempo span{display:none}
+  body:not(.ns-mode):not(.pick-mode) .side .pos-lab{grid-area:plab}
+  body:not(.ns-mode):not(.pick-mode) .side #posText{grid-area:pos;font-size:13px!important;font-weight:700;color:var(--ink);margin:0!important;text-align:left!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  body:not(.ns-mode):not(.pick-mode) .score-scroll{height:calc(100dvh - 270px)!important;min-height:360px!important}
+}
+/* the gauge now carries numbers; drop the old word labels, and start/tap live in the bottom bar */
+#gauge text:not(.g-lab){display:none}
+.rail .go #playBtn,.rail #tapBtn{display:none!important}
+@media (max-width:700px){
+  .rail:not(.rail2){grid-template-areas:"part part part part part" "label label label label label" "down bpm up sub sub" "range range range range range" "metro metro metro tuner tuner"!important}
+  .rail .sub-btns{justify-self:stretch}
+  .rail .sub-btn{width:100%}
+}
+
+/* tuner screen: no top box; its tempo/metronome controls sit in the beat card */
+body.ns-mode .rail{display:contents!important}
+body.ns-mode .rail > :not(#settings){display:none!important}
+body.ns-mode #settings > summary{display:none!important}
+.ns-ctl{display:none}
+body.ns-mode .side .card:nth-child(2){grid-template-areas:"beats beats" "ctl ctl" "pos pos"!important}
+body.ns-mode .side .beat-info{display:none!important}
+body.ns-mode .ns-ctl{grid-area:ctl;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 10px;align-items:stretch;min-width:0}
+body.ns-mode .ns-ctl > .group{grid-column:1/-1}
+body.ns-mode .ns-ctl .glabel{display:none}
+body.ns-mode .ns-ctl .group{display:flex;flex-direction:column;min-width:0}
+body.ns-mode .ns-ctl .row{display:flex!important;flex-wrap:wrap;gap:8px;align-items:center}
+body.ns-mode .ns-ctl #tempoGroup .row{display:grid!important;grid-template-columns:48px minmax(0,1fr) 48px auto;gap:8px}
+body.ns-mode .ns-ctl #bpmDown,body.ns-mode .ns-ctl #bpmUp{height:52px;font-size:22px;border-radius:12px}
+body.ns-mode .ns-ctl #bpm{height:52px;width:100%;font-size:34px;font-weight:700;text-align:center;background:transparent;border:0;color:var(--ink);font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+body.ns-mode .ns-ctl .sub-btns{display:flex}
+body.ns-mode .ns-ctl .sub-btn{height:52px;min-width:56px}
+body.ns-mode .ns-ctl #bpmRange{grid-column:1/-1;width:100%!important}
+body.ns-mode .ns-ctl #freeGroup .row,body.ns-mode .ns-ctl #metroGroup .row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body.ns-mode .ns-ctl #freeGroup select,body.ns-mode .ns-ctl #metroGroup select{width:100%;height:44px}
+body.ns-mode .ns-ctl #vol{grid-column:1/-1;width:100%!important}
+body.ns-mode .ns-ctl #metroBtn,body.ns-mode .ns-ctl #tunerBtn{height:48px;font-size:16px;font-weight:700}
+body.ns-mode .ns-ctl #metroBtn.on,body.ns-mode .ns-ctl #tunerBtn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 0 18px var(--glow)}
+@media (min-width:701px){
+  body.ns-mode .ns-ctl{grid-template-columns:minmax(0,1.3fr) minmax(0,.5fr) minmax(0,.5fr);gap:12px 14px}
+  body.ns-mode .ns-ctl > .group{grid-column:auto}
+  body.ns-mode .ns-ctl #tempoGroup{grid-row:span 3}
+  body.ns-mode .ns-ctl #freeGroup,body.ns-mode .ns-ctl #metroGroup{grid-column:2/4}
+}
+body.ns-mode .ns-ctl #tapBtn{display:none}
+body.ns-mode .ns-ctl #tempoGroup .row{grid-template-columns:52px minmax(0,1fr) 52px auto!important}
+/* tuner card no longer pins itself while scrolling (it covered the beat card) */
+body.ns-mode .side .card.tuner{position:relative!important;top:auto!important}
+/* wide screens: big tuner left, metronome card right */
+@media (min-width:1100px){
+  body.ns-mode .side{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr);max-width:1280px!important;align-items:start;gap:14px}
+  body.ns-mode .ns-ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+  body.ns-mode .ns-ctl > .group{grid-column:1/-1!important;grid-row:auto!important}
+}
+/* tuner screen: the metronome starts on beat 1 right away, so no count-in box here */
+body.ns-mode .ns-ctl #countIn{display:none!important}
+body.ns-mode .ns-ctl #clickSound{grid-column:1/-1}
+#tunerBtn.on{color:var(--accent-ink)!important}
+
+/* ===== tuner screen = mockup (v36) ===== */
+/* header: ≡  Finetune  ~ ⚙ */
+.hd-btn{display:none;width:42px;height:42px;border-radius:12px;border:0;background:none;color:var(--ink-2);align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.hd-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hd-btn:hover{color:var(--ink)} .hd-btn.on{color:var(--accent)}
+#hdSet{display:inline-flex}
+body.ns-mode .hd-btn{display:inline-flex}
+body.ns-mode .appbar{display:grid!important;grid-template-columns:42px 1fr 42px 42px;align-items:center;gap:4px;max-width:560px;margin:0 auto 6px!important;padding:4px 0!important}
+body.ns-mode .appbar > :not(.hd-btn):not(.brand){display:none!important}
+body.ns-mode .brand{justify-content:center;gap:0!important}
+body.ns-mode .brand > svg,body.ns-mode .brand h1 > :not(.brand-en){display:none}
+body.ns-mode .brand h1{font-size:0!important}
+body.ns-mode .brand .brand-en{font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.01em;display:inline!important}
+/* one centred column like a phone */
+body.ns-mode .side{display:flex!important;flex-direction:column;max-width:560px!important;margin:0 auto!important;gap:12px!important;grid-template-columns:none!important}
+/* the dial */
+body.ns-mode .side .card.tuner{display:block!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+body.ns-mode .side .card.tuner > :not(#gauge){display:none!important}
+body.ns-mode .side .card.tuner #gauge{width:100%;max-width:440px;margin:0 auto!important;display:block!important;filter:none}
+#gauge text:not(.g-lab){display:inline}
+#gauge .g-arc{stroke:var(--accent)!important;filter:drop-shadow(0 0 6px var(--glow))}
+#gauge #gTol{stroke:var(--accent);stroke-opacity:.35}
+#gauge .g-lab{fill:var(--ink-2)}
+#gauge .g-cents{fill:var(--ink-3);font-size:11px}
+#gauge #gTicks line{stroke:var(--ink-3)}
+#gNeedle{stroke:var(--ink-3);transition:x2 .08s linear,y2 .08s linear}
+#gNeedle.live{stroke:var(--accent);filter:drop-shadow(0 0 5px var(--glow))}
+#gauge .g-line1{font-family:var(--f-mono)}
+/* beat card: rings, then "120 BPM ……… 4/4" */
+body.ns-mode .side .card:nth-child(2){display:grid!important;grid-template-columns:1fr auto!important;grid-template-areas:"beats beats" "tempo meter" "ctl ctl"!important;
+  gap:10px 8px!important;padding:16px 18px!important;border-radius:18px!important}
+body.ns-mode .side .beat-info{display:contents!important}
+body.ns-mode .side .bi-tempo{grid-area:tempo;display:flex;align-items:baseline;gap:6px;background:none;border:0;padding:0;color:inherit;cursor:pointer;font:inherit;justify-self:start}
+body.ns-mode .side .bi-meter{grid-area:meter;display:flex;align-items:baseline}
+body.ns-mode .side .beat-info small{display:none}
+body.ns-mode .side .beat-info b{font-size:26px;font-weight:700;color:var(--ink);line-height:1;font-family:var(--f-mono)}
+body.ns-mode .side .bi-tempo span{font-size:16px;font-weight:700;color:var(--ink-2)}
+.bi-caret{font-style:normal;font-size:12px;color:var(--ink-3);margin-left:2px;transition:transform .15s}
+.ctl-open .bi-caret{transform:rotate(180deg)}
+body.ns-mode .side #posText{display:none!important}
+body.ns-mode .ns-ctl{display:none!important}
+body.ns-mode .card.ctl-open .ns-ctl{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;border-top:1px solid var(--line);padding-top:12px}
+body.ns-mode .ns-ctl > .group{grid-column:1/-1!important;grid-row:auto!important}
+body.ns-mode .side .beats i{width:44px!important;height:44px!important;font-size:17px!important}
+/* sound-wave panel */
+.wave-card{display:none}
+body.ns-mode .wave-card{display:block;position:relative;padding:0!important;height:120px;border-radius:18px!important;overflow:hidden}
+body.ns-mode .wave-card.off{display:none}
+.wave-card canvas{width:100%;height:100%;display:block}
+.wave-hint{position:absolute;left:12px;bottom:8px;font-size:12px;color:var(--ink-3)}
+/* reference-note keys */
+.pad-card{display:none}
+body.ns-mode .pad-card{display:block;padding:0!important;border-radius:18px!important}
+.pad-card > summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;color:var(--ink);display:flex;align-items:baseline;gap:10px}
+.pad-card > summary::-webkit-details-marker{display:none}
+.pad-card > summary::after{content:'▾';margin-left:auto;color:var(--ink-3)}
+.pad-card[open] > summary::after{content:'▴'}
+.pad-card > summary small{font-weight:500;color:var(--ink-3);font-size:12px}
+.pad-card[open]{padding-bottom:14px!important}
+.pad-card .tuner-target,.pad-card .tpad{margin:0 14px!important;display:grid}
+.pad-card .tuner-target{display:block;margin-bottom:8px!important}
+/* bottom bar: 4 buttons */
+.dock{grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:center!important;padding:8px!important}
+.dock button{padding:8px 0 4px!important}
+.dk-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dk-ic svg .fill{fill:currentColor;stroke:none}
+body.ns-mode .dk-sc,body:not(.ns-mode) .dk-ns{display:none!important}
+#dkMetro .i-pause{display:none} #dkMetro.on .i-play{display:none} #dkMetro.on .i-pause{display:block}
+#dkLive.on .dk-ic{filter:drop-shadow(0 0 8px var(--glow))}
+.dk-play .dk-pi{margin-top:0!important;width:44px!important;height:44px!important;box-shadow:0 4px 18px var(--glow)!important}
+body.ns-mode .side{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
+body.ns-mode .side .stat-card{display:none!important}
+body.ns-mode .side .wave-card:not(.off){display:block!important}
+body.ns-mode .side .pad-card{display:block!important}
+#gauge .g-cents{font-size:10px}
+body.ns-mode .stage{display:block!important}
+body.ns-mode .side{width:100%!important;align-items:stretch!important;position:static!important;transform:none!important}
+body.ns-mode .side > .card{width:auto!important;max-width:none!important}
+@media (min-width:701px){ body.ns-mode .side .card.tuner #gauge{max-width:400px} }
+
+/* ===== v37: report card, beat timeline, 악기별 맞춤 모드 ===== */
+.bi-tempo{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left}
+@media (max-width:1199px){ body.rep-view:not(.ns-mode):not(.pick-mode) .side{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(30px)!important} 
+  body:not(.ns-mode):not(.pick-mode) .side{transition:opacity .2s,transform .2s} }
+/* overall score card */
+.rep-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:18px;border-radius:18px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:12px}
+.rh-ring{position:relative;width:132px;height:132px}
+.rh-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rh-bg{fill:none;stroke:var(--line);stroke-width:10}
+.rh-fg{fill:none;stroke-width:10;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--glow));transition:stroke-dasharray .6s}
+.rh-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rh-num b{font-size:38px;font-weight:800;color:var(--ink);line-height:1;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.rh-num b small{font-size:18px;color:var(--ink-2);margin-left:1px}
+.rh-num span{font-size:12px;color:var(--ink-3);font-weight:600;margin-top:3px}
+.rh-word{font-size:20px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.rh-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.rh-b{display:inline-flex;gap:6px;align-items:baseline;padding:6px 12px;border-radius:999px;border:1px solid var(--c);color:var(--ink-2);font-size:13px;font-weight:600;background:color-mix(in srgb,var(--c) 12%,transparent)}
+.rh-b b{color:var(--c);font-size:15px;font-variant-numeric:tabular-nums}
+.rh-flow span{display:block;font-size:11.5px;color:var(--ink-3);margin-bottom:4px}
+.rh-flow svg{width:100%;height:64px;display:block;background:var(--bg);border-radius:10px}
+.rh-mid{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 4;opacity:.6}
+@media (max-width:520px){ .rep-hero{grid-template-columns:1fr;justify-items:center;text-align:center} .rh-badges{justify-content:center} .rh-body{width:100%} }
+.report .tiles .tile:nth-child(-n+2){display:none}
+.report .tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+/* coaching like cards */
+.coach li{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+/* beat timeline */
+.beat-tl .tl-sum{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);margin:6px 0 10px}
+.beat-tl .tl-sum i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tl-wrap{position:relative;padding-left:34px}
+.tl-wrap svg{width:100%;height:150px;display:block;background:var(--bg);border-radius:12px}
+.tl-band{fill:var(--good);opacity:.12}
+.tl-mid{stroke:var(--good);stroke-width:1.5;opacity:.6}
+.tl-lab{position:absolute;left:0;font-size:11px;color:var(--ink-3);font-weight:700}
+.tl-lab.up{top:8px} .tl-lab.dn{bottom:8px}
+/* history chart bars and colours */
+#histChart{background:var(--bg);border-radius:12px}
+/* mode sheet */
+.mode-sheet{position:fixed;inset:0;z-index:80;background:rgba(3,8,14,.62);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 12px 24px}
+.mode-sheet[hidden]{display:none}
+body.sheet-open{overflow:hidden}
+.ms-box{width:min(560px,100%);background:var(--bg);background-image:var(--bg-img);border:1px solid var(--line);border-radius:22px;padding:14px 16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.ms-head{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:6px;margin-bottom:2px}
+.ms-head b{text-align:center;font-size:18px;color:var(--ink)}
+.ms-x{display:inline-flex!important}
+.ms-lead{margin:0 0 12px;color:var(--ink-3);font-size:13px;text-align:center}
+.ms-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.ms-row{display:flex;gap:12px;align-items:center}
+.ms-ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.ms-ic svg,.ms-grid svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ms-grid svg .fill{fill:currentColor;stroke:none}
+.ms-t{flex:1;min-width:0}
+.ms-t b{display:block;color:var(--ink);font-size:15px}
+.ms-t small{display:block;color:var(--ink-3);font-size:12.5px;line-height:1.45;margin-top:2px}
+.ms-sw{flex:none;width:54px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);position:relative;cursor:pointer;padding:0;transition:background .15s}
+.ms-sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--ink-3);transition:left .15s,background .15s}
+.ms-sw.on{background:var(--accent);border-color:var(--accent);box-shadow:0 0 14px var(--glow)}
+.ms-sw.on i{left:25px;background:var(--accent-ink)}
+.ms-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:12px;padding:4px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.ms-seg button{border:0;background:none;color:var(--ink-2);font-weight:700;font-size:14px;padding:9px 4px;border-radius:9px;cursor:pointer;font-variant-numeric:tabular-nums}
+.ms-seg button.on{background:var(--accent);color:var(--accent-ink);box-shadow:0 0 12px var(--glow)}
+.ms-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:12px}
+.ms-chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink-2);border-radius:12px;padding:8px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
+.ms-chips button b{font-size:15px;color:var(--ink)}
+.ms-chips button small{font-size:11px;color:var(--ink-3)}
+.ms-chips button.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 12px var(--glow)}
+.ms-chips button.on b{color:var(--accent)}
+.ms-a4{display:flex;align-items:center;gap:6px;flex:none}
+.ms-a4 b{font-size:22px;color:var(--ink);min-width:44px;text-align:center}
+.ms-a4 span{color:var(--ink-3);font-size:13px;margin-right:2px}
+.ms-sub{font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.06em;margin:16px 4px 8px}
+.ms-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ms-grid button{border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:16px;padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}
+.ms-grid button span{color:var(--ink);font-size:13px;font-weight:600;text-align:center;line-height:1.3}
+.ms-grid button:hover{border-color:var(--accent)}
+.ms-foot{font-size:12px;color:var(--ink-3);line-height:1.5;margin:14px 4px 0}
+@media (max-width:420px){ .ms-row{flex-wrap:wrap} .ms-a4{width:100%;justify-content:flex-end} }

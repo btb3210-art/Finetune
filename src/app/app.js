@@ -12,7 +12,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>
 
 /* ---------------- settings ---------------- */
 const LS_SET = 'practice-coach-settings-v1', LS_HIST = 'practice-coach-history-v1';
-const S = { bpm:80, countIn:1, vol:1, a4:440, transpose:0, octFree:true, tolC:20, tolMs:60, gate:0.008, clickFilter:true, latency:0, freeMeter:'4/4', freeGrid:2, theme:'', toneVol:0.6, guide:false, toneInst:'piano', subdiv:1, refNote:69, clickSound:'wood', demoCountIn:0, nsAnalyze:false, glideFilter:true, stringMode:'auto' };
+const S = { bpm:80, countIn:1, vol:1, a4:440, transpose:0, octFree:true, tolC:20, tolMs:60, gate:0.008, clickFilter:true, latency:0, freeMeter:'4/4', freeGrid:2, theme:'', toneVol:0.6, guide:false, toneInst:'piano', subdiv:1, refNote:69, clickSound:'wood', demoCountIn:0, nsAnalyze:false, glideFilter:true, stringMode:'auto', zoom:1 };
 try { Object.assign(S, JSON.parse(localStorage.getItem(LS_SET) || '{}')); } catch(e) {}
 const saveSettings = () => { try { localStorage.setItem(LS_SET, JSON.stringify(S)); } catch(e) {} };
 
@@ -219,12 +219,14 @@ async function loadMusicXML(content, name){
   const t = osmd.Sheet.DefaultStartTempoInBpm; if (t && t>0 && name !== '__keep') setBpm(t);
   if (ins.length > 1) flash(`이 악보에는 파트가 ${ins.length}개 있어요. 위쪽 [파트]에서 연주할 파트를 고르세요. 지금은 '${(ins[partIdx].Name||'').trim()}' 파트예요.`);
 }
+let zoomBase = 1;
 async function applyPart(i, first){
   const ins = osmd.Sheet.Instruments; partIdx = i;
   if (ins.length > 1) ins.forEach((x, k) => { x.Visible = viewAll || (k === i); });
   try { osmd.EngravingRules.RenderPartNames = viewAll && ins.length > 1; } catch(e) {}
   const narrow = window.innerWidth < 700;
-  osmd.zoom = viewAll && ins.length > 1 ? (narrow ? 0.45 : 0.6) : (narrow ? 0.72 : 1);
+  zoomBase = viewAll && ins.length > 1 ? (narrow ? 0.45 : 0.6) : (narrow ? 0.72 : 1);
+  osmd.zoom = zoomBase * (S.zoom || 1);
   try { osmd.render(); } catch(e) { console.error(e); flash('악보를 그리지 못했어요.', true); return; }
   // transposition of this part (sounding = written + transpose)
   let tr = null;
@@ -384,7 +386,8 @@ function stopRef(){
 let padNote = null, padOct = 4;
 function padMark(){
   document.querySelectorAll('#tPadKeys button').forEach(b => b.classList.toggle('on', padNote != null && +b.dataset.pc === ((padNote%12)+12)%12));
-  if (padNote != null) $('tTarget').innerHTML = `기준음: <b>${midiName(padNote)}</b> <span style="color:var(--ink-3)">(${SOLFA[((padNote%12)+12)%12]}) 울리는 중</span>`;
+  if (padNote != null) { const pc = ((padNote%12)+12)%12, o = Math.floor(padNote/12) - 1, ENH = { 1:'C♯ = D♭', 3:'D♯ = E♭', 6:'F♯ = G♭', 8:'G♯ = A♭', 10:'A♯ = B♭' }, KO = { 1:'도♯ = 레♭', 3:'레♯ = 미♭', 6:'파♯ = 솔♭', 8:'솔♯ = 라♭', 10:'라♯ = 시♭' };
+    $('tTarget').innerHTML = ENH[pc] ? `기준음: <b>${ENH[pc]} (${o}옥타브)</b> <span style="color:var(--ink-3)">(${KO[pc]}) 울리는 중</span>` : `기준음: <b>${midiName(padNote)}</b> <span style="color:var(--ink-3)">(${SOLFA[pc]}) 울리는 중</span>`; }
   else if (!session) $('tTarget').innerHTML = noScore ? '아래 음을 누르면 그 소리가 나요' : '악보 음: <b>–</b>';
 }
 async function padPlay(written){
@@ -395,8 +398,12 @@ async function padPlay(written){
   startRef(); padNote = written; padMark();
 }
 function initNotePad(){
-  const keys = [0,2,4,5,7,9,11];   // C D E F G A B
-  $('tPadKeys').innerHTML = keys.map(k => `<button type="button" class="tkey" data-pc="${k}"><b>${NAMES[k]}</b><small>${SOLFA[k]}</small></button>`).join('');
+  // piano layout: 7 white keys on the bottom row, 5 sharp/flat keys on the top row between them
+  const whites = [0,2,4,5,7,9,11];   // C D E F G A B
+  const blacks = [[1,'C♯','D♭'],[3,'D♯','E♭'],[6,'F♯','G♭'],[8,'G♯','A♭'],[10,'A♯','B♭']];
+  const col = { 1: 2, 3: 4, 6: 8, 8: 10, 10: 12 };
+  $('tPadKeys').innerHTML = blacks.map(([k, sh, fl]) => `<button type="button" class="tkey blk" data-pc="${k}" style="grid-row:1;grid-column:${col[k]} / span 2" aria-label="${sh} 또는 ${fl}"><b>${sh}</b><b>${fl}</b></button>`).join('')
+    + whites.map((k, i) => `<button type="button" class="tkey" data-pc="${k}" style="grid-row:2;grid-column:${2*i+1} / span 2"><b>${NAMES[k]}</b><small>${SOLFA[k]}</small></button>`).join('');
   $('tPadKeys').onclick = (ev) => { const b = ev.target.closest('button'); if (b) padPlay((padOct+1)*12 + +b.dataset.pc); };
   const setOct = (d) => { padOct = clamp(padOct + d, 1, 7); $('tPadOct').textContent = padOct; if (padNote != null && refOsc) { const pc = ((padNote%12)+12)%12; stopRef(); padPlay((padOct+1)*12 + pc); } };
   $('tPadDown').onclick = () => setOct(-1); $('tPadUp').onclick = () => setOct(1);
@@ -678,13 +685,17 @@ document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeDra
 $('sampleBtn').onclick = async () => { fromDrawer = null; curSongId = null; curBuiltin = null; stopAll(false); $('report').hidden = true; lastSession=null; S.transpose = 0; $('transpose').value = 0; saveSettings(); await loadMusicXML(SAMPLE_XML, '샘플 에튀드'); };
 
 /* ---------------- tuner UI ---------------- */
-const G = { cx:130, cy:110, r:92 };
-function gaugePoint(c, r){ const a = Math.PI*(1 - (clamp(c,-50,50)+50)/100); return [G.cx + r*Math.cos(a), G.cy - r*Math.sin(a)]; }
+const G = { cx:130, cy:130, r:92 };
+// 270° dial: −50 cents at lower left, 0 at the top, +50 at lower right
+function gaugePoint(c, r){ const a = (225 - (clamp(c,-50,50)+50)*2.7) * Math.PI/180; return [G.cx + r*Math.cos(a), G.cy - r*Math.sin(a)]; }
 function drawGaugeTicks(){
-  let s=''; for (let c=-50;c<=50;c+=10){ const [x1,y1]=gaugePoint(c,104), [x2,y2]=gaugePoint(c, c%50===0||c===0?88:95); s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--ink-3)" stroke-width="${c===0?2:1}"/>`; }
-  $('gTicks').innerHTML = s; drawGaugeTol();
+  let s=''; for (let c=-50;c<=50;c+=2){ const major = c%10===0; const [x1,y1]=gaugePoint(c,103), [x2,y2]=gaugePoint(c, major?91:97); s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${major?'var(--ink-2)':'var(--ink-3)'}" stroke-width="${major?1.6:.8}" stroke-linecap="round" opacity="${major?1:.7}"/>`;
+    if (major) { const [tx,ty]=gaugePoint(c,77); s+=`<text class="g-lab" x="${tx.toFixed(1)}" y="${(ty+4).toFixed(1)}" text-anchor="middle" font-size="${c===0?11:10}" fill="var(--ink-2)">${c>0?'+'+c:c}</text>`; } }
+  $('gTicks').innerHTML = s;
+  const [ax,ay]=gaugePoint(-50,110), [bx,by]=gaugePoint(50,110); $('gArc').setAttribute('d', `M${ax.toFixed(1)} ${ay.toFixed(1)} A110 110 0 1 1 ${bx.toFixed(1)} ${by.toFixed(1)}`);
+  drawGaugeTol();
 }
-function drawGaugeTol(){ document.documentElement.style.setProperty('--tol', (2*S.tolC) + '%'); const [x1,y1]=gaugePoint(-S.tolC,110), [x2,y2]=gaugePoint(S.tolC,110); $('gTol').setAttribute('d', `M${x1} ${y1} A110 110 0 0 1 ${x2} ${y2}`); }
+function drawGaugeTol(){ document.documentElement.style.setProperty('--tol', (2*S.tolC) + '%'); const [x1,y1]=gaugePoint(-S.tolC,97), [x2,y2]=gaugePoint(S.tolC,97); $('gTol').setAttribute('d', `M${x1} ${y1} A97 97 0 0 1 ${x2} ${y2}`); }
 let needleC = 0, lastTunerVoice = 0;
 const TUNER_GATE = 0.0025;
 const TUNER_STATUS = { ok: '정확해요 ✓', sharp: '높아요 ▼ 조금 내리세요', flat: '낮아요 ▲ 조금 올리세요', wait: '소리를 기다리는 중…', quiet: '소리가 작아요 — 휴대폰을 악기 가까이 두거나 [설정] → 마이크 감도 "높음"', off: '[튜너 켜기]를 누르면 소리를 들어요', demo: '예시 음', '': '' };
@@ -1538,6 +1549,7 @@ function analyzeAndReport(s, fresh){
     R.map((r,i) => `<tr><td class="n">${i+1}</td><td class="n">${r.measure ?? '–'}</td><td>${midiName(r.written)}${r.wrong?` → ${midiName(r.played)}`:''}</td>${isScore?`<td>${r.durLabel}</td>`:''}<td>${r.tags.join(', ')}</td>
       <td class="n">${r.cents!=null?fmtSigned(r.cents):r.missed?'소리 없음':'–'}</td>${SR.length?`<td class="n">${r.str?fmtSigned(r.str.land)+(r.str.scoop?' ↗':r.str.gliss?' (글리산도)':''):'–'}</td><td class="n">${r.str&&r.str.findMs!=null?r.str.findMs:'–'}</td>`:''}<td class="n">${r.err!=null?fmtSigned(r.err):'–'}</td><td><span class="verdict ${r.verdict}">${vtxt[r.verdict]}</span></td></tr>`).join('') + '</tbody>';
 
+  renderRepExtras(R, pitchAcc, rhythmAcc, s);
   if (isScore) colorNotes(R);
   if (fresh) {
     saveHistory({ at: s.startedAt, title: s.title, mode: s.mode, bpm: s.bpm, pitch: pitchAcc, rhythm: rhythmAcc, n: total, range: isScore ? `${s.measures[0].num}–${s.measures[s.measures.length-1].num}` : '' });
@@ -1739,7 +1751,19 @@ const SAMPLE_XML = buildSampleXML();
 
 /* ---------------- boot ---------------- */
 let resizeT = null;
-window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { if (mode==='score' && osmd && osmd.Sheet && !session) { osmd.render(); osmd.cursor.show(); buildCursorTimes(); attachNoteHandlers(); addPracticeHotspots(); if (lastSession && lastSession.results && lastSession.mode==='score') colorNotes(lastSession.results); } }, 300); });
+function rerenderScore(){ if (mode==='score' && osmd && osmd.Sheet && !session) { osmd.zoom = zoomBase * (S.zoom || 1); osmd.render(); osmd.cursor.show(); buildCursorTimes(); attachNoteHandlers(); addPracticeHotspots(); if (lastSession && lastSession.results && lastSession.mode==='score') colorNotes(lastSession.results); } }
+const scheduleRerender = (ms) => { clearTimeout(resizeT); resizeT = setTimeout(rerenderScore, ms); };
+// re-draw whenever the score box changes width (rotating a tablet, tuner panel moving), so bars never run off the edge
+(() => { let lastW = 0; const box = $('scoreScroll'); if (!box || !window.ResizeObserver) { window.addEventListener('resize', () => scheduleRerender(300)); return; }
+  new ResizeObserver(() => { const w = box.clientWidth; if (Math.abs(w - lastW) < 4) return; lastW = w; if (w) scheduleRerender(250); }).observe(box); })();
+// score size: − / + in the score header (remembered on this device)
+const ZOOMS = [0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.25, 1.4, 1.6, 1.8];
+function showZoom(){ $('zoomVal').textContent = Math.round((S.zoom || 1) * 100) + '%'; document.documentElement.style.setProperty('--pz', S.zoom || 1); }
+function stepZoom(d){ if (session) { flash('연습 중에는 크기를 바꿀 수 없어요. 연습을 멈춘 뒤 바꿔 주세요.'); return; }
+  const cur = S.zoom || 1; let i = ZOOMS.findIndex(z => z >= cur - 0.001); if (i < 0) i = ZOOMS.length - 1;
+  i = Math.max(0, Math.min(ZOOMS.length - 1, (Math.abs(ZOOMS[i] - cur) < 0.001 ? i : (d > 0 ? i - 1 : i)) + d));
+  S.zoom = ZOOMS[i]; saveSettings(); showZoom(); scheduleRerender(60); }
+$('zoomOut').onclick = () => stepZoom(-1); $('zoomIn').onclick = () => stepZoom(1); showZoom();
 // a playing reference tone follows a new A4
 function refRetune(){ if ($('refA4')) $('refA4').textContent = S.a4; if (refOsc) { const f = S.a4*Math.pow(2, (S.refNote - 69)/12); refOsc.o.frequency.value = f; refOsc.o2.frequency.value = f; } }
 // settings popover: keep it inside the screen, close on outside tap or [완료]
@@ -1839,7 +1863,7 @@ function initPhoneLayout(){
 }
 async function boot(){
   if (window.claude) document.body.classList.add('nomic');
-  bindSettings(); initSettingsPopover(); initScoreMenu(); initNotePad(); initSubButtons(); initTapTempo(); initPhoneLayout(); drawGaugeTicks(); initSongs();
+  bindSettings(); initSettingsPopover(); initScoreMenu(); initNotePad(); initSubButtons(); initTapTempo(); initPhoneLayout(); drawGaugeTicks(); initSongs(); initDock();
   try { pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([$('pdfWorkerSrc').textContent], { type:'text/javascript' })); } catch(e) {}
   initOSMD();
   loadNoScore();
@@ -1849,5 +1873,212 @@ async function boot(){
 }
 // test hooks
 window.__coach = { get master(){return master;}, updateTuner, get ctx(){return ctx;}, loadInstrument, instCache, playTone, makeProcessor, yin, detectOnsets, analyzeScore, analyzeFree, analyzeAndReport, get score(){return score;}, S, setLast(s){ lastSession = s; }, buildClicks };
+/* ---------- screen layout only: bottom dock, beat info row, score HUD labels (no analysis code here) ---------- */
+function initDock(){
+  const dock = $('dock'); if (!dock) return;
+  const goTab = (id) => $(id).click();
+  $('dkTuner').onclick = () => goTab('tabTuner');
+  $('dkScore').onclick = () => goTab('tabScore');
+  $('dkPlay').onclick = () => { const b = $('playBtn'); if (b && !b.disabled) b.click(); else if (document.body.classList.contains('pick-mode')) flash('먼저 연습할 악보를 골라 주세요.'); };
+  $('dkMetro').onclick = () => $('metroBtn').click();
+  $('dkLive').onclick = () => $('tunerBtn').click();
+  $('dkTap').onclick = () => { $('tapBtn').click(); $('dkTap').classList.add('hit'); setTimeout(() => $('dkTap').classList.remove('hit'), 120); };
+  const openSettings = () => { const d = $('settings'); const r = d.closest('.rail'); if (r && !r.classList.contains('open') && getComputedStyle(d).display === 'none') { r.classList.add('open'); d.dataset.dockOpened = '1'; } setTimeout(() => { d.open = true; }, 0); };
+  $('hdSet').onclick = () => openModeSheet(openSettings);
+  $('settings').addEventListener('toggle', () => { const d = $('settings'); if (!d.open && d.dataset.dockOpened) { delete d.dataset.dockOpened; const r = d.closest('.rail'); if (r) r.classList.remove('open'); } });
+  $('hdMenu').onclick = () => $('songsBtn').click();
+  // beat card: big BPM (tap to open tempo controls) and meter
+  const card = $('beats').closest('.card');
+  const info = document.createElement('div'); info.className = 'beat-info';
+  info.innerHTML = '<button type="button" class="bi-tempo" id="biTempo" aria-expanded="false"><small>템포</small><b class="num" id="biBpm">80</b><span>BPM</span><i class="bi-caret">▾</i></button><div class="bi-meter"><small>박자</small><b class="num" id="biMeter">4/4</b></div>';
+  card.appendChild(info);
+  $('biTempo').onclick = () => { const o = card.classList.toggle('ctl-open'); $('biTempo').setAttribute('aria-expanded', o); };
+  $('posText').insertAdjacentHTML('beforebegin', '<small class="pos-lab">마디</small>');
+  // sound-wave panel: microphone wave on the left, pitch steadiness line on the right
+  const wave = document.createElement('div'); wave.className = 'card wave-card'; wave.id = 'waveCard';
+  wave.innerHTML = '<canvas id="waveCv" aria-label="소리 모양과 음정 흐름"></canvas><span class="wave-hint" id="waveHint">튜너를 켜면 소리 모양이 보여요</span>';
+  card.parentElement.appendChild(wave);
+  let showWave = true; try { showWave = localStorage.getItem('practice-coach-ui-wave') !== '0'; } catch(e) {}
+  const applyWave = () => { wave.classList.toggle('off', !showWave); $('hdWave').classList.toggle('on', showWave); };
+  $('hdWave').onclick = () => { showWave = !showWave; try { localStorage.setItem('practice-coach-ui-wave', showWave ? '1' : '0'); } catch(e) {} applyWave(); };
+  applyWave();
+  // reference-note keys: their own folding card under the wave panel on the tuner screen
+  const padCard = document.createElement('details'); padCard.className = 'card pad-card'; padCard.id = 'padCard';
+  padCard.innerHTML = '<summary>기준음 듣기 <small>C · C♯ · D … 누르면 그 음이 나요</small></summary>';
+  wave.after(padCard); card.parentElement.querySelector(':scope > .card:nth-child(3)').classList.add('stat-card'); padCard.appendChild($('tTarget')); padCard.appendChild($('tPad'));
+  const hist = new Array(160).fill(null); let lastPush = 0;
+  const cv = $('waveCv'), g2 = cv.getContext('2d');
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#34d399';
+  const drawWave = (now) => {
+    requestAnimationFrame(drawWave);
+    if (!document.body.classList.contains('ns-mode') || !showWave || document.hidden) return;
+    const w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== Math.round(w*dpr)) { cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr); }
+    g2.setTransform(dpr,0,0,dpr,0,0); g2.clearRect(0,0,w,h);
+    const mid = w*0.5, acc = css('--accent'), cy = css('--cyan'), line = css('--line');
+    // grid on the right half
+    g2.strokeStyle = line; g2.lineWidth = 1; g2.globalAlpha = .6;
+    for (let x = mid; x <= w; x += (w-mid)/6) { g2.beginPath(); g2.moveTo(x,0); g2.lineTo(x,h); g2.stroke(); }
+    for (let k = 1; k < 4; k++) { const y = h*k/4; g2.beginPath(); g2.moveTo(mid,y); g2.lineTo(w,y); g2.stroke(); }
+    g2.globalAlpha = 1;
+    // left: live wave (bars)
+    const live = analyser && buf && (tunerOnly || session || metro.on);
+    $('waveHint').hidden = !!live;
+    const bars = 46, bw = mid/bars;
+    for (let i = 0; i < bars; i++) {
+      let a = 0; if (live) { const seg = Math.floor(buf.length/bars); for (let k = 0; k < seg; k += 4) a = Math.max(a, Math.abs(buf[i*seg+k])); a = Math.min(1, a*6); }
+      const bh = Math.max(2, a*h*0.85); const x = i*bw + bw*0.2;
+      const grd = g2.createLinearGradient(0, h/2 - bh/2, 0, h/2 + bh/2); grd.addColorStop(0, cy); grd.addColorStop(.5, acc); grd.addColorStop(1, cy);
+      g2.fillStyle = grd; g2.globalAlpha = live ? .9 : .25; g2.fillRect(x, h/2 - bh/2, bw*0.6, bh);
+    }
+    g2.globalAlpha = 1;
+    // right: pitch steadiness (cents over time)
+    if (now - lastPush > 40) { lastPush = now; hist.shift(); hist.push($('tNote').textContent !== '–' ? clamp(needleC, -50, 50) : null); }
+    g2.strokeStyle = acc; g2.lineWidth = 2; g2.shadowColor = acc; g2.shadowBlur = 6; g2.beginPath();
+    let pen = false; const step = (w - mid)/(hist.length - 1);
+    hist.forEach((c, i) => { const x = mid + i*step; if (c == null) { pen = false; return; } const y = h/2 - (c/50)*(h*0.42); if (!pen) { g2.moveTo(x,y); pen = true; } else g2.lineTo(x,y); });
+    g2.stroke(); g2.shadowBlur = 0;
+    const lastC = hist[hist.length-1]; if (lastC != null) { g2.fillStyle = acc; g2.beginPath(); g2.arc(w - 3, h/2 - (lastC/50)*(h*0.42), 3.5, 0, 7); g2.fill(); }
+    // centre line
+    g2.fillStyle = acc; g2.shadowColor = acc; g2.shadowBlur = 8; g2.fillRect(mid - 1, 0, 2, h); g2.shadowBlur = 0;
+  };
+  requestAnimationFrame(drawWave);
+  // words inside the dial: "A4 = 440.0 Hz" and "정확해요 (+3 cents)"
+  const STAT = { ok:'정확해요', sharp:'높아요', flat:'낮아요', wait:'소리를 기다리는 중', quiet:'소리가 작아요 — 악기에 더 가까이', off:'아래 (•) 튜너 켜기를 누르세요', demo:'예시 음', '':'' };
+  const sync = () => {
+    const b = $('playBtn'), stop = b.classList.contains('stop');
+    $('dkPlay').classList.toggle('stop', stop); $('dkPlayLab').textContent = stop ? '정지' : '연습 시작';
+    $('dkPlay').classList.toggle('off', document.body.classList.contains('pick-mode'));
+    $('dkMetro').classList.toggle('on', metro.on);
+    const tOn = $('tunerBtn').classList.contains('on'); $('dkLive').classList.toggle('on', tOn); $('dkLiveLab').textContent = tOn ? '튜너 끄기' : '튜너 켜기';
+    $('dkTuner').classList.toggle('on', $('tabTuner').classList.contains('on'));
+    $('biBpm').textContent = $('bpm').value || S.bpm;
+    $('biMeter').textContent = noScore ? ($('freeMeter').value || '4/4') : (scoreMeterText() || '');
+    $('a4Line').textContent = `A4 = ${S.a4} Hz`;
+    const note = $('tNote').textContent, k = $('tStatus').dataset.k || '';
+    $('gLine1').textContent = note && note !== '–' ? `${note}${$('tOct').textContent} = ${$('tHz').textContent}` : `A4 = ${S.a4} Hz`;
+    const c = Math.round(needleC);
+    $('gLine2').textContent = (k === 'ok' || k === 'sharp' || k === 'flat') ? `${STAT[k]} (${c > 0 ? '+' + c : c} cents)` : (STAT[k] != null ? STAT[k] : '');
+    $('gLine2').setAttribute('fill', k === 'ok' ? 'var(--good)' : k === 'sharp' ? 'var(--sharp)' : k === 'flat' ? 'var(--flat)' : 'var(--ink-3)');
+    $('gNeedle').classList.toggle('live', !!(note && note !== '–'));
+  };
+  const scoreMeterText = () => { const t = ($('scoreInfo').textContent || '').match(/(\d+\/\d+)/); return t ? t[1] : ''; };
+  setInterval(sync, 120); sync();
+  // tuner screen: tempo / meter / metronome controls live inside the beat card instead of the top box
+  const box = document.createElement('div'); box.className = 'ns-ctl'; box.id = 'nsCtl'; card.appendChild(box);
+  const moveIds = ['tempoGroup', 'freeGroup', 'metroGroup', 'metroBtn', 'tunerBtn'];
+  let marks = null;
+  const place = () => {
+    const on = document.body.classList.contains('ns-mode');
+    if (on && !marks) { marks = moveIds.map(id => { const el = $(id), c = document.createComment('ns-' + id); el.before(c); box.appendChild(el); return [c, el]; }); }
+    else if (!on && marks) { marks.forEach(([c, el]) => { c.after(el); c.remove(); }); marks = null; }
+  };
+  new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ['class'] }); place();
+  // tablet/phone score screen: the floating feedback box steps aside while reading the results below
+  if ('IntersectionObserver' in window) { const seen = new Set(); const io = new IntersectionObserver((es) => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); document.body.classList.toggle('rep-view', seen.size > 0); }, { threshold: 0.01 }); ['report','history'].forEach(id => $(id) && io.observe($(id))); }
+}
+
+/* ---------- report: overall score card + beat timeline (display only) ---------- */
+function renderRepExtras(R, pitchAcc, rhythmAcc, s){
+  const rep = $('report'); if (!rep) return;
+  let hero = $('repHero');
+  if (!hero) { hero = document.createElement('div'); hero.id = 'repHero'; hero.className = 'rep-hero'; $('tiles').before(hero); }
+  const overall = Math.round(rhythmAcc == null ? pitchAcc : (pitchAcc + rhythmAcc) / 2);
+  const col = (v) => v == null ? 'var(--ink-3)' : v >= 85 ? 'var(--good)' : v >= 65 ? 'var(--warn)' : 'var(--bad)';
+  const C = 2*Math.PI*52, word = overall >= 90 ? '아주 좋아요' : overall >= 75 ? '좋아요' : overall >= 55 ? '조금 더 연습해요' : '천천히 다시 해 봐요';
+  // per-note flow: one bar per note, up = high / late, coloured by result
+  const W = 600, H = 70, n = R.length, bw = W / Math.max(n, 1);
+  const bars = R.map((r, i) => {
+    const c = r.cents != null ? clamp(r.cents, -50, 50) : 0, h = r.missed ? 4 : Math.max(4, Math.abs(c) / 50 * (H/2 - 4) + 4);
+    const y = c >= 0 ? H/2 - h : H/2, fill = r.verdict === 'good' ? 'var(--good)' : r.verdict === 'warn' ? 'var(--warn)' : 'var(--bad)';
+    return `<rect x="${(i*bw + bw*0.18).toFixed(1)}" y="${(r.missed ? H/2-2 : y).toFixed(1)}" width="${Math.max(1.5, bw*0.64).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="${fill}" opacity="${r.missed ? .35 : .9}"/>`;
+  }).join('');
+  hero.innerHTML = `<div class="rh-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="rh-bg"/><circle cx="60" cy="60" r="52" class="rh-fg" style="stroke:${col(overall)};stroke-dasharray:${(C*overall/100).toFixed(1)} ${C.toFixed(1)}"/></svg>
+      <div class="rh-num"><b class="num">${overall}<small>%</small></b><span>정확도</span></div></div>
+    <div class="rh-body"><div class="rh-word">${word}</div>
+      <div class="rh-badges"><span class="rh-b" style="--c:${col(pitchAcc)}">음정 <b class="num">${pitchAcc}%</b></span><span class="rh-b" style="--c:${col(rhythmAcc)}">박자 <b class="num">${rhythmAcc == null ? '–' : rhythmAcc + '%'}</b></span></div>
+      <div class="rh-flow"><span>음마다 음정 (위 = 높게, 아래 = 낮게)</span><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" y1="${H/2}" x2="${W}" y2="${H/2}" class="rh-mid"/>${bars}</svg></div></div>`;
+  // beat timeline: each note's start, early (rush) below the line, late (drag) above
+  let tl = $('beatTimeline');
+  if (!tl) { tl = document.createElement('div'); tl.id = 'beatTimeline'; tl.className = 'panel beat-tl'; const cols = rep.querySelector('.cols'); cols.after(tl); }
+  const T = R.filter(r => r.err != null);
+  if (!T.length) { tl.hidden = true; return; }
+  tl.hidden = false;
+  const TW = 600, TH = 150, mid = TH/2, lim = Math.max(150, S.tolMs*2), py = (e) => mid - clamp(e, -lim, lim) / lim * (mid - 12);
+  const step = TW / Math.max(T.length, 1), rush = T.filter(r => r.err < -S.tolMs).length, drag = T.filter(r => r.err > S.tolMs).length;
+  const dots = T.map((r, i) => { const x = (i + .5) * step, y = py(r.err), k = Math.abs(r.err) <= S.tolMs ? 'var(--good)' : r.err < 0 ? 'var(--sharp)' : 'var(--flat)';
+    return `<line x1="${x.toFixed(1)}" y1="${mid}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${k}" stroke-width="2" opacity=".45"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${k}"><title>${r.measure ?? ''}마디 ${midiName(r.written)} · ${fmtSigned(r.err)}ms</title></circle>`; }).join('');
+  tl.innerHTML = `<h3>박자 타임라인</h3><div class="cap">음이 시작된 순간을 차례대로. 가운데 띠 안이면 정확, 아래는 <b style="color:var(--sharp)">서두름(빨리)</b>, 위는 <b style="color:var(--flat)">끌림(늦게)</b>.</div>
+    <div class="tl-sum"><span><i style="background:var(--good)"></i>정확 ${T.length - rush - drag}</span><span><i style="background:var(--sharp)"></i>서두름 ${rush}</span><span><i style="background:var(--flat)"></i>끌림 ${drag}</span></div>
+    <div class="tl-wrap"><span class="tl-lab up">늦게</span><span class="tl-lab dn">빨리</span><svg viewBox="0 0 ${TW} ${TH}" preserveAspectRatio="none" role="img" aria-label="박자 타임라인">
+      <rect x="0" y="${py(S.tolMs).toFixed(1)}" width="${TW}" height="${(py(-S.tolMs) - py(S.tolMs)).toFixed(1)}" class="tl-band"/><line x1="0" y1="${mid}" x2="${TW}" y2="${mid}" class="tl-mid"/>${dots}</svg></div>`;
+}
+
+/* ---------- 악기별 맞춤 모드 (settings sheet in the mockup style) ---------- */
+let modeSheetBuilt = false;
+function openModeSheet(openDetail){
+  if (!modeSheetBuilt) buildModeSheet(openDetail);
+  syncModeSheet(); $('modeSheet').hidden = false; document.body.classList.add('sheet-open');
+}
+function closeModeSheet(){ $('modeSheet').hidden = true; document.body.classList.remove('sheet-open'); }
+const MS_TRANS = [['0','C 악기','피아노·플루트·바이올린'],['-2','B♭','트럼펫·클라리넷'],['-7','F','호른'],['-9','E♭','알토 색소폰'],['-14','B♭ 테너','테너 색소폰'],['-21','E♭ 바리톤','바리톤 색소폰'],['-3','A','A 클라리넷'],['3','E♭ 소','E♭ 클라리넷'],['12','8va','피콜로'],['-12','8vb','콘트라베이스·기타']];
+function buildModeSheet(openDetail){
+  modeSheetBuilt = true;
+  const ic = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+  const el = document.createElement('div'); el.id = 'modeSheet'; el.className = 'mode-sheet'; el.hidden = true;
+  el.innerHTML = `<div class="ms-box" role="dialog" aria-label="악기별 맞춤 모드">
+    <div class="ms-head"><button type="button" class="hd-btn ms-x" id="msClose" aria-label="닫기">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button><b>악기별 맞춤 모드</b><button type="button" class="btn primary sm" id="msDone">완료</button></div>
+    <p class="ms-lead">관악기와 현악기에 맞춰 소리를 듣는 방법을 바꿔요.</p>
+    <div class="ms-card ms-row"><span class="ms-ic">${ic('<path d="M3 12h11M14 8v8M14 12h7M18 9v6"/>')}</span><div class="ms-t"><b>트롬본·금관 슬라이드 거르기</b><small>슬라이드를 움직이거나 글리산도로 미끄러지는 중간 음은 세지 않고, 도착한 음만 판정해요.</small></div><button type="button" class="ms-sw" id="msGlide" role="switch" aria-label="트롬본·금관 슬라이드 거르기"><i></i></button></div>
+    <div class="ms-card"><div class="ms-row"><span class="ms-ic">${ic('<path d="M2 12c2-5 4-5 6 0s4 5 6 0 4-5 6 0"/>')}</span><div class="ms-t"><b>현악기 비브라토 중심음 모드</b><small>비브라토는 흔들림의 가운데 음으로 판정하고, 처음 짚은 자리와 음을 찾는 데 걸린 시간도 따로 봐요.</small></div></div>
+      <div class="ms-seg" id="msString" role="radiogroup" aria-label="현악기 모드"><button type="button" data-v="auto">자동</button><button type="button" data-v="on">항상 켜기</button><button type="button" data-v="off">끄기</button></div></div>
+    <div class="ms-card"><div class="ms-row"><span class="ms-ic">${ic('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>')}</span><div class="ms-t"><b>이조 악기</b><small>악보에 적힌 음과 실제 울리는 음이 다른 악기는 여기서 골라요. 악보 파일에 이조 정보가 있으면 자동으로 맞춰요.</small></div></div>
+      <div class="ms-chips" id="msTrans">${MS_TRANS.map(([v,a,b]) => `<button type="button" data-v="${v}"><b>${a}</b><small>${b}</small></button>`).join('')}</div></div>
+    <div class="ms-card"><div class="ms-row"><span class="ms-ic">${ic('<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l3-6"/>')}</span><div class="ms-t"><b>기준음</b><small>합주에서 맞추는 A 음 높이예요.</small></div>
+      <div class="ms-a4"><button type="button" class="btn sm" id="msA4Down" aria-label="1Hz 내리기">−</button><b class="num" id="msA4">440</b><span>Hz</span><button type="button" class="btn sm" id="msA4Up" aria-label="1Hz 올리기">+</button></div></div>
+      <div class="ms-seg ms-a4q" id="msA4Quick"><button type="button" data-v="440">440</button><button type="button" data-v="441">441</button><button type="button" data-v="442">442</button><button type="button" data-v="443">443</button></div></div>
+    <div class="ms-sub">빠른 연습 · 점검</div>
+    <div class="ms-grid">
+      <button type="button" data-go="tuner">${ic('<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l3-6"/><circle cx="12" cy="16" r="1.3" class="fill"/>')}<span>튜너</span></button>
+      <button type="button" data-go="wave">${ic('<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/>')}<span>소리 모양</span></button>
+      <button type="button" data-go="etude">${ic('<path d="M4 18h4V14h4v-4h4V6h4"/>')}<span>음계·음정 연습곡</span></button>
+      <button type="button" data-go="metro">${ic('<path d="M9 3h6l3 18H6z"/><path d="M12 15l5-8"/>')}<span>박자 맞추기</span></button>
+      <button type="button" data-go="hist">${ic('<path d="M4 19V5M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/>')}<span>연습 기록</span></button>
+      <button type="button" data-go="detail">${ic('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>')}<span>자세한 설정</span></button>
+    </div>
+    <p class="ms-foot">이어폰으로 박자기를 들으면 클릭 소리가 마이크에 섞이지 않아 더 정확해요. 모든 소리는 이 기기 안에서만 분석하고, 녹음하거나 어디로 보내지 않아요.</p>
+  </div>`;
+  document.body.appendChild(el);
+  const fire = (id, v) => { const t = $(id); if (t.type === 'checkbox') t.checked = v; else t.value = v; t.dispatchEvent(new Event('change')); syncModeSheet(); };
+  el.addEventListener('click', (ev) => { if (ev.target === el) closeModeSheet(); });
+  $('msClose').onclick = closeModeSheet; $('msDone').onclick = closeModeSheet;
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !el.hidden) closeModeSheet(); });
+  $('msGlide').onclick = () => fire('glideFilter', !S.glideFilter);
+  $('msString').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('stringMode', b.dataset.v); };
+  $('msTrans').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('transpose', b.dataset.v); };
+  $('msA4Quick').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('a4', b.dataset.v); };
+  $('msA4Down').onclick = () => fire('a4', Math.max(415, S.a4 - 1)); $('msA4Up').onclick = () => fire('a4', Math.min(450, S.a4 + 1));
+  el.querySelector('.ms-grid').onclick = (ev) => {
+    const b = ev.target.closest('button'); if (!b) return; const go = b.dataset.go; closeModeSheet();
+    const toTuner = () => { if (!document.body.classList.contains('ns-mode')) $('tabTuner').click(); };
+    if (go === 'tuner') { toTuner(); if (!$('tunerBtn').classList.contains('on')) setTimeout(() => $('tunerBtn').click(), 60); }
+    else if (go === 'wave') { toTuner(); setTimeout(() => { const w = $('waveCard'); if (w && w.classList.contains('off')) $('hdWave').click(); if (w) w.scrollIntoView({ behavior:'smooth', block:'center' }); }, 80); }
+    else if (go === 'etude') openDrawer('builtin');
+    else if (go === 'metro') { toTuner(); setTimeout(() => { if (!metro.on) $('metroBtn').click(); }, 60); }
+    else if (go === 'hist') { const h = $('history'); if (h && h.offsetParent) h.scrollIntoView({ behavior:'smooth', block:'start' }); else { $('tabScore').click(); setTimeout(() => { const h2 = $('history'); if (h2 && h2.offsetParent) h2.scrollIntoView({ behavior:'smooth', block:'start' }); }, 400); } }
+    else if (go === 'detail') openDetail();
+  };
+}
+function syncModeSheet(){
+  if (!modeSheetBuilt) return;
+  $('msGlide').classList.toggle('on', !!S.glideFilter); $('msGlide').setAttribute('aria-checked', !!S.glideFilter);
+  $('msString').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === S.stringMode));
+  $('msTrans').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === +S.transpose));
+  $('msA4').textContent = S.a4;
+  $('msA4Quick').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === +S.a4));
+}
+
 boot();
 })();
+
