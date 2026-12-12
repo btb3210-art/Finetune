@@ -6,7 +6,7 @@
   --accent:#34d399; --accent-ink:#04261a; --accent-soft:rgba(52,211,153,.14);
   --paper:#f7f9f9; --paper-line:#d7dee2;
   --good:#34d399; --warn:#f59e0b; --bad:#ef4444;
-  --sharp:#f59e0b; --flat:#60a5fa; --neutral:#5d7384; --cyan:#22d3ee; --glow:rgba(52,211,153,.35);
+  --sharp:#f59e0b; --flat:#60a5fa; --near:#bef264; --neutral:#5d7384; --cyan:#22d3ee; --glow:rgba(52,211,153,.35);
   --seq-0:#15293a; --seq-1:#134e4a; --seq-2:#0f766e; --seq-3:#14b8a6; --seq-4:#34d399;
   --bg-img:radial-gradient(1200px 600px at 50% -200px,rgba(20,184,166,.20),transparent 70%),radial-gradient(900px 500px at 100% 100%,rgba(16,185,129,.08),transparent 70%);
   --f-display:"Pretendard Variable","Pretendard","Inter","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
@@ -20,7 +20,7 @@
   --accent:#0f9f6e; --accent-ink:#ffffff; --accent-soft:#dcf5ea;
   --paper:#fffffe; --paper-line:#e2e4e8;
   --good:#0f9f6e; --warn:#c27803; --bad:#dc2626;
-  --sharp:#d97706; --flat:#2563eb; --neutral:#9aa3b1; --cyan:#0891b2; --glow:transparent;
+  --sharp:#d97706; --flat:#2563eb; --near:#65a30d; --neutral:#9aa3b1; --cyan:#0891b2; --glow:transparent;
   --seq-0:#f1f3f7; --seq-1:#cdeee2; --seq-2:#8fdcc0; --seq-3:#3fbf93; --seq-4:#0f9f6e;
   --bg-img:none; color-scheme:light}
 @media (prefers-color-scheme: light){:root[data-theme="system"]{
@@ -29,7 +29,7 @@
   --accent:#0f9f6e; --accent-ink:#ffffff; --accent-soft:#dcf5ea;
   --paper:#fffffe; --paper-line:#e2e4e8;
   --good:#0f9f6e; --warn:#c27803; --bad:#dc2626;
-  --sharp:#d97706; --flat:#2563eb; --neutral:#9aa3b1; --cyan:#0891b2; --glow:transparent;
+  --sharp:#d97706; --flat:#2563eb; --near:#65a30d; --neutral:#9aa3b1; --cyan:#0891b2; --glow:transparent;
   --seq-0:#f1f3f7; --seq-1:#cdeee2; --seq-2:#8fdcc0; --seq-3:#3fbf93; --seq-4:#0f9f6e;
   --bg-img:none; color-scheme:light}}
 
@@ -1067,3 +1067,24 @@ body.nomic .notes-card{display:none!important}
 .notes-card .nn-bar{background:var(--bg);height:14px}
 .notes-card .nn-tol{background:var(--good);opacity:.2}
 .notes-card .nn-mid{background:var(--ink-3)}
+/* per-note card can fold like the other cards (v43) */
+.nc-head{cursor:pointer;margin-bottom:10px}
+.nc-fold{flex:none;width:34px;height:32px;border:0;border-radius:10px;background:none;color:var(--ink-3);font-size:13px;cursor:pointer}
+.nc-fold:hover{color:var(--ink);background:var(--surface-2)}
+.notes-card.folded .nc-head{margin-bottom:0}
+.notes-card.folded .nc-body,.notes-card.folded #ncReset{display:none}
+/* 3-step pitch colours (v44): inner ±5c band = 정확, outer band = 거의 맞음 */
+.tuner-status[data-k=near]{color:var(--near)}
+.mt-tol5{position:absolute;top:0;bottom:0;left:calc(50% - var(--tol5,10%) / 2);width:var(--tol5,10%);background:var(--good);opacity:.45;border-radius:4px}
+.mt-tol{background:var(--near)!important}
+.notes-card .nn-tol{background:var(--near)}
+.notes-card .nn-tol5{position:absolute;top:0;bottom:0;background:var(--good);opacity:.4}
+#gauge #gTol{stroke:var(--near);stroke-opacity:.3}
+#gauge #gTol5{stroke:var(--good);stroke-opacity:.55}
+#gauge[data-k=ok] #gNeedle.live{stroke:var(--good)}
+#gauge[data-k=near] #gNeedle.live{stroke:var(--near)}
+#gauge[data-k=sharp] #gNeedle.live{stroke:var(--sharp)}
+#gauge[data-k=flat] #gNeedle.live{stroke:var(--flat)}
+#gauge[data-k=near] .g-arc{stroke:var(--near)!important}
+#gauge[data-k=sharp] .g-arc{stroke:var(--sharp)!important}
+#gauge[data-k=flat] .g-arc{stroke:var(--flat)!important}

@@ -637,7 +637,24 @@ function markTabs(){
   if (now === 'score' && screenNow !== 'score') screenBefore = (screenNow === 'tuner' && !reopening) ? 'tuner' : 'pick';
   if (now === 'score') reopening = false;
   screenNow = now;
+  backMark(now);
 }
+/* phone back button: leaving the tuner screen adds one step to the history, so [뒤로] returns to the tuner instead of closing the app */
+let backPushed = false, backIgnore = false, backPopping = false;
+function backMark(now){
+  try {
+    if (now !== 'tuner' && !backPushed) { history.pushState({ ft:'away' }, ''); backPushed = true; }
+    else if (now === 'tuner' && backPushed && !backPopping) { backPushed = false; backIgnore = true; history.back(); }
+  } catch(e) {}
+}
+window.addEventListener('popstate', () => {
+  if (backIgnore) { backIgnore = false; return; }
+  if (!backPushed) return;
+  backPushed = false;
+  const dr = $('songDrawer');
+  if (dr && !dr.hidden) { closeDrawer(); try { history.pushState({ ft:'away' }, ''); backPushed = true; } catch(e) {} return; }
+  if (!noScore) { backPopping = true; try { closeDrawer(); goTuner(); } finally { backPopping = false; } }
+});
 function rememberScore(){
   if (noScore || picking()) return;
   lastScore = curSongId ? { song: curSongId } : curBuiltin ? { bi: curBuiltin } : scoreTitle === '샘플 에튀드' ? { sample: true } : null;
@@ -695,13 +712,19 @@ function drawGaugeTicks(){
   const [ax,ay]=gaugePoint(-50,110), [bx,by]=gaugePoint(50,110); $('gArc').setAttribute('d', `M${ax.toFixed(1)} ${ay.toFixed(1)} A110 110 0 1 1 ${bx.toFixed(1)} ${by.toFixed(1)}`);
   drawGaugeTol();
 }
-function drawGaugeTol(){ document.documentElement.style.setProperty('--tol', (2*S.tolC) + '%'); const [x1,y1]=gaugePoint(-S.tolC,97), [x2,y2]=gaugePoint(S.tolC,97); $('gTol').setAttribute('d', `M${x1} ${y1} A97 97 0 0 1 ${x2} ${y2}`); }
+/* three steps: ±5c 정확(진한 초록) · 허용 범위 안 거의 맞음(연두) · 밖이면 높음 주황 / 낮음 파랑 */
+const EXACT_C = 5;
+const exactC = () => Math.min(EXACT_C, S.tolC);
+function pitchKey(c){ const a = Math.abs(c); return a <= exactC() ? 'ok' : a <= S.tolC ? 'near' : c > 0 ? 'sharp' : 'flat'; }
+const PITCH_COL = { ok:'var(--good)', near:'var(--near)', sharp:'var(--sharp)', flat:'var(--flat)' };
+const pitchCol = (c) => PITCH_COL[pitchKey(c)];
+function drawGaugeTol(){ document.documentElement.style.setProperty('--tol', (2*S.tolC) + '%'); document.documentElement.style.setProperty('--tol5', (2*exactC()) + '%'); { const g5 = $('gTol5'); if (g5) { const [a1,b1]=gaugePoint(-exactC(),97), [a2,b2]=gaugePoint(exactC(),97); g5.setAttribute('d', `M${a1} ${b1} A97 97 0 0 1 ${a2} ${b2}`); } } const [x1,y1]=gaugePoint(-S.tolC,97), [x2,y2]=gaugePoint(S.tolC,97); $('gTol').setAttribute('d', `M${x1} ${y1} A97 97 0 0 1 ${x2} ${y2}`); }
 let needleC = 0, lastTunerVoice = 0;
 // per-note record while the plain tuner is on (tuner screen); same counting as free practice
 let tunerLog = null;
 const newTunerLog = () => ({ liveSeg: { count:0, judged:0, inTol:0 }, a4: S.a4, free: true });
 const TUNER_GATE = 0.0025;
-const TUNER_STATUS = { ok: '정확해요 ✓', sharp: '높아요 ▼ 조금 내리세요', flat: '낮아요 ▲ 조금 올리세요', wait: '소리를 기다리는 중…', quiet: '소리가 작아요 — 휴대폰을 악기 가까이 두거나 [설정] → 마이크 감도 "높음"', off: '[튜너 켜기]를 누르면 소리를 들어요', demo: '예시 음', '': '' };
+const TUNER_STATUS = { ok: '정확해요 ✓', near: '거의 맞아요 — 가운데로 조금만 더', sharp: '높아요 ▼ 조금 내리세요', flat: '낮아요 ▲ 조금 올리세요', wait: '소리를 기다리는 중…', quiet: '소리가 작아요 — 휴대폰을 악기 가까이 두거나 [설정] → 마이크 감도 "높음"', off: '[튜너 켜기]를 누르면 소리를 들어요', demo: '예시 음', '': '' };
 function setTunerStatus(k){ const el = $('tStatus'); if (!el || el.dataset.k === k) return; el.dataset.k = k; el.textContent = TUNER_STATUS[k]; }
 function updateTuner(fr, target){
   const now = performance.now();
@@ -718,11 +741,11 @@ function updateTuner(fr, target){
     $('tNote').textContent = NAMES[((shown%12)+12)%12]; $('tOct').textContent = (Math.floor(shown/12)-1);
     $('tHz').textContent = fr.f.toFixed(1) + ' Hz';
     $('tCents').textContent = fmtSigned(Math.round(needleC)) + ' c';
-    const col = Math.abs(needleC) <= S.tolC ? 'var(--good)' : (needleC>0 ? 'var(--sharp)' : 'var(--flat)');
+    const pk = pitchKey(needleC), col = PITCH_COL[pk];
     $('gNeedle').setAttribute('stroke', col); $('tCents').style.color = col;
-    setTunerStatus(Math.abs(needleC) <= S.tolC ? 'ok' : (needleC>0 ? 'sharp' : 'flat'));
+    setTunerStatus(pk); $('gauge').dataset.k = pk;
   } else if (now - lastTunerVoice > 400) {
-    $('tNote').textContent = '–'; $('tOct').textContent=''; $('tHz').textContent='– Hz'; $('tCents').textContent='±0 c'; $('tCents').style.color=''; $('gNeedle').setAttribute('stroke','var(--ink-3)');
+    $('tNote').textContent = '–'; $('tOct').textContent=''; $('tHz').textContent='– Hz'; $('tCents').textContent='±0 c'; $('tCents').style.color=''; $('gNeedle').setAttribute('stroke','var(--ink-3)'); $('gauge').dataset.k = '';
     { const listening = tunerOnly || (session && !session.demo); const g = (session && !session.demo) ? S.gate : Math.min(S.gate, TUNER_GATE); setTunerStatus(!listening ? 'off' : (fr.r < g && fr.r > g/3) ? 'quiet' : 'wait'); } needleC *= 0.85;
   }
   { const mm = $('mmNeedle'); if (mm) { mm.style.left = (50 + clamp(needleC, -50, 50)) + '%'; mm.style.background = $('gNeedle').getAttribute('stroke'); } }
@@ -1260,10 +1283,10 @@ function renderLiveNotes(L){
   const str = isStringMode();
   box.innerHTML = `<div class="nn-head"><span>음</span><span>평균 음정</span><span>정확${str ? ' · 첫 착지' : ''}</span></div>` + rows.map(([m, v]) => {
     const avg = v.sum / v.n, pct = Math.round(100*v.ok/v.n), c = clamp(avg, -50, 50);
-    const col = Math.abs(avg) <= S.tolC ? 'var(--good)' : avg > 0 ? 'var(--sharp)' : 'var(--flat)';
+    const col = pitchCol(avg);
     const w = m - S.transpose;
     return `<div class="nn-row"><span class="nn-n">${midiName(w)} <small>${SOLFA[((w%12)+12)%12]}</small></span>
-      <span class="nn-bar"><i class="nn-tol" style="left:${50 - S.tolC/2}%;width:${S.tolC}%"></i><i class="nn-mid"></i><i class="nn-v" style="left:${Math.min(50, 50 + c/2)}%;width:${Math.max(1, Math.abs(c)/2)}%;background:${col}"></i></span>
+      <span class="nn-bar"><i class="nn-tol" style="left:${50 - S.tolC/2}%;width:${S.tolC}%"></i><i class="nn-tol5" style="left:${50 - exactC()/2}%;width:${exactC()}%"></i><i class="nn-mid"></i><i class="nn-v" style="left:${Math.min(50, 50 + c/2)}%;width:${Math.max(1, Math.abs(c)/2)}%;background:${col}"></i></span>
       <span class="nn-p">${fmtSigned(Math.round(avg))}c · ${pct}% <small>(${v.n})</small>${str && v.ln ? `<br><small class="nn-land">처음 ${fmtSigned(Math.round(v.lsum/v.ln))}c</small>` : ''}</span></div>`;
   }).join('');
 }
@@ -1908,8 +1931,13 @@ function initDock(){
   wave.after(padCard);
   // per-note accuracy card (between the wave panel and the note keys)
   const notes = document.createElement('div'); notes.className = 'card notes-card'; notes.id = 'notesCard';
-  notes.innerHTML = '<div class="nc-head"><b>음별 정확도</b><small>튜너를 켠 동안 낸 음마다</small><button type="button" class="btn sm ghost" id="ncReset">지우기</button></div><div class="nc-body" id="ncBody"></div>';
-  wave.after(notes);
+  notes.innerHTML = '<div class="nc-head" id="ncHead"><b>음별 정확도</b><small id="ncSub">튜너를 켠 동안 낸 음마다</small><button type="button" class="btn sm ghost" id="ncReset">지우기</button><button type="button" class="nc-fold" id="ncFold" aria-expanded="true" aria-label="음별 정확도 접기">▲</button></div><div class="nc-body" id="ncBody"></div>';
+  padCard.after(notes);   // order: wave · 기준음 듣기 · 음별 정확도
+  let ncOpen = true; try { ncOpen = localStorage.getItem('practice-coach-ui-notes') !== '0'; } catch(e) {}
+  const ncSub = () => { if (ncOpen) { $('ncSub').textContent = '튜너를 켠 동안 낸 음마다'; return; } const n = $('nsLiveN'), p = $('nsLiveP'); $('ncSub').textContent = n && n.textContent !== '0' ? `감지 ${n.textContent}음 · 정확 ${p ? p.textContent : '–'}` : '접혀 있어요 — 눌러서 펼치기'; };
+  const ncApply = () => { notes.classList.toggle('folded', !ncOpen); $('ncFold').textContent = ncOpen ? '▲' : '▼'; $('ncFold').setAttribute('aria-expanded', ncOpen); $('ncFold').setAttribute('aria-label', ncOpen ? '음별 정확도 접기' : '음별 정확도 펼치기'); ncSub(); };
+  $('ncHead').addEventListener('click', (ev) => { if (ev.target.closest('#ncReset')) return; ncOpen = !ncOpen; try { localStorage.setItem('practice-coach-ui-notes', ncOpen ? '1' : '0'); } catch(e) {} ncApply(); });
+  ncApply(); setInterval(() => { if (!ncOpen) ncSub(); }, 500);
   const relocate = () => { const body = $('ncBody'); const fresh = ['nsLive','nsNotes'].map(id => [...document.querySelectorAll('#' + id)]);
     fresh.forEach(list => { const outside = list.find(el => !body.contains(el)); if (outside) { list.filter(el => body.contains(el)).forEach(el => el.remove()); body.appendChild(outside); } }); };
   new MutationObserver(relocate).observe($('pdfView'), { childList: true }); relocate();
@@ -1953,7 +1981,7 @@ function initDock(){
   };
   requestAnimationFrame(drawWave);
   // words inside the dial: "A4 = 440.0 Hz" and "정확해요 (+3 cents)"
-  const STAT = { ok:'정확해요', sharp:'높아요', flat:'낮아요', wait:'소리를 기다리는 중', quiet:'소리가 작아요 — 악기에 더 가까이', off:'아래 (•) 튜너 켜기를 누르세요', demo:'예시 음', '':'' };
+  const STAT = { ok:'정확해요', near:'거의 맞아요', sharp:'높아요', flat:'낮아요', wait:'소리를 기다리는 중', quiet:'소리가 작아요 — 악기에 더 가까이', off:'아래 (•) 튜너 켜기를 누르세요', demo:'예시 음', '':'' };
   const sync = () => {
     const b = $('playBtn'), stop = b.classList.contains('stop');
     $('dkPlay').classList.toggle('stop', stop); $('dkPlayLab').textContent = stop ? '정지' : '연습 시작';
@@ -1967,8 +1995,9 @@ function initDock(){
     const note = $('tNote').textContent, k = $('tStatus').dataset.k || '';
     $('gLine1').textContent = note && note !== '–' ? `${note}${$('tOct').textContent} = ${$('tHz').textContent}` : `A4 = ${S.a4} Hz`;
     const c = Math.round(needleC);
-    $('gLine2').textContent = (k === 'ok' || k === 'sharp' || k === 'flat') ? `${STAT[k]} (${c > 0 ? '+' + c : c} cents)` : (STAT[k] != null ? STAT[k] : '');
-    $('gLine2').setAttribute('fill', k === 'ok' ? 'var(--good)' : k === 'sharp' ? 'var(--sharp)' : k === 'flat' ? 'var(--flat)' : 'var(--ink-3)');
+    const pk = PITCH_COL[k] ? k : '';
+    $('gLine2').textContent = pk ? `${STAT[k]} (${c > 0 ? '+' + c : c} cents)` : (STAT[k] != null ? STAT[k] : '');
+    $('gLine2').setAttribute('fill', pk ? PITCH_COL[pk] : 'var(--ink-3)');
     $('gNeedle').classList.toggle('live', !!(note && note !== '–'));
   };
   const scoreMeterText = () => { const t = ($('scoreInfo').textContent || '').match(/(\d+\/\d+)/); return t ? t[1] : ''; };
@@ -2093,10 +2122,10 @@ function updateMiniTuner(voiced, target){
   const mt = $('miniTuner'); if (!mt) return;
   const note = $('tNote').textContent, has = voiced && note && note !== '–';
   $('mtNote').textContent = has ? note + $('tOct').textContent : '–';
-  const c = Math.round(needleC), col = has ? (Math.abs(needleC) <= S.tolC ? 'var(--good)' : needleC > 0 ? 'var(--sharp)' : 'var(--flat)') : 'var(--ink-3)';
+  const c = Math.round(needleC), col = has ? pitchCol(needleC) : 'var(--ink-3)';
   $('mtCents').textContent = has ? fmtSigned(c) + 'c' : '±0c'; $('mtCents').style.color = has ? col : '';
   const n = $('mtNeedle'); n.style.left = (50 + clamp(has ? needleC : 0, -50, 50)) + '%'; n.style.background = col;
-  mt.dataset.k = has ? (Math.abs(needleC) <= S.tolC ? 'ok' : needleC > 0 ? 'sharp' : 'flat') : '';
+  mt.dataset.k = has ? pitchKey(needleC) : '';
   if (target != null) $('mtTarget').textContent = midiName(target - S.transpose);
   else if (mode === 'score') $('mtTarget').textContent = '–';
 }
