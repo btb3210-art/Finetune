@@ -1,3 +1,5 @@
+> **작업 시작 전에 항상 docs/HANDOFF.md와 docs/HISTORY.md를 먼저 읽을 것**
+
 # 파인튠 (Finetune) — 작업 안내
 
 악기 연습 앱(악보·메트로놈·튜너 + 음정·박자 피드백). 공개 주소: https://btb3210-art.github.io/Finetune/
