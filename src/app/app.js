@@ -1908,8 +1908,13 @@ function initDock(){
   wave.after(padCard);
   // per-note accuracy card (between the wave panel and the note keys)
   const notes = document.createElement('div'); notes.className = 'card notes-card'; notes.id = 'notesCard';
-  notes.innerHTML = '<div class="nc-head"><b>음별 정확도</b><small>튜너를 켠 동안 낸 음마다</small><button type="button" class="btn sm ghost" id="ncReset">지우기</button></div><div class="nc-body" id="ncBody"></div>';
-  wave.after(notes);
+  notes.innerHTML = '<div class="nc-head" id="ncHead"><b>음별 정확도</b><small id="ncSub">튜너를 켠 동안 낸 음마다</small><button type="button" class="btn sm ghost" id="ncReset">지우기</button><button type="button" class="nc-fold" id="ncFold" aria-expanded="true" aria-label="음별 정확도 접기">▲</button></div><div class="nc-body" id="ncBody"></div>';
+  padCard.after(notes);   // order: wave · 기준음 듣기 · 음별 정확도
+  let ncOpen = true; try { ncOpen = localStorage.getItem('practice-coach-ui-notes') !== '0'; } catch(e) {}
+  const ncSub = () => { if (ncOpen) { $('ncSub').textContent = '튜너를 켠 동안 낸 음마다'; return; } const n = $('nsLiveN'), p = $('nsLiveP'); $('ncSub').textContent = n && n.textContent !== '0' ? `감지 ${n.textContent}음 · 정확 ${p ? p.textContent : '–'}` : '접혀 있어요 — 눌러서 펼치기'; };
+  const ncApply = () => { notes.classList.toggle('folded', !ncOpen); $('ncFold').textContent = ncOpen ? '▲' : '▼'; $('ncFold').setAttribute('aria-expanded', ncOpen); $('ncFold').setAttribute('aria-label', ncOpen ? '음별 정확도 접기' : '음별 정확도 펼치기'); ncSub(); };
+  $('ncHead').addEventListener('click', (ev) => { if (ev.target.closest('#ncReset')) return; ncOpen = !ncOpen; try { localStorage.setItem('practice-coach-ui-notes', ncOpen ? '1' : '0'); } catch(e) {} ncApply(); });
+  ncApply(); setInterval(() => { if (!ncOpen) ncSub(); }, 500);
   const relocate = () => { const body = $('ncBody'); const fresh = ['nsLive','nsNotes'].map(id => [...document.querySelectorAll('#' + id)]);
     fresh.forEach(list => { const outside = list.find(el => !body.contains(el)); if (outside) { list.filter(el => body.contains(el)).forEach(el => el.remove()); body.appendChild(outside); } }); };
   new MutationObserver(relocate).observe($('pdfView'), { childList: true }); relocate();

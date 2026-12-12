@@ -1067,3 +1067,9 @@ body.nomic .notes-card{display:none!important}
 .notes-card .nn-bar{background:var(--bg);height:14px}
 .notes-card .nn-tol{background:var(--good);opacity:.2}
 .notes-card .nn-mid{background:var(--ink-3)}
+/* per-note card can fold like the other cards (v43) */
+.nc-head{cursor:pointer;margin-bottom:10px}
+.nc-fold{flex:none;width:34px;height:32px;border:0;border-radius:10px;background:none;color:var(--ink-3);font-size:13px;cursor:pointer}
+.nc-fold:hover{color:var(--ink);background:var(--surface-2)}
+.notes-card.folded .nc-head{margin-bottom:0}
+.notes-card.folded .nc-body,.notes-card.folded #ncReset{display:none}
