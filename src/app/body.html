@@ -65,7 +65,6 @@
         <button class="btn sm" id="bpmUp" aria-label="템포 올리기">+</button>
         <span class="sub-btns">
           <button class="btn sm sub-btn" id="rhythmBtn" type="button" aria-haspopup="dialog" aria-expanded="false" title="메트로놈 리듬 고르기"></button>
-          <button class="btn sm tap-btn" id="tapBtn" type="button" title="박자에 맞춰 여러 번 누르면 템포가 정해져요">탭</button>
         </span>
         <input type="range" id="bpmRange" min="30" max="240" value="80" aria-label="템포 슬라이더">
       </div>
@@ -141,6 +140,13 @@
         <span class="zoom-ctl" id="zoomCtl" role="group" aria-label="악보 크기"><button type="button" class="btn sm" id="zoomOut" aria-label="악보 작게">−</button><b class="num" id="zoomVal">100%</b><button type="button" class="btn sm" id="zoomIn" aria-label="악보 크게">+</button></span>
         <button type="button" class="btn sm close-score" id="closeScore" hidden>✕ 악보 닫기</button>
         <span class="note-hint" id="noteHint">음표: 그 음 듣기 · 오선 빈 곳 세 번: 그 마디부터 예시 · 한 번: 정지</span>
+      </div>
+      <div class="mini-tuner idle" id="miniTuner" role="group" aria-label="미니 튜너">
+        <div class="mt-note"><b id="mtNote" class="num">–</b><span id="mtCents" class="num">±0c</span><span class="mt-idle">대기 중</span></div>
+        <div class="mt-meter" aria-hidden="true"><span class="mt-end">♭</span><div class="mt-track"><i class="mt-tol"></i><i class="mt-mid"></i><i class="mt-needle" id="mtNeedle"></i></div><span class="mt-end">♯</span></div>
+        <div class="mt-target"><small>악보 음</small><b id="mtTarget" class="num">–</b></div>
+        <span class="mt-lab">미니 튜너</span>
+        <button type="button" class="mt-fold" id="mtFold" aria-label="미니 튜너 접기" aria-expanded="true">▲</button>
       </div>
       <div class="score-scroll" id="scoreScroll">
         <div id="osmd"></div>
@@ -266,7 +272,6 @@
   <button type="button" id="dkMetro" class="dk-ns"><span class="dk-ic"><svg viewBox="0 0 24 24" class="i-play"><path d="M7 5l12 7-12 7z" class="fill"/></svg><svg viewBox="0 0 24 24" class="i-pause"><rect x="6" y="5" width="4" height="14" rx="1" class="fill"/><rect x="14" y="5" width="4" height="14" rx="1" class="fill"/></svg></span><span>박자기</span></button>
   <button type="button" id="dkTuner" class="dk-sc"><span class="dk-ic"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l3-6"/><circle cx="12" cy="16" r="1.4" class="fill"/></svg></span><span>튜너</span></button>
   <button type="button" id="dkPlay" class="dk-play dk-sc"><span class="dk-ic dk-pi" aria-hidden="true"></span><span id="dkPlayLab">연습 시작</span></button>
-  <button type="button" id="dkTap"><span class="dk-ic"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L4 14.6a1.4 1.4 0 0 1 2.2-1.7L9 15"/></svg></span><span>탭 템포</span></button>
   <button type="button" id="dkLive"><span class="dk-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" class="fill"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></span><span id="dkLiveLab">튜너 켜기</span></button>
   <button type="button" id="dkScore" class="dk-ns"><span class="dk-ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M10 13l-2 2 2 2M14 13l2 2-2 2"/></svg></span><span>악보</span></button>
 </nav>
