@@ -1,0 +1,181 @@
+Finetune – Google Play 스토어 등록정보 다국어 문구
+(Play Console → 기본 스토어 등록정보 → '수정할 언어 선택' → 번역 추가 → 각 언어 선택 후 붙여 넣기)
+
+※ 각 언어 설명 맨 끝의 "앱 화면 언어" 안내 한 줄은, 앱 화면에 그 언어가 추가되면 지우세요.
+   (지금 앱 화면은 한국어라서, 안내 없이 다른 언어로만 소개하면 '오해 소지가 있는 설명'으로 볼 수 있어요)
+
+
+════════════════════════════════════════
+■ English (en-US)
+════════════════════════════════════════
+[App name]
+Finetune: Pitch & Rhythm Coach
+
+[Short description]
+Hears you play and shows which notes are off pitch and which beats rush or drag.
+
+[Full description]
+Finetune is a practice coach for your instrument. While you play, it listens and tells you which notes are sharp or flat and which beats you rush or drag – so every practice session gives you clear, honest feedback. It was designed by a music teacher for classroom and personal practice.
+
+WHO IT'S FOR
+• Students who practice alone and wonder if they're in tune
+• Players who use a metronome but can't tell whether they're really on the beat
+• Amateur musicians who want to check themselves between lessons
+• Music teachers who want to help students practice better
+
+KEY FEATURES
+• Tuner – see the note you're playing and how many cents sharp or flat it is. Adjustable reference pitch (A4 = 440, 442 Hz and more)
+• Metronome – many click sounds, time signatures, subdivisions and tap tempo
+• Live pitch & rhythm tracking – counts every note while you play and measures how in tune and how on time it is
+• Practice report – pitch chart by note, timing error by rhythm, accuracy by measure, and coaching tips on what to fix next
+• Play from sheet music – open a MusicXML score and every note is compared with the score and colored on the page
+• Example playback – hear the score played with real instrument sounds, from any measure
+• Brass slide filter – the in-between pitches of trombone slides and glissandos are ignored
+• String mode – vibrato is judged by its center pitch, and you see where your finger first landed and how long it took to find the note
+• Built-in exercises – long tones, scales and interval studies for trumpet, trombone, violin, viola and cello, plus easy public-domain songs
+• Transposing instruments – compare against written pitch for B♭ trumpet, clarinet and more
+• Practice history – track your pitch and rhythm accuracy over time
+
+YOUR PRIVACY
+• Sound from the microphone is analyzed on your device in real time. It is never recorded, stored or sent anywhere
+• No sign-up, no ads, no tracking
+• Your scores and practice history stay on your device
+
+TIPS
+• Place your device on a music stand about 1 m (3 ft) from your instrument
+• Listening to the metronome through earphones makes rhythm analysis more accurate
+• Export scores from MuseScore or other notation apps as MusicXML to get note-by-note feedback
+
+* The app interface is currently in Korean. English support is coming soon.
+
+
+════════════════════════════════════════
+■ 日本語 (ja-JP)
+════════════════════════════════════════
+[アプリ名]
+Finetune：音程とリズムの練習コーチ
+
+[簡単な説明]
+演奏を聴いて、音程のずれやリズムの走り・もたつきをその場で教えてくれる楽器練習アプリ。
+
+[詳しい説明]
+Finetune（ファインチューン）は、楽器の練習をサポートする練習コーチアプリです。演奏中に音を聴き取り、どの音が高い・低いのか、どの拍で走ったりもたついたりしているのかを教えてくれるので、毎回の練習ではっきりとしたフィードバックが得られます。音楽教師が授業と個人練習のために企画しました。
+
+こんな方におすすめ
+• ひとりで練習していて、音程が合っているか気になる学生
+• メトロノームに合わせて練習しているが、本当にリズムが合っているか分からない方
+• レッスンの合間に自分でチェックしたいアマチュア奏者
+• 生徒の練習をサポートしたい音楽の先生
+
+主な機能
+• チューナー – いま出している音と、何セント高い・低いかを針で表示。基準ピッチ（A4 = 440・442Hz など）を調整可能
+• メトロノーム – さまざまなクリック音、拍子・リズムの選択、タップテンポ
+• 音程・リズムのリアルタイム計測 – 演奏中の音を一つずつ数え、音程とタイミングの正確さを測定
+• 練習レポート – 音ごとの音程グラフ、リズム別のタイミング誤差、小節ごとの正確さ、次に直すべきポイント
+• 楽譜で練習 – MusicXML の楽譜を開くと、音符ごとに楽譜と比較して採点し、楽譜上に色で表示
+• お手本演奏 – 楽譜を実際の楽器の音で再生。好きな小節からすぐ再生
+• 金管のスライド補正 – トロンボーンのスライドやグリッサンドの途中の音は数えません
+• 弦楽器モード – ビブラートは中心の音で判定し、最初に押さえた指の位置や音を見つけるまでの時間も表示
+• 基本練習曲 – トランペット・トロンボーン・バイオリン・ビオラ・チェロ用のロングトーン、スケール、音程練習と著作権の切れたやさしい曲
+• 移調楽器に対応 – B♭トランペットやクラリネットなどは記譜音で比較
+• 練習の記録 – 日ごとの音程・リズムの正確さの変化をグラフで確認
+
+プライバシー
+• マイクの音は端末の中だけでリアルタイムに分析し、録音・保存・送信はしません
+• 会員登録・広告・トラッキングはありません
+• 楽譜と練習記録はお使いの端末にだけ保存されます
+
+使い方のヒント
+• 端末は楽器から約 1m 離れた譜面台に置くと、いちばんよく聴き取れます
+• メトロノームをイヤホンで聴くと、リズム分析がより正確になります
+• MuseScore などの楽譜ソフトで MusicXML として書き出した楽譜を開くと、音符ごとの採点ができます
+
+※ アプリの画面は現在、韓国語で表示されます（英語対応を準備中です）。
+
+
+════════════════════════════════════════
+■ 中文（简体）(zh-CN)
+════════════════════════════════════════
+[应用名称]
+Finetune：音准与节奏练习教练
+
+[简短说明]
+边听你演奏，边实时指出哪个音不准、哪一拍抢拍或拖拍的乐器练习应用。
+
+[完整说明]
+Finetune 是一款乐器练习教练应用。在你演奏时，它会聆听并告诉你哪个音偏高或偏低、哪一拍抢拍或拖拍，让每一次练习都能得到清晰、真实的反馈。本应用由一位音乐教师为课堂教学和个人练习而设计。
+
+适合人群
+• 独自练习时总担心音准的学生
+• 跟着节拍器练习，却不确定节奏是否真的准确的演奏者
+• 想在课余时间自我检查的业余乐手
+• 想帮助学生更好练习的音乐老师
+
+主要功能
+• 调音器 – 显示当前演奏的音以及偏高或偏低多少音分。可调整标准音高（A4 = 440、442 Hz 等）
+• 节拍器 – 多种拍点音色、拍号与节奏选择、点击测速
+• 实时音准与节奏检测 – 演奏时逐个计数每个音，测量音准和时值的准确度
+• 练习报告 – 按音高的音准图表、按节奏的时值误差、按小节的准确度，以及下一步改进建议
+• 看谱练习 – 打开 MusicXML 乐谱，逐个音符与乐谱比对评分，并在乐谱上用颜色标示
+• 示范演奏 – 用真实乐器音色播放乐谱，可从任意小节开始
+• 铜管滑音过滤 – 忽略长号滑管和滑音中间经过的音
+• 弦乐模式 – 揉弦按中心音判断，并显示手指第一次按下的位置和找到正确音所用的时间
+• 内置练习曲 – 小号、长号、小提琴、中提琴、大提琴的长音、音阶、音程练习，以及版权已过期的简单曲目
+• 支持移调乐器 – 降B小号、单簧管等按记谱音比较
+• 练习记录 – 用图表查看每天音准和节奏准确度的变化
+
+隐私保护
+• 麦克风声音仅在你的设备上实时分析，不会录音、保存或发送
+• 无需注册，无广告，无追踪
+• 乐谱和练习记录只保存在你的设备上
+
+使用小贴士
+• 将设备放在离乐器约 1 米的谱架上，识别效果最好
+• 用耳机听节拍器，节奏分析会更准确
+• 在 MuseScore 等打谱软件中导出为 MusicXML 的乐谱，可进行逐音符评分
+
+※ 应用界面目前为韩语显示（英语版正在准备中）。
+
+
+════════════════════════════════════════
+■ 中文（繁體）(zh-TW) – 대만·홍콩용 (선택)
+════════════════════════════════════════
+[應用程式名稱]
+Finetune：音準與節奏練習教練
+
+[簡短說明]
+邊聽你演奏，邊即時指出哪個音不準、哪一拍搶拍或拖拍的樂器練習App。
+
+[完整說明]
+Finetune 是一款樂器練習教練 App。在你演奏時，它會聆聽並告訴你哪個音偏高或偏低、哪一拍搶拍或拖拍，讓每一次練習都能得到清楚、真實的回饋。本 App 由一位音樂教師為課堂教學與個人練習而設計。
+
+適合對象
+• 獨自練習時總擔心音準的學生
+• 跟著節拍器練習，卻不確定節奏是否真的準確的演奏者
+• 想在課餘時間自我檢查的業餘樂手
+• 想幫助學生更好練習的音樂老師
+
+主要功能
+• 調音器 – 顯示目前演奏的音，以及偏高或偏低多少音分。可調整標準音高（A4 = 440、442 Hz 等）
+• 節拍器 – 多種拍點音色、拍號與節奏選擇、點擊測速
+• 即時音準與節奏偵測 – 演奏時逐一計數每個音，測量音準與時值的準確度
+• 練習報告 – 依音高的音準圖表、依節奏的時值誤差、依小節的準確度，以及下一步改進建議
+• 看譜練習 – 開啟 MusicXML 樂譜，逐一音符與樂譜比對評分，並在樂譜上以顏色標示
+• 示範演奏 – 以真實樂器音色播放樂譜，可從任意小節開始
+• 銅管滑音過濾 – 忽略長號滑管與滑音中間經過的音
+• 弦樂模式 – 揉弦依中心音判斷，並顯示手指第一次按下的位置與找到正確音所需的時間
+• 內建練習曲 – 小號、長號、小提琴、中提琴、大提琴的長音、音階、音程練習，以及著作權已過期的簡單曲目
+• 支援移調樂器 – 降B小號、單簧管等依記譜音比較
+• 練習紀錄 – 以圖表查看每天音準與節奏準確度的變化
+
+隱私保護
+• 麥克風聲音僅在你的裝置上即時分析，不會錄音、儲存或傳送
+• 無需註冊，無廣告，無追蹤
+• 樂譜與練習紀錄只儲存在你的裝置上
+
+使用小技巧
+• 將裝置放在離樂器約 1 公尺的譜架上，辨識效果最好
+• 用耳機聽節拍器，節奏分析會更準確
+• 在 MuseScore 等打譜軟體中匯出為 MusicXML 的樂譜，可進行逐音符評分
+
+※ App 介面目前以韓文顯示（英文版正在準備中）。

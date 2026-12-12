@@ -1,0 +1,398 @@
+Finetune – Google Play 스토어 등록정보 추가 언어 문구 (9개 언어)
+(각 설명 맨 끝 "앱 화면 언어" 안내 한 줄은, 앱 화면에 그 언어가 생기면 지우세요)
+
+════════════════════════════════════════
+■ 스페인어(중남미) Español (Latinoamérica)  [Play Console 언어 코드: es-419]
+════════════════════════════════════════
+[App name / 앱 이름]
+Finetune: Afinación y ritmo
+
+[Short description / 간단한 설명]
+Te escucha tocar y te muestra qué notas desafinan y en qué tiempos te adelantas.
+
+[Full description / 자세한 설명]
+Finetune es un entrenador de práctica para tu instrumento. Mientras tocas, escucha y te indica qué notas suenan altas o bajas y en qué tiempos te adelantas o te atrasas, para que cada sesión de práctica te dé una retroalimentación clara y honesta. Fue diseñada por un profesor de música para el aula y la práctica personal.
+
+PARA QUIÉN ES
+• Estudiantes que practican solos y se preguntan si están afinados
+• Músicos que usan metrónomo pero no saben si realmente van a tiempo
+• Músicos aficionados que quieren revisarse entre clases
+• Profesores de música que quieren ayudar a sus alumnos a practicar mejor
+
+FUNCIONES PRINCIPALES
+• Afinador: muestra la nota que tocas y cuántos cents está alta o baja. Diapasón ajustable (La4 = 440, 442 Hz y más)
+• Metrónomo: muchos sonidos de clic, compases, subdivisiones y tap tempo
+• Medición de afinación y ritmo en tiempo real: cuenta cada nota mientras tocas y mide su afinación y su precisión rítmica
+• Informe de práctica: gráfico de afinación por nota, error rítmico por figura, precisión por compás y consejos sobre qué mejorar
+• Práctica con partitura: abre una partitura MusicXML y cada nota se compara con la partitura y se colorea en la página
+• Interpretación de ejemplo: escucha la partitura con sonidos reales de instrumentos, desde cualquier compás
+• Filtro de glissando para metales: se ignoran las notas intermedias de la vara del trombón y los glissandos
+• Modo cuerdas: el vibrato se evalúa por su nota central, y ves dónde cayó primero tu dedo y cuánto tardaste en encontrar la nota
+• Ejercicios incluidos: notas largas, escalas e intervalos para trompeta, trombón, violín, viola y violonchelo, además de canciones sencillas de dominio público
+• Instrumentos transpositores: compara con la nota escrita para trompeta en Si♭, clarinete y más
+• Historial de práctica: sigue la evolución de tu afinación y ritmo
+
+TU PRIVACIDAD
+• El sonido del micrófono se analiza en tu dispositivo en tiempo real. Nunca se graba, guarda ni envía
+• Sin registro, sin anuncios, sin rastreo
+• Tus partituras y tu historial se quedan en tu dispositivo
+
+CONSEJOS
+• Coloca el dispositivo en un atril a 1 m de tu instrumento
+• Escuchar el metrónomo con auriculares hace más preciso el análisis del ritmo
+• Exporta partituras como MusicXML desde MuseScore u otros programas para recibir evaluación nota por nota
+
+* Por ahora la interfaz de la app está en coreano. Pronto estará disponible en inglés.
+
+
+════════════════════════════════════════
+■ 포르투갈어(브라질) Português (Brasil)  [Play Console 언어 코드: pt-BR]
+════════════════════════════════════════
+[App name / 앱 이름]
+Finetune: Afinação e ritmo
+
+[Short description / 간단한 설명]
+Ouve você tocar e mostra quais notas desafinam e onde você corre ou atrasa.
+
+[Full description / 자세한 설명]
+Finetune é um treinador de estudo para o seu instrumento. Enquanto você toca, ele escuta e mostra quais notas estão altas ou baixas e em quais tempos você corre ou atrasa — assim cada sessão de estudo traz um retorno claro e honesto. Foi criado por um professor de música para a sala de aula e o estudo pessoal.
+
+PARA QUEM É
+• Estudantes que estudam sozinhos e se perguntam se estão afinados
+• Músicos que usam metrônomo mas não sabem se estão realmente no tempo
+• Músicos amadores que querem se avaliar entre as aulas
+• Professores de música que querem ajudar os alunos a estudar melhor
+
+PRINCIPAIS RECURSOS
+• Afinador: mostra a nota que você toca e quantos cents ela está alta ou baixa. Diapasão ajustável (Lá4 = 440, 442 Hz e mais)
+• Metrônomo: vários sons de clique, compassos, subdivisões e tap tempo
+• Medição de afinação e ritmo em tempo real: conta cada nota enquanto você toca e mede a afinação e a precisão rítmica
+• Relatório de estudo: gráfico de afinação por nota, erro de tempo por figura, precisão por compasso e dicas do que corrigir
+• Estudo com partitura: abra uma partitura MusicXML e cada nota é comparada com a partitura e colorida na página
+• Execução de exemplo: ouça a partitura com sons reais de instrumentos, a partir de qualquer compasso
+• Filtro de glissando para metais: as notas intermediárias da vara do trombone e dos glissandos são ignoradas
+• Modo cordas: o vibrato é avaliado pela nota central, e você vê onde o dedo caiu primeiro e quanto tempo levou para achar a nota
+• Exercícios incluídos: notas longas, escalas e intervalos para trompete, trombone, violino, viola e violoncelo, além de músicas fáceis de domínio público
+• Instrumentos transpositores: compare com a nota escrita para trompete em Si♭, clarinete e outros
+• Histórico de estudo: acompanhe a evolução da sua afinação e do seu ritmo
+
+SUA PRIVACIDADE
+• O som do microfone é analisado no seu aparelho em tempo real. Nunca é gravado, armazenado ou enviado
+• Sem cadastro, sem anúncios, sem rastreamento
+• Suas partituras e seu histórico ficam no seu aparelho
+
+DICAS
+• Coloque o aparelho em uma estante a cerca de 1 m do instrumento
+• Ouvir o metrônomo com fones de ouvido deixa a análise de ritmo mais precisa
+• Exporte partituras como MusicXML no MuseScore ou em outros programas para ter avaliação nota por nota
+
+* Por enquanto a interface do app está em coreano. Em breve estará disponível em inglês.
+
+
+════════════════════════════════════════
+■ 프랑스어 Français  [Play Console 언어 코드: fr-FR]
+════════════════════════════════════════
+[App name / 앱 이름]
+Finetune : Justesse & rythme
+
+[Short description / 간단한 설명]
+Vous écoute jouer et montre les notes fausses et les temps pressés ou retenus.
+
+[Full description / 자세한 설명]
+Finetune est un coach de travail pour votre instrument. Pendant que vous jouez, il écoute et vous indique les notes trop hautes ou trop basses et les temps où vous pressez ou retenez — chaque séance de travail vous donne ainsi un retour clair et honnête. Il a été conçu par un professeur de musique pour la classe et le travail personnel.
+
+POUR QUI ?
+• Les élèves qui travaillent seuls et se demandent s'ils jouent juste
+• Les musiciens qui utilisent un métronome sans savoir s'ils sont vraiment en place
+• Les musiciens amateurs qui veulent s'évaluer entre deux cours
+• Les professeurs de musique qui veulent aider leurs élèves à mieux travailler
+
+FONCTIONNALITÉS PRINCIPALES
+• Accordeur : affiche la note jouée et l'écart en cents. Diapason réglable (La4 = 440, 442 Hz et plus)
+• Métronome : nombreux sons de clic, mesures, subdivisions et tap tempo
+• Mesure de la justesse et du rythme en temps réel : compte chaque note pendant que vous jouez et mesure sa justesse et sa précision rythmique
+• Rapport de travail : graphique de justesse par note, écart rythmique par figure, précision par mesure et conseils pour progresser
+• Travail sur partition : ouvrez une partition MusicXML, chaque note est comparée à la partition et colorée sur la page
+• Exemple joué : écoutez la partition avec de vrais sons d'instruments, à partir de n'importe quelle mesure
+• Filtre de glissando pour les cuivres : les notes intermédiaires de la coulisse du trombone et des glissandos sont ignorées
+• Mode cordes : le vibrato est évalué sur sa note centrale, et vous voyez où votre doigt s'est posé d'abord et le temps mis pour trouver la note
+• Exercices intégrés : notes tenues, gammes et intervalles pour trompette, trombone, violon, alto et violoncelle, ainsi que des airs faciles du domaine public
+• Instruments transpositeurs : comparaison avec la note écrite pour trompette en Si♭, clarinette, etc.
+• Historique : suivez l'évolution de votre justesse et de votre rythme
+
+VOTRE VIE PRIVÉE
+• Le son du micro est analysé sur votre appareil en temps réel. Il n'est jamais enregistré, stocké ni envoyé
+• Sans inscription, sans publicité, sans pistage
+• Vos partitions et votre historique restent sur votre appareil
+
+CONSEILS
+• Placez l'appareil sur un pupitre à environ 1 m de l'instrument
+• Écouter le métronome avec des écouteurs rend l'analyse du rythme plus précise
+• Exportez vos partitions en MusicXML depuis MuseScore ou un autre logiciel pour une évaluation note par note
+
+* L'interface de l'application est pour l'instant en coréen. L'anglais arrive bientôt.
+
+
+════════════════════════════════════════
+■ 독일어 Deutsch  [Play Console 언어 코드: de-DE]
+════════════════════════════════════════
+[App name / 앱 이름]
+Finetune: Intonation & Takt
+
+[Short description / 간단한 설명]
+Hört dir beim Spielen zu und zeigt, welche Töne unsauber sind und wo du eilst.
+
+[Full description / 자세한 설명]
+Finetune ist ein Übe-Coach für dein Instrument. Während du spielst, hört die App zu und zeigt dir, welche Töne zu hoch oder zu tief sind und auf welchen Schlägen du eilst oder schleppst – so bekommst du bei jeder Übe-Einheit klares, ehrliches Feedback. Entwickelt wurde sie von einem Musiklehrer für den Unterricht und das eigene Üben.
+
+FÜR WEN?
+• Schülerinnen und Schüler, die allein üben und wissen wollen, ob sie sauber spielen
+• Musiker, die mit Metronom üben, aber nicht sicher sind, ob sie wirklich im Takt sind
+• Amateurmusiker, die sich zwischen den Unterrichtsstunden selbst überprüfen möchten
+• Musiklehrkräfte, die ihren Schülern beim Üben helfen wollen
+
+FUNKTIONEN
+• Stimmgerät – zeigt den gespielten Ton und die Abweichung in Cent. Kammerton einstellbar (a′ = 440, 442 Hz u. a.)
+• Metronom – viele Klickklänge, Taktarten, Unterteilungen und Tap-Tempo
+• Intonation und Rhythmus in Echtzeit – zählt beim Spielen jeden Ton und misst, wie sauber und wie pünktlich er ist
+• Übe-Bericht – Intonationsgrafik pro Ton, Timing-Fehler pro Notenwert, Genauigkeit pro Takt und Tipps, was du als Nächstes verbessern kannst
+• Üben mit Noten – öffne eine MusicXML-Partitur, jeder Ton wird mit den Noten verglichen und farbig markiert
+• Beispielwiedergabe – höre die Noten mit echten Instrumentenklängen, ab jedem beliebigen Takt
+• Glissando-Filter für Blechbläser – Zwischentöne beim Posaunenzug und bei Glissandi werden ignoriert
+• Streicher-Modus – Vibrato wird nach seinem Mittelton bewertet, und du siehst, wo dein Finger zuerst gelandet ist und wie lange du gebraucht hast, den Ton zu finden
+• Integrierte Übungen – lange Töne, Tonleitern und Intervalle für Trompete, Posaune, Violine, Viola und Cello sowie einfache gemeinfreie Lieder
+• Transponierende Instrumente – Vergleich mit dem notierten Ton für B-Trompete, Klarinette u. a.
+• Übe-Verlauf – verfolge, wie sich deine Intonation und dein Rhythmus entwickeln
+
+DEINE PRIVATSPHÄRE
+• Der Mikrofonton wird in Echtzeit auf deinem Gerät analysiert. Er wird nie aufgenommen, gespeichert oder gesendet
+• Keine Anmeldung, keine Werbung, kein Tracking
+• Deine Noten und dein Übe-Verlauf bleiben auf deinem Gerät
+
+TIPPS
+• Stelle das Gerät auf einen Notenständer etwa 1 m vom Instrument entfernt
+• Mit Kopfhörern für das Metronom wird die Rhythmus-Analyse genauer
+• Exportiere Noten aus MuseScore oder anderen Notenprogrammen als MusicXML, um Feedback für jeden einzelnen Ton zu bekommen
+
+* Die Oberfläche der App ist derzeit auf Koreanisch. Englisch folgt in Kürze.
+
+
+════════════════════════════════════════
+■ 이탈리아어 Italiano  [Play Console 언어 코드: it-IT]
+════════════════════════════════════════
+[App name / 앱 이름]
+Finetune: Intonazione e ritmo
+
+[Short description / 간단한 설명]
+Ti ascolta suonare e mostra le note stonate e i tempi in cui corri o rallenti.
+
+[Full description / 자세한 설명]
+Finetune è un coach di studio per il tuo strumento. Mentre suoni, ascolta e ti indica quali note sono crescenti o calanti e in quali tempi corri o rallenti, così ogni sessione di studio ti dà un riscontro chiaro e onesto. È stata ideata da un insegnante di musica per la lezione in classe e lo studio personale.
+
+PER CHI È
+• Studenti che studiano da soli e si chiedono se sono intonati
+• Musicisti che usano il metronomo ma non sanno se sono davvero a tempo
+• Musicisti amatoriali che vogliono controllarsi tra una lezione e l'altra
+• Insegnanti di musica che vogliono aiutare gli allievi a studiare meglio
+
+FUNZIONI PRINCIPALI
+• Accordatore: mostra la nota che suoni e di quanti cent è crescente o calante. Diapason regolabile (La4 = 440, 442 Hz e altri)
+• Metronomo: tanti suoni di clic, tempi, suddivisioni e tap tempo
+• Intonazione e ritmo in tempo reale: conta ogni nota mentre suoni e misura intonazione e precisione ritmica
+• Report di studio: grafico dell'intonazione per nota, errore ritmico per figura, precisione per battuta e consigli su cosa migliorare
+• Studio con spartito: apri uno spartito MusicXML, ogni nota viene confrontata con lo spartito e colorata sulla pagina
+• Esecuzione d'esempio: ascolta lo spartito con veri suoni di strumenti, da qualsiasi battuta
+• Filtro glissando per ottoni: le note intermedie della coulisse del trombone e dei glissandi vengono ignorate
+• Modalità archi: il vibrato viene valutato sulla nota centrale e vedi dove è caduto prima il dito e quanto hai impiegato a trovare la nota
+• Esercizi inclusi: note lunghe, scale e intervalli per tromba, trombone, violino, viola e violoncello, più brani facili di pubblico dominio
+• Strumenti traspositori: confronto con la nota scritta per tromba in Si♭, clarinetto e altri
+• Storico di studio: segui l'andamento della tua intonazione e del tuo ritmo
+
+LA TUA PRIVACY
+• Il suono del microfono viene analizzato sul tuo dispositivo in tempo reale. Non viene mai registrato, salvato o inviato
+• Nessuna registrazione, nessuna pubblicità, nessun tracciamento
+• I tuoi spartiti e il tuo storico restano sul tuo dispositivo
+
+CONSIGLI
+• Posiziona il dispositivo su un leggio a circa 1 m dallo strumento
+• Ascoltare il metronomo con gli auricolari rende più precisa l'analisi del ritmo
+• Esporta gli spartiti in MusicXML da MuseScore o da altri programmi per una valutazione nota per nota
+
+* Per ora l'interfaccia dell'app è in coreano. L'inglese arriverà presto.
+
+
+════════════════════════════════════════
+■ 러시아어 Русский  [Play Console 언어 코드: ru-RU]
+════════════════════════════════════════
+[App name / 앱 이름]
+Finetune: строй и ритм
+
+[Short description / 간단한 설명]
+Слушает вашу игру и показывает, какие ноты фальшивят и где вы спешите.
+
+[Full description / 자세한 설명]
+Finetune — это тренер для занятий на вашем инструменте. Пока вы играете, приложение слушает и подсказывает, какие ноты звучат выше или ниже, а в каких долях вы спешите или тянете, — так каждое занятие даёт понятную и честную обратную связь. Приложение создал учитель музыки для уроков и самостоятельных занятий.
+
+ДЛЯ КОГО
+• Для учеников, которые занимаются сами и хотят знать, чисто ли они играют
+• Для музыкантов, которые играют под метроном, но не уверены, что попадают в долю
+• Для музыкантов-любителей, которые хотят проверять себя между уроками
+• Для учителей музыки, которые хотят помочь ученикам заниматься эффективнее
+
+ОСНОВНЫЕ ФУНКЦИИ
+• Тюнер — показывает ноту, которую вы играете, и отклонение в центах. Настраиваемый эталон (ля первой октавы = 440, 442 Гц и др.)
+• Метроном — множество звуков щелчка, размеры, дробления и тап-темп
+• Интонация и ритм в реальном времени — считает каждую ноту во время игры и измеряет точность строя и ритма
+• Отчёт о занятии — график интонации по нотам, ошибки ритма по длительностям, точность по тактам и советы, над чем поработать
+• Занятия по нотам — откройте партитуру MusicXML: каждая нота сравнивается с нотным текстом и подсвечивается цветом
+• Пример исполнения — прослушайте ноты в звучании настоящих инструментов с любого такта
+• Фильтр глиссандо для медных — промежуточные звуки кулисы тромбона и глиссандо не учитываются
+• Режим для струнных — вибрато оценивается по центральной ноте, а также видно, куда сначала попал палец и сколько времени ушло на поиск ноты
+• Встроенные упражнения — долгие ноты, гаммы и интервалы для трубы, тромбона, скрипки, альта и виолончели, а также простые мелодии, перешедшие в общественное достояние
+• Транспонирующие инструменты — сравнение с записанной нотой для трубы in B, кларнета и других
+• История занятий — следите, как меняется точность интонации и ритма
+
+ВАША КОНФИДЕНЦИАЛЬНОСТЬ
+• Звук с микрофона анализируется на вашем устройстве в реальном времени и никогда не записывается, не сохраняется и не отправляется
+• Без регистрации, без рекламы, без отслеживания
+• Ваши ноты и история занятий хранятся только на вашем устройстве
+
+СОВЕТЫ
+• Поставьте устройство на пюпитр примерно в 1 м от инструмента
+• Если слушать метроном в наушниках, анализ ритма будет точнее
+• Экспортируйте ноты в MusicXML из MuseScore или другой нотной программы, чтобы получать оценку каждой ноты
+
+* Сейчас интерфейс приложения на корейском языке. Английская версия скоро появится.
+
+
+════════════════════════════════════════
+■ 인도네시아어 Bahasa Indonesia  [Play Console 언어 코드: id]
+════════════════════════════════════════
+[App name / 앱 이름]
+Finetune: Nada & Ritme
+
+[Short description / 간단한 설명]
+Mendengar permainanmu, menunjukkan nada yang fals dan ketukan yang terburu-buru.
+
+[Full description / 자세한 설명]
+Finetune adalah pelatih latihan untuk alat musikmu. Saat kamu bermain, aplikasi ini mendengarkan dan memberi tahu nada mana yang terlalu tinggi atau rendah dan ketukan mana yang terburu-buru atau terlambat, sehingga setiap sesi latihan memberi masukan yang jelas dan jujur. Aplikasi ini dirancang oleh seorang guru musik untuk kelas dan latihan pribadi.
+
+UNTUK SIAPA
+• Siswa yang berlatih sendiri dan ingin tahu apakah nadanya sudah tepat
+• Pemain yang berlatih dengan metronom tetapi tidak yakin apakah sudah tepat ketukan
+• Musisi amatir yang ingin mengecek diri di antara les
+• Guru musik yang ingin membantu siswa berlatih lebih baik
+
+FITUR UTAMA
+• Tuner – menampilkan nada yang kamu mainkan dan selisihnya dalam sen. Nada dasar dapat diatur (A4 = 440, 442 Hz, dan lainnya)
+• Metronom – berbagai suara klik, birama, subdivisi, dan tap tempo
+• Pengukuran nada dan ritme secara langsung – menghitung setiap nada saat kamu bermain dan mengukur ketepatan nada serta ketukannya
+• Laporan latihan – grafik nada per not, kesalahan ketukan per nilai not, ketepatan per birama, dan saran apa yang perlu diperbaiki
+• Latihan dengan partitur – buka partitur MusicXML, setiap not dibandingkan dengan partitur dan diberi warna di halaman
+• Contoh permainan – dengarkan partitur dengan suara alat musik asli, mulai dari birama mana pun
+• Filter glissando untuk alat tiup logam – nada perantara pada slide trombon dan glissando diabaikan
+• Mode gesek – vibrato dinilai dari nada tengahnya, dan kamu bisa melihat di mana jarimu pertama kali mendarat serta berapa lama waktu untuk menemukan nada
+• Latihan bawaan – nada panjang, tangga nada, dan interval untuk trompet, trombon, biola, viola, dan selo, serta lagu mudah berdomain publik
+• Alat musik transposisi – bandingkan dengan nada tertulis untuk trompet B♭, klarinet, dan lainnya
+• Riwayat latihan – pantau perkembangan ketepatan nada dan ritmemu
+
+PRIVASIMU
+• Suara dari mikrofon dianalisis di perangkatmu secara langsung. Tidak pernah direkam, disimpan, atau dikirim
+• Tanpa daftar akun, tanpa iklan, tanpa pelacakan
+• Partitur dan riwayat latihanmu tetap di perangkatmu
+
+TIPS
+• Letakkan perangkat di stand partitur sekitar 1 m dari alat musikmu
+• Mendengarkan metronom lewat earphone membuat analisis ritme lebih akurat
+• Ekspor partitur sebagai MusicXML dari MuseScore atau aplikasi notasi lain untuk mendapatkan penilaian per not
+
+* Saat ini tampilan aplikasi masih berbahasa Korea. Bahasa Inggris segera hadir.
+
+
+════════════════════════════════════════
+■ 베트남어 Tiếng Việt  [Play Console 언어 코드: vi]
+════════════════════════════════════════
+[App name / 앱 이름]
+Finetune: Cao độ & Nhịp
+
+[Short description / 간단한 설명]
+Lắng nghe bạn chơi, chỉ ra nốt nào lệch cao độ và phách nào bị nhanh hay chậm.
+
+[Full description / 자세한 설명]
+Finetune là huấn luyện viên luyện tập cho nhạc cụ của bạn. Khi bạn chơi, ứng dụng lắng nghe và cho biết nốt nào bị cao hay thấp, phách nào bị nhanh hay chậm, để mỗi buổi luyện tập đều có phản hồi rõ ràng và trung thực. Ứng dụng được một giáo viên âm nhạc thiết kế cho lớp học và việc tự luyện tập.
+
+DÀNH CHO AI
+• Học sinh tự luyện tập và muốn biết mình chơi có đúng cao độ không
+• Người chơi tập với máy đếm nhịp nhưng không chắc mình có đúng phách không
+• Người chơi nhạc nghiệp dư muốn tự kiểm tra giữa các buổi học
+• Giáo viên âm nhạc muốn giúp học sinh luyện tập tốt hơn
+
+TÍNH NĂNG CHÍNH
+• Máy chỉnh âm – hiển thị nốt bạn đang chơi và lệch bao nhiêu cent. Có thể chỉnh âm chuẩn (A4 = 440, 442 Hz…)
+• Máy đếm nhịp – nhiều âm thanh nhịp, số chỉ nhịp, chia phách và tap tempo
+• Đo cao độ và nhịp theo thời gian thực – đếm từng nốt khi bạn chơi và đo độ chính xác về cao độ và nhịp
+• Báo cáo luyện tập – biểu đồ cao độ theo nốt, sai lệch nhịp theo trường độ, độ chính xác theo ô nhịp và gợi ý điều cần cải thiện
+• Luyện tập theo bản nhạc – mở bản nhạc MusicXML, từng nốt được so với bản nhạc và tô màu trên trang
+• Phát mẫu – nghe bản nhạc bằng âm thanh nhạc cụ thật, từ bất kỳ ô nhịp nào
+• Lọc glissando cho kèn đồng – bỏ qua các nốt trung gian khi kéo ống trombone và glissando
+• Chế độ dây – vibrato được đánh giá theo nốt trung tâm, và bạn thấy ngón tay đặt xuống đầu tiên ở đâu và mất bao lâu để tìm đúng nốt
+• Bài tập có sẵn – nốt ngân dài, gam và quãng cho trumpet, trombone, violin, viola và cello, cùng các bài hát dễ thuộc phạm vi công cộng
+• Nhạc cụ dịch giọng – so sánh theo nốt ghi trên bản nhạc cho trumpet Si♭, clarinet…
+• Lịch sử luyện tập – theo dõi sự tiến bộ về cao độ và nhịp
+
+QUYỀN RIÊNG TƯ
+• Âm thanh từ micro được phân tích ngay trên thiết bị của bạn. Không bao giờ ghi âm, lưu trữ hay gửi đi
+• Không cần đăng ký, không quảng cáo, không theo dõi
+• Bản nhạc và lịch sử luyện tập chỉ lưu trên thiết bị của bạn
+
+MẸO
+• Đặt thiết bị trên giá nhạc cách nhạc cụ khoảng 1 m
+• Nghe máy đếm nhịp bằng tai nghe giúp phân tích nhịp chính xác hơn
+• Xuất bản nhạc dạng MusicXML từ MuseScore hoặc phần mềm ký âm khác để được chấm từng nốt
+
+* Hiện tại giao diện ứng dụng đang là tiếng Hàn. Tiếng Anh sẽ sớm có.
+
+
+════════════════════════════════════════
+■ 태국어 ภาษาไทย  [Play Console 언어 코드: th]
+════════════════════════════════════════
+[App name / 앱 이름]
+Finetune: เสียงและจังหวะ
+
+[Short description / 간단한 설명]
+ฟังคุณเล่น แล้วบอกว่าโน้ตไหนเพี้ยนและจังหวะไหนเร็วหรือช้าไป
+
+[Full description / 자세한 설명]
+Finetune คือโค้ชฝึกซ้อมสำหรับเครื่องดนตรีของคุณ ระหว่างที่คุณเล่น แอปจะฟังและบอกว่าโน้ตไหนสูงหรือต่ำเกินไป และจังหวะไหนเร็วหรือช้าไป ทุกครั้งที่ฝึกซ้อมจึงได้รับคำแนะนำที่ชัดเจนและตรงไปตรงมา แอปนี้ออกแบบโดยครูสอนดนตรีเพื่อใช้ในห้องเรียนและการฝึกซ้อมด้วยตัวเอง
+
+เหมาะสำหรับ
+• นักเรียนที่ฝึกซ้อมคนเดียวและอยากรู้ว่าเล่นเสียงตรงหรือไม่
+• ผู้เล่นที่ฝึกกับเมโทรนอมแต่ไม่แน่ใจว่าตรงจังหวะจริงหรือไม่
+• นักดนตรีสมัครเล่นที่อยากตรวจสอบตัวเองระหว่างเรียน
+• ครูสอนดนตรีที่อยากช่วยให้นักเรียนฝึกซ้อมได้ดีขึ้น
+
+ฟีเจอร์หลัก
+• ตัวตั้งเสียง – แสดงโน้ตที่คุณเล่นและเพี้ยนกี่เซ็นต์ ปรับระดับเสียงอ้างอิงได้ (A4 = 440, 442 Hz และอื่น ๆ)
+• เมโทรนอม – เสียงคลิกหลายแบบ อัตราจังหวะ การแบ่งจังหวะ และแตะเพื่อตั้งความเร็ว
+• วัดระดับเสียงและจังหวะแบบเรียลไทม์ – นับทุกโน้ตขณะเล่น และวัดความแม่นยำของเสียงและจังหวะ
+• รายงานการฝึกซ้อม – กราฟระดับเสียงตามโน้ต ความคลาดเคลื่อนของจังหวะตามค่าโน้ต ความแม่นยำตามห้อง และคำแนะนำสิ่งที่ควรแก้
+• ฝึกจากโน้ตเพลง – เปิดโน้ต MusicXML แล้วทุกโน้ตจะถูกเทียบกับโน้ตเพลงและแสดงสีบนหน้า
+• ตัวอย่างการเล่น – ฟังโน้ตเพลงด้วยเสียงเครื่องดนตรีจริง เริ่มจากห้องไหนก็ได้
+• ตัวกรองกลิสซานโดสำหรับเครื่องทองเหลือง – ไม่นับเสียงระหว่างทางขณะเลื่อนสไลด์ทรอมโบนหรือกลิสซานโด
+• โหมดเครื่องสาย – ตัดสินไวบราโตจากเสียงกลาง และแสดงตำแหน่งที่นิ้ววางครั้งแรกและเวลาที่ใช้หาโน้ตที่ถูกต้อง
+• แบบฝึกหัดในตัว – เสียงยาว บันไดเสียง และขั้นคู่สำหรับทรัมเป็ต ทรอมโบน ไวโอลิน วิโอลา และเชลโล พร้อมเพลงง่าย ๆ ที่เป็นสาธารณสมบัติ
+• เครื่องดนตรีทรานสโพส – เทียบกับโน้ตที่เขียนสำหรับทรัมเป็ต B♭ คลาริเน็ต และอื่น ๆ
+• ประวัติการฝึกซ้อม – ติดตามพัฒนาการด้านระดับเสียงและจังหวะ
+
+ความเป็นส่วนตัว
+• เสียงจากไมโครโฟนถูกวิเคราะห์บนอุปกรณ์ของคุณแบบเรียลไทม์ ไม่มีการบันทึก จัดเก็บ หรือส่งออกไป
+• ไม่ต้องสมัครสมาชิก ไม่มีโฆษณา ไม่มีการติดตาม
+• โน้ตเพลงและประวัติการฝึกซ้อมเก็บไว้บนอุปกรณ์ของคุณเท่านั้น
+
+เคล็ดลับ
+• วางอุปกรณ์บนขาตั้งโน้ตห่างจากเครื่องดนตรีประมาณ 1 เมตร
+• ฟังเมโทรนอมผ่านหูฟังจะช่วยให้วิเคราะห์จังหวะได้แม่นยำขึ้น
+• ส่งออกโน้ตเพลงเป็น MusicXML จาก MuseScore หรือโปรแกรมเขียนโน้ตอื่น เพื่อรับการประเมินทีละโน้ต
+
+* ขณะนี้หน้าจอแอปยังเป็นภาษาเกาหลี ภาษาอังกฤษจะมาเร็ว ๆ นี้
+
