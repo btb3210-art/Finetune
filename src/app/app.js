@@ -697,6 +697,9 @@ function drawGaugeTicks(){
 }
 function drawGaugeTol(){ document.documentElement.style.setProperty('--tol', (2*S.tolC) + '%'); const [x1,y1]=gaugePoint(-S.tolC,97), [x2,y2]=gaugePoint(S.tolC,97); $('gTol').setAttribute('d', `M${x1} ${y1} A97 97 0 0 1 ${x2} ${y2}`); }
 let needleC = 0, lastTunerVoice = 0;
+// per-note record while the plain tuner is on (tuner screen); same counting as free practice
+let tunerLog = null;
+const newTunerLog = () => ({ liveSeg: { count:0, judged:0, inTol:0 }, a4: S.a4, free: true });
 const TUNER_GATE = 0.0025;
 const TUNER_STATUS = { ok: '정확해요 ✓', sharp: '높아요 ▼ 조금 내리세요', flat: '낮아요 ▲ 조금 올리세요', wait: '소리를 기다리는 중…', quiet: '소리가 작아요 — 휴대폰을 악기 가까이 두거나 [설정] → 마이크 감도 "높음"', off: '[튜너 켜기]를 누르면 소리를 들어요', demo: '예시 음', '': '' };
 function setTunerStatus(k){ const el = $('tStatus'); if (!el || el.dataset.k === k) return; el.dataset.k = k; el.textContent = TUNER_STATUS[k]; }
@@ -1137,6 +1140,7 @@ function loop(){
     }
     if (fr && !s.demo) liveStats(s, fr, target);
   }
+  if (fr && tunerOnly && noScore && !(s && !s.demo)) { if (!tunerLog) tunerLog = newTunerLog(); tunerLog.a4 = S.a4; liveStats(tunerLog, fr, null); }
   if (fr && ((s && !s.demo) || tunerOnly)) updateTuner(fr, (s && !s.demo) ? target : null);
 }
 /* Only a held, steady pitch counts as a note. Slides (trombone slide, glissando, scoops) move through
@@ -1252,11 +1256,11 @@ function syncVol(){ const v = S.vol; if ($('vol')) $('vol').value = Math.min(+$(
 function renderLiveNotes(L){
   const box = $('nsNotes'); if (!box) return;
   const rows = L && L.byNote ? [...L.byNote.entries()].sort((a, b) => b[0] - a[0]) : [];
-  if (!rows.length) { box.innerHTML = '<div class="nn-empty">연습을 시작하면 음별 음정이 여기에 쌓여요. (오른쪽 = 높음, 왼쪽 = 낮음)</div>'; return; }
+  if (!rows.length) { box.innerHTML = '<div class="nn-empty">아래 <b>(•) 튜너 켜기</b>를 누르고 연주하면 음마다 여기에 쌓여요.<br>막대가 오른쪽이면 높게, 왼쪽이면 낮게 낸 음이에요.</div>'; return; }
   const str = isStringMode();
   box.innerHTML = `<div class="nn-head"><span>음</span><span>평균 음정</span><span>정확${str ? ' · 첫 착지' : ''}</span></div>` + rows.map(([m, v]) => {
     const avg = v.sum / v.n, pct = Math.round(100*v.ok/v.n), c = clamp(avg, -50, 50);
-    const col = Math.abs(avg) <= S.tolC ? '#1e8a4c' : avg > 0 ? '#d0603a' : '#3a74c9';
+    const col = Math.abs(avg) <= S.tolC ? 'var(--good)' : avg > 0 ? 'var(--sharp)' : 'var(--flat)';
     const w = m - S.transpose;
     return `<div class="nn-row"><span class="nn-n">${midiName(w)} <small>${SOLFA[((w%12)+12)%12]}</small></span>
       <span class="nn-bar"><i class="nn-tol" style="left:${50 - S.tolC/2}%;width:${S.tolC}%"></i><i class="nn-mid"></i><i class="nn-v" style="left:${Math.min(50, 50 + c/2)}%;width:${Math.max(1, Math.abs(c)/2)}%;background:${col}"></i></span>
@@ -1901,7 +1905,15 @@ function initDock(){
   // reference-note keys: their own folding card under the wave panel on the tuner screen
   const padCard = document.createElement('details'); padCard.className = 'card pad-card'; padCard.id = 'padCard';
   padCard.innerHTML = '<summary>기준음 듣기 <small>C · C♯ · D … 누르면 그 음이 나요</small></summary>';
-  wave.after(padCard); card.parentElement.querySelector(':scope > .card:nth-child(3)').classList.add('stat-card'); padCard.appendChild($('tTarget')); padCard.appendChild($('tPad'));
+  wave.after(padCard);
+  // per-note accuracy card (between the wave panel and the note keys)
+  const notes = document.createElement('div'); notes.className = 'card notes-card'; notes.id = 'notesCard';
+  notes.innerHTML = '<div class="nc-head"><b>음별 정확도</b><small>튜너를 켠 동안 낸 음마다</small><button type="button" class="btn sm ghost" id="ncReset">지우기</button></div><div class="nc-body" id="ncBody"></div>';
+  wave.after(notes);
+  const relocate = () => { const body = $('ncBody'); const fresh = ['nsLive','nsNotes'].map(id => [...document.querySelectorAll('#' + id)]);
+    fresh.forEach(list => { const outside = list.find(el => !body.contains(el)); if (outside) { list.filter(el => body.contains(el)).forEach(el => el.remove()); body.appendChild(outside); } }); };
+  new MutationObserver(relocate).observe($('pdfView'), { childList: true }); relocate();
+  $('ncReset').onclick = () => { tunerLog = null; renderLiveNotes(null); setLiveNs('0', '–', '–'); }; card.parentElement.querySelector(':scope > .card:nth-child(3)').classList.add('stat-card'); padCard.appendChild($('tTarget')); padCard.appendChild($('tPad'));
   const hist = new Array(160).fill(null); let lastPush = 0;
   const cv = $('waveCv'), g2 = cv.getContext('2d');
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#34d399';
