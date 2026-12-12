@@ -142,6 +142,13 @@
         <button type="button" class="btn sm close-score" id="closeScore" hidden>✕ 악보 닫기</button>
         <span class="note-hint" id="noteHint">음표: 그 음 듣기 · 오선 빈 곳 세 번: 그 마디부터 예시 · 한 번: 정지</span>
       </div>
+      <div class="mini-tuner idle" id="miniTuner" role="group" aria-label="미니 튜너">
+        <div class="mt-note"><b id="mtNote" class="num">–</b><span id="mtCents" class="num">±0c</span><span class="mt-idle">대기 중</span></div>
+        <div class="mt-meter" aria-hidden="true"><span class="mt-end">♭</span><div class="mt-track"><i class="mt-tol"></i><i class="mt-mid"></i><i class="mt-needle" id="mtNeedle"></i></div><span class="mt-end">♯</span></div>
+        <div class="mt-target"><small>악보 음</small><b id="mtTarget" class="num">–</b></div>
+        <span class="mt-lab">미니 튜너</span>
+        <button type="button" class="mt-fold" id="mtFold" aria-label="미니 튜너 접기" aria-expanded="true">▲</button>
+      </div>
       <div class="score-scroll" id="scoreScroll">
         <div id="osmd"></div>
         <div id="pdfView" hidden></div>

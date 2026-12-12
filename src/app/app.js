@@ -728,6 +728,7 @@ function updateTuner(fr, target){
   $('tLevel').textContent = (fr.f > 0 || fr.r > S.gate) ? `입력 ${db.toFixed(0)} dB` : '입력 작음';
   if (target != null) { const w = target - S.transpose; $('tTarget').innerHTML = `악보 음: <b>${midiName(w)}</b> <span style="color:var(--ink-3)">(${SOLFA[((w%12)+12)%12]})</span>`; }
   else if (mode==='score') $('tTarget').innerHTML = '악보 음: <b>–</b>';
+  updateMiniTuner(fr.f > 0 || now - lastTunerVoice <= 400, target);
 }
 
 /* ---------------- beat dots ---------------- */
@@ -1863,7 +1864,7 @@ function initPhoneLayout(){
 }
 async function boot(){
   if (window.claude) document.body.classList.add('nomic');
-  bindSettings(); initSettingsPopover(); initScoreMenu(); initNotePad(); initSubButtons(); initTapTempo(); initPhoneLayout(); drawGaugeTicks(); initSongs(); initDock();
+  bindSettings(); initSettingsPopover(); initScoreMenu(); initNotePad(); initSubButtons(); initTapTempo(); initPhoneLayout(); drawGaugeTicks(); initSongs(); initDock(); initMiniTuner();
   try { pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([$('pdfWorkerSrc').textContent], { type:'text/javascript' })); } catch(e) {}
   initOSMD();
   loadNoScore();
@@ -2077,6 +2078,32 @@ function syncModeSheet(){
   $('msTrans').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === +S.transpose));
   $('msA4').textContent = S.a4;
   $('msA4Quick').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === +S.a4));
+}
+
+
+/* ---------- mini tuner on top of the score (shows the same values as the big tuner) ---------- */
+function updateMiniTuner(voiced, target){
+  const mt = $('miniTuner'); if (!mt) return;
+  const note = $('tNote').textContent, has = voiced && note && note !== '–';
+  $('mtNote').textContent = has ? note + $('tOct').textContent : '–';
+  const c = Math.round(needleC), col = has ? (Math.abs(needleC) <= S.tolC ? 'var(--good)' : needleC > 0 ? 'var(--sharp)' : 'var(--flat)') : 'var(--ink-3)';
+  $('mtCents').textContent = has ? fmtSigned(c) + 'c' : '±0c'; $('mtCents').style.color = has ? col : '';
+  const n = $('mtNeedle'); n.style.left = (50 + clamp(has ? needleC : 0, -50, 50)) + '%'; n.style.background = col;
+  mt.dataset.k = has ? (Math.abs(needleC) <= S.tolC ? 'ok' : needleC > 0 ? 'sharp' : 'flat') : '';
+  if (target != null) $('mtTarget').textContent = midiName(target - S.transpose);
+  else if (mode === 'score') $('mtTarget').textContent = '–';
+}
+function initMiniTuner(){
+  const mt = $('miniTuner'); if (!mt) return;
+  let open = true; try { open = localStorage.getItem('practice-coach-ui-minituner') !== '0'; } catch(e) {}
+  const apply = () => { mt.classList.toggle('folded', !open); $('mtFold').textContent = open ? '▲' : '▼'; $('mtFold').setAttribute('aria-expanded', open); $('mtFold').setAttribute('aria-label', open ? '미니 튜너 접기' : '미니 튜너 펼치기'); document.body.classList.toggle('mt-open', open); };
+  $('mtFold').onclick = () => { open = !open; try { localStorage.setItem('practice-coach-ui-minituner', open ? '1' : '0'); } catch(e) {} apply(); };
+  mt.addEventListener('click', (ev) => { if (!open && ev.target !== $('mtFold')) $('mtFold').click(); });
+  apply();
+  // listening (practice or tuner on) → bright; otherwise "대기 중"
+  setInterval(() => { const live = !!(tunerOnly || (session && !session.demo)); mt.classList.toggle('idle', !live); if (!live) updateMiniTuner(false, null); }, 200);
+  // wide screens: hide while the big tuner is on screen
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { es.forEach(e => document.body.classList.toggle('big-tuner-seen', e.isIntersecting)); }).observe($('gauge'));
 }
 
 boot();

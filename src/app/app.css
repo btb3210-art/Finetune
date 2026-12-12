@@ -999,3 +999,43 @@ body.sheet-open{overflow:hidden}
 @media (max-width:420px){ .ms-row{flex-wrap:wrap} .ms-a4{width:100%;justify-content:flex-end} }
 /* score screen side tuner already shows note and status below the dial */
 body:not(.ns-mode) #gauge .g-line1,body:not(.ns-mode) #gauge .g-line2{display:none}
+
+/* ===== mini tuner bar on top of the score (v39) ===== */
+.paper{overflow:clip!important}
+.mini-tuner{display:none}
+body:not(.ns-mode):not(.pick-mode) .mini-tuner{display:grid}
+body.big-tuner-seen .mini-tuner{display:none!important}
+.mini-tuner{position:sticky;top:0;z-index:7;grid-template-columns:auto minmax(0,1fr) auto 36px;align-items:center;gap:12px;
+  min-height:60px;padding:6px 6px 6px 14px;background:#0f1f2e;color:var(--ink);border-bottom:1px solid rgba(52,211,153,.35);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+:root[data-theme="light"] .mini-tuner{background:#fff;border-bottom-color:var(--line)}
+.mt-note{display:flex;align-items:baseline;gap:8px;min-width:96px}
+.mt-note b{font-size:26px;font-weight:800;line-height:1;font-family:var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.mt-note span{font-size:15px;font-weight:700;font-family:var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.mt-meter{display:flex;align-items:center;gap:6px;min-width:0}
+.mt-end{font-size:13px;color:var(--ink-3);font-weight:700}
+.mt-track{position:relative;flex:1;height:14px;border-radius:7px;background:var(--bg);border:1px solid var(--line);overflow:visible}
+.mt-tol{position:absolute;top:0;bottom:0;left:calc(50% - var(--tol,40%) / 2);width:var(--tol,40%);background:var(--good);opacity:.25;border-radius:6px}
+.mt-mid{position:absolute;top:-3px;bottom:-3px;left:50%;width:2px;margin-left:-1px;background:var(--good);opacity:.8}
+.mt-needle{position:absolute;top:-6px;bottom:-6px;width:5px;margin-left:-2.5px;left:50%;border-radius:3px;background:var(--ink-3);transition:left .08s linear,background .15s}
+.mini-tuner[data-k="ok"] .mt-needle{box-shadow:0 0 10px var(--glow)}
+.mt-target{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.mt-target small{font-size:11px;color:var(--ink-3);font-weight:700}
+.mt-target b{font-size:17px;font-weight:800;font-family:var(--f-mono)}
+.mt-fold{width:36px;height:40px;border:0;border-radius:10px;background:none;color:var(--ink-3);font-size:14px;cursor:pointer}
+.mt-fold:hover{color:var(--ink);background:var(--surface-2)}
+.mt-idle,.mt-lab{display:none}
+.mini-tuner.idle .mt-note b,.mini-tuner.idle .mt-note span:not(.mt-idle){display:none}
+.mini-tuner.idle .mt-idle{display:inline;font-family:inherit;font-size:15px;color:var(--ink-3)}
+.mini-tuner.idle .mt-meter,.mini-tuner.idle .mt-target{opacity:.4}
+.mini-tuner.folded{min-height:34px;padding-top:0;padding-bottom:0;grid-template-columns:minmax(0,1fr) 36px;cursor:pointer}
+.mini-tuner.folded > :not(.mt-lab):not(.mt-fold){display:none!important}
+.mini-tuner.folded .mt-lab{display:block;font-size:12.5px;font-weight:700;color:var(--ink-3)}
+.mini-tuner.folded .mt-fold{height:32px}
+@media (max-width:700px){ .mini-tuner{gap:8px;padding-left:10px;min-height:58px} .mt-note{min-width:78px;flex-direction:column;gap:2px} .mt-note b{font-size:24px} .mt-note span{font-size:13px} .mt-target b{font-size:15px} }
+/* the floating box below no longer repeats the tuner while the mini tuner is open */
+@media (max-width:1199px){
+  body.mt-open:not(.ns-mode):not(.pick-mode):not(.big-tuner-seen) .side .card.tuner{display:none!important}
+  body.mt-open:not(.ns-mode):not(.pick-mode):not(.big-tuner-seen) .side{grid-template-columns:minmax(0,1fr)!important}
+}
+/* count-in number stays below the head and the mini tuner */
+.countdown{top:150px!important;z-index:5}

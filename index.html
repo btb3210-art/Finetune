@@ -1012,6 +1012,46 @@ body.sheet-open{overflow:hidden}
 @media (max-width:420px){ .ms-row{flex-wrap:wrap} .ms-a4{width:100%;justify-content:flex-end} }
 /* score screen side tuner already shows note and status below the dial */
 body:not(.ns-mode) #gauge .g-line1,body:not(.ns-mode) #gauge .g-line2{display:none}
+
+/* ===== mini tuner bar on top of the score (v39) ===== */
+.paper{overflow:clip!important}
+.mini-tuner{display:none}
+body:not(.ns-mode):not(.pick-mode) .mini-tuner{display:grid}
+body.big-tuner-seen .mini-tuner{display:none!important}
+.mini-tuner{position:sticky;top:0;z-index:7;grid-template-columns:auto minmax(0,1fr) auto 36px;align-items:center;gap:12px;
+  min-height:60px;padding:6px 6px 6px 14px;background:#0f1f2e;color:var(--ink);border-bottom:1px solid rgba(52,211,153,.35);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+:root[data-theme="light"] .mini-tuner{background:#fff;border-bottom-color:var(--line)}
+.mt-note{display:flex;align-items:baseline;gap:8px;min-width:96px}
+.mt-note b{font-size:26px;font-weight:800;line-height:1;font-family:var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.mt-note span{font-size:15px;font-weight:700;font-family:var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.mt-meter{display:flex;align-items:center;gap:6px;min-width:0}
+.mt-end{font-size:13px;color:var(--ink-3);font-weight:700}
+.mt-track{position:relative;flex:1;height:14px;border-radius:7px;background:var(--bg);border:1px solid var(--line);overflow:visible}
+.mt-tol{position:absolute;top:0;bottom:0;left:calc(50% - var(--tol,40%) / 2);width:var(--tol,40%);background:var(--good);opacity:.25;border-radius:6px}
+.mt-mid{position:absolute;top:-3px;bottom:-3px;left:50%;width:2px;margin-left:-1px;background:var(--good);opacity:.8}
+.mt-needle{position:absolute;top:-6px;bottom:-6px;width:5px;margin-left:-2.5px;left:50%;border-radius:3px;background:var(--ink-3);transition:left .08s linear,background .15s}
+.mini-tuner[data-k="ok"] .mt-needle{box-shadow:0 0 10px var(--glow)}
+.mt-target{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.mt-target small{font-size:11px;color:var(--ink-3);font-weight:700}
+.mt-target b{font-size:17px;font-weight:800;font-family:var(--f-mono)}
+.mt-fold{width:36px;height:40px;border:0;border-radius:10px;background:none;color:var(--ink-3);font-size:14px;cursor:pointer}
+.mt-fold:hover{color:var(--ink);background:var(--surface-2)}
+.mt-idle,.mt-lab{display:none}
+.mini-tuner.idle .mt-note b,.mini-tuner.idle .mt-note span:not(.mt-idle){display:none}
+.mini-tuner.idle .mt-idle{display:inline;font-family:inherit;font-size:15px;color:var(--ink-3)}
+.mini-tuner.idle .mt-meter,.mini-tuner.idle .mt-target{opacity:.4}
+.mini-tuner.folded{min-height:34px;padding-top:0;padding-bottom:0;grid-template-columns:minmax(0,1fr) 36px;cursor:pointer}
+.mini-tuner.folded > :not(.mt-lab):not(.mt-fold){display:none!important}
+.mini-tuner.folded .mt-lab{display:block;font-size:12.5px;font-weight:700;color:var(--ink-3)}
+.mini-tuner.folded .mt-fold{height:32px}
+@media (max-width:700px){ .mini-tuner{gap:8px;padding-left:10px;min-height:58px} .mt-note{min-width:78px;flex-direction:column;gap:2px} .mt-note b{font-size:24px} .mt-note span{font-size:13px} .mt-target b{font-size:15px} }
+/* the floating box below no longer repeats the tuner while the mini tuner is open */
+@media (max-width:1199px){
+  body.mt-open:not(.ns-mode):not(.pick-mode):not(.big-tuner-seen) .side .card.tuner{display:none!important}
+  body.mt-open:not(.ns-mode):not(.pick-mode):not(.big-tuner-seen) .side{grid-template-columns:minmax(0,1fr)!important}
+}
+/* count-in number stays below the head and the mini tuner */
+.countdown{top:150px!important;z-index:5}
 </style></head><body>
 <div class="wrap">
   <header class="appbar">
@@ -1156,6 +1196,13 @@ body:not(.ns-mode) #gauge .g-line1,body:not(.ns-mode) #gauge .g-line2{display:no
         <span class="zoom-ctl" id="zoomCtl" role="group" aria-label="악보 크기"><button type="button" class="btn sm" id="zoomOut" aria-label="악보 작게">−</button><b class="num" id="zoomVal">100%</b><button type="button" class="btn sm" id="zoomIn" aria-label="악보 크게">+</button></span>
         <button type="button" class="btn sm close-score" id="closeScore" hidden>✕ 악보 닫기</button>
         <span class="note-hint" id="noteHint">음표: 그 음 듣기 · 오선 빈 곳 세 번: 그 마디부터 예시 · 한 번: 정지</span>
+      </div>
+      <div class="mini-tuner idle" id="miniTuner" role="group" aria-label="미니 튜너">
+        <div class="mt-note"><b id="mtNote" class="num">–</b><span id="mtCents" class="num">±0c</span><span class="mt-idle">대기 중</span></div>
+        <div class="mt-meter" aria-hidden="true"><span class="mt-end">♭</span><div class="mt-track"><i class="mt-tol"></i><i class="mt-mid"></i><i class="mt-needle" id="mtNeedle"></i></div><span class="mt-end">♯</span></div>
+        <div class="mt-target"><small>악보 음</small><b id="mtTarget" class="num">–</b></div>
+        <span class="mt-lab">미니 튜너</span>
+        <button type="button" class="mt-fold" id="mtFold" aria-label="미니 튜너 접기" aria-expanded="true">▲</button>
       </div>
       <div class="score-scroll" id="scoreScroll">
         <div id="osmd"></div>
@@ -2064,6 +2111,7 @@ function updateTuner(fr, target){
   $('tLevel').textContent = (fr.f > 0 || fr.r > S.gate) ? `입력 ${db.toFixed(0)} dB` : '입력 작음';
   if (target != null) { const w = target - S.transpose; $('tTarget').innerHTML = `악보 음: <b>${midiName(w)}</b> <span style="color:var(--ink-3)">(${SOLFA[((w%12)+12)%12]})</span>`; }
   else if (mode==='score') $('tTarget').innerHTML = '악보 음: <b>–</b>';
+  updateMiniTuner(fr.f > 0 || now - lastTunerVoice <= 400, target);
 }
 
 /* ---------------- beat dots ---------------- */
@@ -3199,7 +3247,7 @@ function initPhoneLayout(){
 }
 async function boot(){
   if (window.claude) document.body.classList.add('nomic');
-  bindSettings(); initSettingsPopover(); initScoreMenu(); initNotePad(); initSubButtons(); initTapTempo(); initPhoneLayout(); drawGaugeTicks(); initSongs(); initDock();
+  bindSettings(); initSettingsPopover(); initScoreMenu(); initNotePad(); initSubButtons(); initTapTempo(); initPhoneLayout(); drawGaugeTicks(); initSongs(); initDock(); initMiniTuner();
   try { pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([$('pdfWorkerSrc').textContent], { type:'text/javascript' })); } catch(e) {}
   initOSMD();
   loadNoScore();
@@ -3413,6 +3461,32 @@ function syncModeSheet(){
   $('msTrans').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === +S.transpose));
   $('msA4').textContent = S.a4;
   $('msA4Quick').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === +S.a4));
+}
+
+
+/* ---------- mini tuner on top of the score (shows the same values as the big tuner) ---------- */
+function updateMiniTuner(voiced, target){
+  const mt = $('miniTuner'); if (!mt) return;
+  const note = $('tNote').textContent, has = voiced && note && note !== '–';
+  $('mtNote').textContent = has ? note + $('tOct').textContent : '–';
+  const c = Math.round(needleC), col = has ? (Math.abs(needleC) <= S.tolC ? 'var(--good)' : needleC > 0 ? 'var(--sharp)' : 'var(--flat)') : 'var(--ink-3)';
+  $('mtCents').textContent = has ? fmtSigned(c) + 'c' : '±0c'; $('mtCents').style.color = has ? col : '';
+  const n = $('mtNeedle'); n.style.left = (50 + clamp(has ? needleC : 0, -50, 50)) + '%'; n.style.background = col;
+  mt.dataset.k = has ? (Math.abs(needleC) <= S.tolC ? 'ok' : needleC > 0 ? 'sharp' : 'flat') : '';
+  if (target != null) $('mtTarget').textContent = midiName(target - S.transpose);
+  else if (mode === 'score') $('mtTarget').textContent = '–';
+}
+function initMiniTuner(){
+  const mt = $('miniTuner'); if (!mt) return;
+  let open = true; try { open = localStorage.getItem('practice-coach-ui-minituner') !== '0'; } catch(e) {}
+  const apply = () => { mt.classList.toggle('folded', !open); $('mtFold').textContent = open ? '▲' : '▼'; $('mtFold').setAttribute('aria-expanded', open); $('mtFold').setAttribute('aria-label', open ? '미니 튜너 접기' : '미니 튜너 펼치기'); document.body.classList.toggle('mt-open', open); };
+  $('mtFold').onclick = () => { open = !open; try { localStorage.setItem('practice-coach-ui-minituner', open ? '1' : '0'); } catch(e) {} apply(); };
+  mt.addEventListener('click', (ev) => { if (!open && ev.target !== $('mtFold')) $('mtFold').click(); });
+  apply();
+  // listening (practice or tuner on) → bright; otherwise "대기 중"
+  setInterval(() => { const live = !!(tunerOnly || (session && !session.demo)); mt.classList.toggle('idle', !live); if (!live) updateMiniTuner(false, null); }, 200);
+  // wide screens: hide while the big tuner is on screen
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { es.forEach(e => document.body.classList.toggle('big-tuner-seen', e.isIntersecting)); }).observe($('gauge'));
 }
 
 boot();
