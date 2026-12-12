@@ -143,7 +143,7 @@
       </div>
       <div class="mini-tuner idle" id="miniTuner" role="group" aria-label="미니 튜너">
         <div class="mt-note"><b id="mtNote" class="num">–</b><span id="mtCents" class="num">±0c</span><span class="mt-idle">대기 중</span></div>
-        <div class="mt-meter" aria-hidden="true"><span class="mt-end">♭</span><div class="mt-track"><i class="mt-tol"></i><i class="mt-mid"></i><i class="mt-needle" id="mtNeedle"></i></div><span class="mt-end">♯</span></div>
+        <div class="mt-meter" aria-hidden="true"><span class="mt-end">♭</span><div class="mt-track"><i class="mt-tol"></i><i class="mt-tol5"></i><i class="mt-mid"></i><i class="mt-needle" id="mtNeedle"></i></div><span class="mt-end">♯</span></div>
         <div class="mt-target"><small>악보 음</small><b id="mtTarget" class="num">–</b></div>
         <span class="mt-lab">미니 튜너</span>
         <button type="button" class="mt-fold" id="mtFold" aria-label="미니 튜너 접기" aria-expanded="true">▲</button>
@@ -163,7 +163,8 @@
         <svg id="gauge" viewBox="0 0 260 236" role="img" aria-label="음정 게이지">
           <defs><radialGradient id="gHubG" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#1d3346"/><stop offset="1" stop-color="#0d1b28"/></radialGradient></defs>
           <path id="gArc" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" class="g-arc"/>
-          <path id="gTol" fill="none" stroke="var(--good)" stroke-opacity=".16" stroke-width="18"/>
+          <path id="gTol" fill="none" stroke="var(--near)" stroke-opacity=".16" stroke-width="18"/>
+          <path id="gTol5" fill="none" stroke="var(--good)" stroke-opacity=".34" stroke-width="18"/>
           <g id="gTicks"></g>
           <text class="g-cents" x="130" y="176" text-anchor="middle" font-size="9" fill="var(--ink-3)">cents</text>
           <circle class="g-hub-ring" cx="130" cy="130" r="27" fill="url(#gHubG)" stroke="var(--line)" stroke-width="2"/>

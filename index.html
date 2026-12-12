@@ -19,7 +19,7 @@
   --accent:#34d399; --accent-ink:#04261a; --accent-soft:rgba(52,211,153,.14);
   --paper:#f7f9f9; --paper-line:#d7dee2;
   --good:#34d399; --warn:#f59e0b; --bad:#ef4444;
-  --sharp:#f59e0b; --flat:#60a5fa; --neutral:#5d7384; --cyan:#22d3ee; --glow:rgba(52,211,153,.35);
+  --sharp:#f59e0b; --flat:#60a5fa; --near:#bef264; --neutral:#5d7384; --cyan:#22d3ee; --glow:rgba(52,211,153,.35);
   --seq-0:#15293a; --seq-1:#134e4a; --seq-2:#0f766e; --seq-3:#14b8a6; --seq-4:#34d399;
   --bg-img:radial-gradient(1200px 600px at 50% -200px,rgba(20,184,166,.20),transparent 70%),radial-gradient(900px 500px at 100% 100%,rgba(16,185,129,.08),transparent 70%);
   --f-display:"Pretendard Variable","Pretendard","Inter","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
@@ -33,7 +33,7 @@
   --accent:#0f9f6e; --accent-ink:#ffffff; --accent-soft:#dcf5ea;
   --paper:#fffffe; --paper-line:#e2e4e8;
   --good:#0f9f6e; --warn:#c27803; --bad:#dc2626;
-  --sharp:#d97706; --flat:#2563eb; --neutral:#9aa3b1; --cyan:#0891b2; --glow:transparent;
+  --sharp:#d97706; --flat:#2563eb; --near:#65a30d; --neutral:#9aa3b1; --cyan:#0891b2; --glow:transparent;
   --seq-0:#f1f3f7; --seq-1:#cdeee2; --seq-2:#8fdcc0; --seq-3:#3fbf93; --seq-4:#0f9f6e;
   --bg-img:none; color-scheme:light}
 @media (prefers-color-scheme: light){:root[data-theme="system"]{
@@ -42,7 +42,7 @@
   --accent:#0f9f6e; --accent-ink:#ffffff; --accent-soft:#dcf5ea;
   --paper:#fffffe; --paper-line:#e2e4e8;
   --good:#0f9f6e; --warn:#c27803; --bad:#dc2626;
-  --sharp:#d97706; --flat:#2563eb; --neutral:#9aa3b1; --cyan:#0891b2; --glow:transparent;
+  --sharp:#d97706; --flat:#2563eb; --near:#65a30d; --neutral:#9aa3b1; --cyan:#0891b2; --glow:transparent;
   --seq-0:#f1f3f7; --seq-1:#cdeee2; --seq-2:#8fdcc0; --seq-3:#3fbf93; --seq-4:#0f9f6e;
   --bg-img:none; color-scheme:light}}
 
@@ -1086,6 +1086,21 @@ body.nomic .notes-card{display:none!important}
 .nc-fold:hover{color:var(--ink);background:var(--surface-2)}
 .notes-card.folded .nc-head{margin-bottom:0}
 .notes-card.folded .nc-body,.notes-card.folded #ncReset{display:none}
+/* 3-step pitch colours (v44): inner ±5c band = 정확, outer band = 거의 맞음 */
+.tuner-status[data-k=near]{color:var(--near)}
+.mt-tol5{position:absolute;top:0;bottom:0;left:calc(50% - var(--tol5,10%) / 2);width:var(--tol5,10%);background:var(--good);opacity:.45;border-radius:4px}
+.mt-tol{background:var(--near)!important}
+.notes-card .nn-tol{background:var(--near)}
+.notes-card .nn-tol5{position:absolute;top:0;bottom:0;background:var(--good);opacity:.4}
+#gauge #gTol{stroke:var(--near);stroke-opacity:.3}
+#gauge #gTol5{stroke:var(--good);stroke-opacity:.55}
+#gauge[data-k=ok] #gNeedle.live{stroke:var(--good)}
+#gauge[data-k=near] #gNeedle.live{stroke:var(--near)}
+#gauge[data-k=sharp] #gNeedle.live{stroke:var(--sharp)}
+#gauge[data-k=flat] #gNeedle.live{stroke:var(--flat)}
+#gauge[data-k=near] .g-arc{stroke:var(--near)!important}
+#gauge[data-k=sharp] .g-arc{stroke:var(--sharp)!important}
+#gauge[data-k=flat] .g-arc{stroke:var(--flat)!important}
 </style></head><body>
 <div class="wrap">
   <header class="appbar">
@@ -1232,7 +1247,7 @@ body.nomic .notes-card{display:none!important}
       </div>
       <div class="mini-tuner idle" id="miniTuner" role="group" aria-label="미니 튜너">
         <div class="mt-note"><b id="mtNote" class="num">–</b><span id="mtCents" class="num">±0c</span><span class="mt-idle">대기 중</span></div>
-        <div class="mt-meter" aria-hidden="true"><span class="mt-end">♭</span><div class="mt-track"><i class="mt-tol"></i><i class="mt-mid"></i><i class="mt-needle" id="mtNeedle"></i></div><span class="mt-end">♯</span></div>
+        <div class="mt-meter" aria-hidden="true"><span class="mt-end">♭</span><div class="mt-track"><i class="mt-tol"></i><i class="mt-tol5"></i><i class="mt-mid"></i><i class="mt-needle" id="mtNeedle"></i></div><span class="mt-end">♯</span></div>
         <div class="mt-target"><small>악보 음</small><b id="mtTarget" class="num">–</b></div>
         <span class="mt-lab">미니 튜너</span>
         <button type="button" class="mt-fold" id="mtFold" aria-label="미니 튜너 접기" aria-expanded="true">▲</button>
@@ -1252,7 +1267,8 @@ body.nomic .notes-card{display:none!important}
         <svg id="gauge" viewBox="0 0 260 236" role="img" aria-label="음정 게이지">
           <defs><radialGradient id="gHubG" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#1d3346"/><stop offset="1" stop-color="#0d1b28"/></radialGradient></defs>
           <path id="gArc" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" class="g-arc"/>
-          <path id="gTol" fill="none" stroke="var(--good)" stroke-opacity=".16" stroke-width="18"/>
+          <path id="gTol" fill="none" stroke="var(--near)" stroke-opacity=".16" stroke-width="18"/>
+          <path id="gTol5" fill="none" stroke="var(--good)" stroke-opacity=".34" stroke-width="18"/>
           <g id="gTicks"></g>
           <text class="g-cents" x="130" y="176" text-anchor="middle" font-size="9" fill="var(--ink-3)">cents</text>
           <circle class="g-hub-ring" cx="130" cy="130" r="27" fill="url(#gHubG)" stroke="var(--line)" stroke-width="2"/>
@@ -2110,13 +2126,19 @@ function drawGaugeTicks(){
   const [ax,ay]=gaugePoint(-50,110), [bx,by]=gaugePoint(50,110); $('gArc').setAttribute('d', `M${ax.toFixed(1)} ${ay.toFixed(1)} A110 110 0 1 1 ${bx.toFixed(1)} ${by.toFixed(1)}`);
   drawGaugeTol();
 }
-function drawGaugeTol(){ document.documentElement.style.setProperty('--tol', (2*S.tolC) + '%'); const [x1,y1]=gaugePoint(-S.tolC,97), [x2,y2]=gaugePoint(S.tolC,97); $('gTol').setAttribute('d', `M${x1} ${y1} A97 97 0 0 1 ${x2} ${y2}`); }
+/* three steps: ±5c 정확(진한 초록) · 허용 범위 안 거의 맞음(연두) · 밖이면 높음 주황 / 낮음 파랑 */
+const EXACT_C = 5;
+const exactC = () => Math.min(EXACT_C, S.tolC);
+function pitchKey(c){ const a = Math.abs(c); return a <= exactC() ? 'ok' : a <= S.tolC ? 'near' : c > 0 ? 'sharp' : 'flat'; }
+const PITCH_COL = { ok:'var(--good)', near:'var(--near)', sharp:'var(--sharp)', flat:'var(--flat)' };
+const pitchCol = (c) => PITCH_COL[pitchKey(c)];
+function drawGaugeTol(){ document.documentElement.style.setProperty('--tol', (2*S.tolC) + '%'); document.documentElement.style.setProperty('--tol5', (2*exactC()) + '%'); { const g5 = $('gTol5'); if (g5) { const [a1,b1]=gaugePoint(-exactC(),97), [a2,b2]=gaugePoint(exactC(),97); g5.setAttribute('d', `M${a1} ${b1} A97 97 0 0 1 ${a2} ${b2}`); } } const [x1,y1]=gaugePoint(-S.tolC,97), [x2,y2]=gaugePoint(S.tolC,97); $('gTol').setAttribute('d', `M${x1} ${y1} A97 97 0 0 1 ${x2} ${y2}`); }
 let needleC = 0, lastTunerVoice = 0;
 // per-note record while the plain tuner is on (tuner screen); same counting as free practice
 let tunerLog = null;
 const newTunerLog = () => ({ liveSeg: { count:0, judged:0, inTol:0 }, a4: S.a4, free: true });
 const TUNER_GATE = 0.0025;
-const TUNER_STATUS = { ok: '정확해요 ✓', sharp: '높아요 ▼ 조금 내리세요', flat: '낮아요 ▲ 조금 올리세요', wait: '소리를 기다리는 중…', quiet: '소리가 작아요 — 휴대폰을 악기 가까이 두거나 [설정] → 마이크 감도 "높음"', off: '[튜너 켜기]를 누르면 소리를 들어요', demo: '예시 음', '': '' };
+const TUNER_STATUS = { ok: '정확해요 ✓', near: '거의 맞아요 — 가운데로 조금만 더', sharp: '높아요 ▼ 조금 내리세요', flat: '낮아요 ▲ 조금 올리세요', wait: '소리를 기다리는 중…', quiet: '소리가 작아요 — 휴대폰을 악기 가까이 두거나 [설정] → 마이크 감도 "높음"', off: '[튜너 켜기]를 누르면 소리를 들어요', demo: '예시 음', '': '' };
 function setTunerStatus(k){ const el = $('tStatus'); if (!el || el.dataset.k === k) return; el.dataset.k = k; el.textContent = TUNER_STATUS[k]; }
 function updateTuner(fr, target){
   const now = performance.now();
@@ -2133,11 +2155,11 @@ function updateTuner(fr, target){
     $('tNote').textContent = NAMES[((shown%12)+12)%12]; $('tOct').textContent = (Math.floor(shown/12)-1);
     $('tHz').textContent = fr.f.toFixed(1) + ' Hz';
     $('tCents').textContent = fmtSigned(Math.round(needleC)) + ' c';
-    const col = Math.abs(needleC) <= S.tolC ? 'var(--good)' : (needleC>0 ? 'var(--sharp)' : 'var(--flat)');
+    const pk = pitchKey(needleC), col = PITCH_COL[pk];
     $('gNeedle').setAttribute('stroke', col); $('tCents').style.color = col;
-    setTunerStatus(Math.abs(needleC) <= S.tolC ? 'ok' : (needleC>0 ? 'sharp' : 'flat'));
+    setTunerStatus(pk); $('gauge').dataset.k = pk;
   } else if (now - lastTunerVoice > 400) {
-    $('tNote').textContent = '–'; $('tOct').textContent=''; $('tHz').textContent='– Hz'; $('tCents').textContent='±0 c'; $('tCents').style.color=''; $('gNeedle').setAttribute('stroke','var(--ink-3)');
+    $('tNote').textContent = '–'; $('tOct').textContent=''; $('tHz').textContent='– Hz'; $('tCents').textContent='±0 c'; $('tCents').style.color=''; $('gNeedle').setAttribute('stroke','var(--ink-3)'); $('gauge').dataset.k = '';
     { const listening = tunerOnly || (session && !session.demo); const g = (session && !session.demo) ? S.gate : Math.min(S.gate, TUNER_GATE); setTunerStatus(!listening ? 'off' : (fr.r < g && fr.r > g/3) ? 'quiet' : 'wait'); } needleC *= 0.85;
   }
   { const mm = $('mmNeedle'); if (mm) { mm.style.left = (50 + clamp(needleC, -50, 50)) + '%'; mm.style.background = $('gNeedle').getAttribute('stroke'); } }
@@ -2675,10 +2697,10 @@ function renderLiveNotes(L){
   const str = isStringMode();
   box.innerHTML = `<div class="nn-head"><span>음</span><span>평균 음정</span><span>정확${str ? ' · 첫 착지' : ''}</span></div>` + rows.map(([m, v]) => {
     const avg = v.sum / v.n, pct = Math.round(100*v.ok/v.n), c = clamp(avg, -50, 50);
-    const col = Math.abs(avg) <= S.tolC ? 'var(--good)' : avg > 0 ? 'var(--sharp)' : 'var(--flat)';
+    const col = pitchCol(avg);
     const w = m - S.transpose;
     return `<div class="nn-row"><span class="nn-n">${midiName(w)} <small>${SOLFA[((w%12)+12)%12]}</small></span>
-      <span class="nn-bar"><i class="nn-tol" style="left:${50 - S.tolC/2}%;width:${S.tolC}%"></i><i class="nn-mid"></i><i class="nn-v" style="left:${Math.min(50, 50 + c/2)}%;width:${Math.max(1, Math.abs(c)/2)}%;background:${col}"></i></span>
+      <span class="nn-bar"><i class="nn-tol" style="left:${50 - S.tolC/2}%;width:${S.tolC}%"></i><i class="nn-tol5" style="left:${50 - exactC()/2}%;width:${exactC()}%"></i><i class="nn-mid"></i><i class="nn-v" style="left:${Math.min(50, 50 + c/2)}%;width:${Math.max(1, Math.abs(c)/2)}%;background:${col}"></i></span>
       <span class="nn-p">${fmtSigned(Math.round(avg))}c · ${pct}% <small>(${v.n})</small>${str && v.ln ? `<br><small class="nn-land">처음 ${fmtSigned(Math.round(v.lsum/v.ln))}c</small>` : ''}</span></div>`;
   }).join('');
 }
@@ -3373,7 +3395,7 @@ function initDock(){
   };
   requestAnimationFrame(drawWave);
   // words inside the dial: "A4 = 440.0 Hz" and "정확해요 (+3 cents)"
-  const STAT = { ok:'정확해요', sharp:'높아요', flat:'낮아요', wait:'소리를 기다리는 중', quiet:'소리가 작아요 — 악기에 더 가까이', off:'아래 (•) 튜너 켜기를 누르세요', demo:'예시 음', '':'' };
+  const STAT = { ok:'정확해요', near:'거의 맞아요', sharp:'높아요', flat:'낮아요', wait:'소리를 기다리는 중', quiet:'소리가 작아요 — 악기에 더 가까이', off:'아래 (•) 튜너 켜기를 누르세요', demo:'예시 음', '':'' };
   const sync = () => {
     const b = $('playBtn'), stop = b.classList.contains('stop');
     $('dkPlay').classList.toggle('stop', stop); $('dkPlayLab').textContent = stop ? '정지' : '연습 시작';
@@ -3387,8 +3409,9 @@ function initDock(){
     const note = $('tNote').textContent, k = $('tStatus').dataset.k || '';
     $('gLine1').textContent = note && note !== '–' ? `${note}${$('tOct').textContent} = ${$('tHz').textContent}` : `A4 = ${S.a4} Hz`;
     const c = Math.round(needleC);
-    $('gLine2').textContent = (k === 'ok' || k === 'sharp' || k === 'flat') ? `${STAT[k]} (${c > 0 ? '+' + c : c} cents)` : (STAT[k] != null ? STAT[k] : '');
-    $('gLine2').setAttribute('fill', k === 'ok' ? 'var(--good)' : k === 'sharp' ? 'var(--sharp)' : k === 'flat' ? 'var(--flat)' : 'var(--ink-3)');
+    const pk = PITCH_COL[k] ? k : '';
+    $('gLine2').textContent = pk ? `${STAT[k]} (${c > 0 ? '+' + c : c} cents)` : (STAT[k] != null ? STAT[k] : '');
+    $('gLine2').setAttribute('fill', pk ? PITCH_COL[pk] : 'var(--ink-3)');
     $('gNeedle').classList.toggle('live', !!(note && note !== '–'));
   };
   const scoreMeterText = () => { const t = ($('scoreInfo').textContent || '').match(/(\d+\/\d+)/); return t ? t[1] : ''; };
@@ -3513,10 +3536,10 @@ function updateMiniTuner(voiced, target){
   const mt = $('miniTuner'); if (!mt) return;
   const note = $('tNote').textContent, has = voiced && note && note !== '–';
   $('mtNote').textContent = has ? note + $('tOct').textContent : '–';
-  const c = Math.round(needleC), col = has ? (Math.abs(needleC) <= S.tolC ? 'var(--good)' : needleC > 0 ? 'var(--sharp)' : 'var(--flat)') : 'var(--ink-3)';
+  const c = Math.round(needleC), col = has ? pitchCol(needleC) : 'var(--ink-3)';
   $('mtCents').textContent = has ? fmtSigned(c) + 'c' : '±0c'; $('mtCents').style.color = has ? col : '';
   const n = $('mtNeedle'); n.style.left = (50 + clamp(has ? needleC : 0, -50, 50)) + '%'; n.style.background = col;
-  mt.dataset.k = has ? (Math.abs(needleC) <= S.tolC ? 'ok' : needleC > 0 ? 'sharp' : 'flat') : '';
+  mt.dataset.k = has ? pitchKey(needleC) : '';
   if (target != null) $('mtTarget').textContent = midiName(target - S.transpose);
   else if (mode === 'score') $('mtTarget').textContent = '–';
 }
