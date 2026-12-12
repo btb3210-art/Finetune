@@ -2068,7 +2068,24 @@ function markTabs(){
   if (now === 'score' && screenNow !== 'score') screenBefore = (screenNow === 'tuner' && !reopening) ? 'tuner' : 'pick';
   if (now === 'score') reopening = false;
   screenNow = now;
+  backMark(now);
 }
+/* phone back button: leaving the tuner screen adds one step to the history, so [뒤로] returns to the tuner instead of closing the app */
+let backPushed = false, backIgnore = false, backPopping = false;
+function backMark(now){
+  try {
+    if (now !== 'tuner' && !backPushed) { history.pushState({ ft:'away' }, ''); backPushed = true; }
+    else if (now === 'tuner' && backPushed && !backPopping) { backPushed = false; backIgnore = true; history.back(); }
+  } catch(e) {}
+}
+window.addEventListener('popstate', () => {
+  if (backIgnore) { backIgnore = false; return; }
+  if (!backPushed) return;
+  backPushed = false;
+  const dr = $('songDrawer');
+  if (dr && !dr.hidden) { closeDrawer(); try { history.pushState({ ft:'away' }, ''); backPushed = true; } catch(e) {} return; }
+  if (!noScore) { backPopping = true; try { closeDrawer(); goTuner(); } finally { backPopping = false; } }
+});
 function rememberScore(){
   if (noScore || picking()) return;
   lastScore = curSongId ? { song: curSongId } : curBuiltin ? { bi: curBuiltin } : scoreTitle === '샘플 에튀드' ? { sample: true } : null;
