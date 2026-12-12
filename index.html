@@ -1055,6 +1055,11 @@ body.big-tuner-seen .mini-tuner{display:none!important}
 
 /* tap tempo removed: 3 buttons in the bottom bar */
 .dock{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+/* tuner header: ≡ at the left edge, name in the middle, icons at the right edge */
+body.ns-mode .appbar{grid-template-columns:44px 1fr 44px 44px!important;max-width:none!important;width:100%!important;margin:0 0 6px!important;padding:6px 4px!important}
+body.ns-mode .appbar .hd-menu{justify-self:start}
+body.ns-mode .appbar .brand{justify-self:center;margin-left:44px}
+body.ns-mode .appbar #hdWave,body.ns-mode .appbar #hdSet{justify-self:end}
 </style></head><body>
 <div class="wrap">
   <header class="appbar">
