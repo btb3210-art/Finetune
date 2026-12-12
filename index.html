@@ -1052,6 +1052,9 @@ body.big-tuner-seen .mini-tuner{display:none!important}
 }
 /* count-in number stays below the head and the mini tuner */
 .countdown{top:150px!important;z-index:5}
+
+/* tap tempo removed: 3 buttons in the bottom bar */
+.dock{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 </style></head><body>
 <div class="wrap">
   <header class="appbar">
@@ -1120,7 +1123,6 @@ body.big-tuner-seen .mini-tuner{display:none!important}
         <button class="btn sm" id="bpmUp" aria-label="템포 올리기">+</button>
         <span class="sub-btns">
           <button class="btn sm sub-btn" id="rhythmBtn" type="button" aria-haspopup="dialog" aria-expanded="false" title="메트로놈 리듬 고르기"></button>
-          <button class="btn sm tap-btn" id="tapBtn" type="button" title="박자에 맞춰 여러 번 누르면 템포가 정해져요">탭</button>
         </span>
         <input type="range" id="bpmRange" min="30" max="240" value="80" aria-label="템포 슬라이더">
       </div>
@@ -1328,7 +1330,6 @@ body.big-tuner-seen .mini-tuner{display:none!important}
   <button type="button" id="dkMetro" class="dk-ns"><span class="dk-ic"><svg viewBox="0 0 24 24" class="i-play"><path d="M7 5l12 7-12 7z" class="fill"/></svg><svg viewBox="0 0 24 24" class="i-pause"><rect x="6" y="5" width="4" height="14" rx="1" class="fill"/><rect x="14" y="5" width="4" height="14" rx="1" class="fill"/></svg></span><span>박자기</span></button>
   <button type="button" id="dkTuner" class="dk-sc"><span class="dk-ic"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l3-6"/><circle cx="12" cy="16" r="1.4" class="fill"/></svg></span><span>튜너</span></button>
   <button type="button" id="dkPlay" class="dk-play dk-sc"><span class="dk-ic dk-pi" aria-hidden="true"></span><span id="dkPlayLab">연습 시작</span></button>
-  <button type="button" id="dkTap"><span class="dk-ic"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L4 14.6a1.4 1.4 0 0 1 2.2-1.7L9 15"/></svg></span><span>탭 템포</span></button>
   <button type="button" id="dkLive"><span class="dk-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" class="fill"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></span><span id="dkLiveLab">튜너 켜기</span></button>
   <button type="button" id="dkScore" class="dk-ns"><span class="dk-ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M10 13l-2 2 2 2M14 13l2 2-2 2"/></svg></span><span>악보</span></button>
 </nav>
@@ -3213,10 +3214,6 @@ function markSub(){
   document.querySelectorAll('#rhythmGrid button').forEach(b => { const on = b.dataset.r === r.id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   if ($('nsSub')) $('nsSub').value = r.id;
 }
-function initTapTempo(){
-  const taps = []; $('tapBtn').onclick = () => { const t = performance.now(); if (taps.length && t - taps[taps.length-1] > 2000) taps.length = 0; taps.push(t); if (taps.length > 6) taps.shift();
-    if (taps.length >= 3) { const iv = []; for (let k = 1; k < taps.length; k++) iv.push(taps[k] - taps[k-1]); setBpm(60000 / median(iv)); } };
-}
 function initSubButtons(){
   const btn = $('rhythmBtn'), pop = $('rhythmPop'), back = $('rhythmBack');
   $('rhythmGrid').innerHTML = RHYTHMS.map(r => `<button type="button" data-r="${r.id}">${rhythmSvg(r)}<small>${r.name}</small></button>`).join('');
@@ -3247,7 +3244,7 @@ function initPhoneLayout(){
 }
 async function boot(){
   if (window.claude) document.body.classList.add('nomic');
-  bindSettings(); initSettingsPopover(); initScoreMenu(); initNotePad(); initSubButtons(); initTapTempo(); initPhoneLayout(); drawGaugeTicks(); initSongs(); initDock(); initMiniTuner();
+  bindSettings(); initSettingsPopover(); initScoreMenu(); initNotePad(); initSubButtons(); initPhoneLayout(); drawGaugeTicks(); initSongs(); initDock(); initMiniTuner();
   try { pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([$('pdfWorkerSrc').textContent], { type:'text/javascript' })); } catch(e) {}
   initOSMD();
   loadNoScore();
@@ -3266,7 +3263,6 @@ function initDock(){
   $('dkPlay').onclick = () => { const b = $('playBtn'); if (b && !b.disabled) b.click(); else if (document.body.classList.contains('pick-mode')) flash('먼저 연습할 악보를 골라 주세요.'); };
   $('dkMetro').onclick = () => $('metroBtn').click();
   $('dkLive').onclick = () => $('tunerBtn').click();
-  $('dkTap').onclick = () => { $('tapBtn').click(); $('dkTap').classList.add('hit'); setTimeout(() => $('dkTap').classList.remove('hit'), 120); };
   const openSettings = () => { const d = $('settings'); const r = d.closest('.rail'); if (r && !r.classList.contains('open') && getComputedStyle(d).display === 'none') { r.classList.add('open'); d.dataset.dockOpened = '1'; } setTimeout(() => { d.open = true; }, 0); };
   $('hdSet').onclick = () => openModeSheet(openSettings);
   $('settings').addEventListener('toggle', () => { const d = $('settings'); if (!d.open && d.dataset.dockOpened) { delete d.dataset.dockOpened; const r = d.closest('.rail'); if (r) r.classList.remove('open'); } });

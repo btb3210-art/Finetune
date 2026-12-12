@@ -1830,10 +1830,6 @@ function markSub(){
   document.querySelectorAll('#rhythmGrid button').forEach(b => { const on = b.dataset.r === r.id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   if ($('nsSub')) $('nsSub').value = r.id;
 }
-function initTapTempo(){
-  const taps = []; $('tapBtn').onclick = () => { const t = performance.now(); if (taps.length && t - taps[taps.length-1] > 2000) taps.length = 0; taps.push(t); if (taps.length > 6) taps.shift();
-    if (taps.length >= 3) { const iv = []; for (let k = 1; k < taps.length; k++) iv.push(taps[k] - taps[k-1]); setBpm(60000 / median(iv)); } };
-}
 function initSubButtons(){
   const btn = $('rhythmBtn'), pop = $('rhythmPop'), back = $('rhythmBack');
   $('rhythmGrid').innerHTML = RHYTHMS.map(r => `<button type="button" data-r="${r.id}">${rhythmSvg(r)}<small>${r.name}</small></button>`).join('');
@@ -1864,7 +1860,7 @@ function initPhoneLayout(){
 }
 async function boot(){
   if (window.claude) document.body.classList.add('nomic');
-  bindSettings(); initSettingsPopover(); initScoreMenu(); initNotePad(); initSubButtons(); initTapTempo(); initPhoneLayout(); drawGaugeTicks(); initSongs(); initDock(); initMiniTuner();
+  bindSettings(); initSettingsPopover(); initScoreMenu(); initNotePad(); initSubButtons(); initPhoneLayout(); drawGaugeTicks(); initSongs(); initDock(); initMiniTuner();
   try { pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([$('pdfWorkerSrc').textContent], { type:'text/javascript' })); } catch(e) {}
   initOSMD();
   loadNoScore();
@@ -1883,7 +1879,6 @@ function initDock(){
   $('dkPlay').onclick = () => { const b = $('playBtn'); if (b && !b.disabled) b.click(); else if (document.body.classList.contains('pick-mode')) flash('먼저 연습할 악보를 골라 주세요.'); };
   $('dkMetro').onclick = () => $('metroBtn').click();
   $('dkLive').onclick = () => $('tunerBtn').click();
-  $('dkTap').onclick = () => { $('tapBtn').click(); $('dkTap').classList.add('hit'); setTimeout(() => $('dkTap').classList.remove('hit'), 120); };
   const openSettings = () => { const d = $('settings'); const r = d.closest('.rail'); if (r && !r.classList.contains('open') && getComputedStyle(d).display === 'none') { r.classList.add('open'); d.dataset.dockOpened = '1'; } setTimeout(() => { d.open = true; }, 0); };
   $('hdSet').onclick = () => openModeSheet(openSettings);
   $('settings').addEventListener('toggle', () => { const d = $('settings'); if (!d.open && d.dataset.dockOpened) { delete d.dataset.dockOpened; const r = d.closest('.rail'); if (r) r.classList.remove('open'); } });

@@ -1039,3 +1039,6 @@ body.big-tuner-seen .mini-tuner{display:none!important}
 }
 /* count-in number stays below the head and the mini tuner */
 .countdown{top:150px!important;z-index:5}
+
+/* tap tempo removed: 3 buttons in the bottom bar */
+.dock{grid-template-columns:repeat(3,minmax(0,1fr))!important}
