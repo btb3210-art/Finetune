@@ -1891,6 +1891,7 @@ async function boot(){
   try { pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([$('pdfWorkerSrc').textContent], { type:'text/javascript' })); } catch(e) {}
   initOSMD();
   loadNoScore();
+  document.body.classList.remove('booting');   // hide the start-up splash only once the tuner screen is ready
   if (S.transpose) $('transpose').value = S.transpose;
   renderHistory();
   document.addEventListener('keydown', (ev) => { if (ev.code === 'Space' && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)) { ev.preventDefault(); startPractice(); } });
