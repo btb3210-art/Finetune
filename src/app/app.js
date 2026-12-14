@@ -948,6 +948,7 @@ function startLoop(){ if (!loopOn) { loopOn = true; requestAnimationFrame(loop);
 async function startPractice(){ return startSession(false); }
 async function startDemo(opts){ return startSession(true, opts); }
 async function startSession(demo, opts){
+  if (mode === 'score' && metro.on) await toggleMetro(false);   // the score session plays its own clicks
   opts = opts || {};
   if (session) { const wasDemo = session.demo, wasFollow = session.follow; stopAll(!wasDemo); if (wasDemo === demo || wasFollow) return; }
   if (demo) { if (mode !== 'score' || !score) return; await ensureAudio(); startLoop(); }
@@ -1077,8 +1078,10 @@ function resetDemoTuner(){ const mm = $('mmNeedle'); if (mm) { mm.style.left = '
 /* ---------------- independent metronome (free / personal practice) ---------------- */
 const metro = { on:false, timer:null, cur:null, clicks:[], k:0 };
 function metroStart(){
-  const [n, d] = S.freeMeter.split('/').map(Number);
-  const beatSec = 60/S.bpm*4/d;
+  let [n, d] = S.freeMeter.split('/').map(Number);
+  let beatSec = 60/S.bpm*4/d;
+  // on the score screen the metronome follows the score's own meter (first bar)
+  if (!noScore && mode === 'score' && score && score.measures && score.measures.length) { const m = score.measures[0]; n = beatsIn(m); beatSec = 60/S.bpm*beatOf(m); d = 4; }
   const seg = { t0: ctx.currentTime + 0.06, beatSec, n, d, grid: S.freeGrid, end: Infinity };
   metro.cur = seg; metro.k = 0; metro.clicks = []; metro.on = true;
   if (session && !session.demo && session.mode === 'free') session.metroSegs.push(seg);
@@ -2142,6 +2145,8 @@ function initMiniTuner(){
   if (wb) {
     let wide = true; try { wide = localStorage.getItem('practice-coach-ui-wide') !== '0'; } catch(e) {}
     const applyWide = () => { document.body.classList.toggle('score-wide', wide); wb.setAttribute('aria-pressed', wide); wb.textContent = wide ? '▤ 튜너 칸 보기' : '⇔ 악보 넓게'; wb.title = wide ? '오른쪽 튜너·박 칸을 다시 보여요' : '오른쪽 튜너 칸을 숨기고 악보를 넓게 봐요'; };
+    const rm = $('railMore');
+    if (rm) rm.onclick = () => { const o = document.body.classList.toggle('demo-open'); rm.textContent = o ? '접기 ▴' : '더보기 ▾'; rm.setAttribute('aria-expanded', o); };
     wb.onclick = () => { wide = !wide; try { localStorage.setItem('practice-coach-ui-wide', wide ? '1' : '0'); } catch(e) {} applyWide(); };
     applyWide();
   }

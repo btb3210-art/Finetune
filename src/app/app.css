@@ -1107,3 +1107,52 @@ body.booting .boot-splash i{width:28px;height:28px;border-radius:50%;border:3px 
 .paper-head .wide-btn{background:#fff;color:#1f2a3a;border-color:#c9d1dc;font-weight:700;order:8;margin-left:auto}
 .paper-head .wide-btn + .close-score{margin-left:0}
 body.score-wide .paper-head .wide-btn{background:#e7f8f0;border-color:#9fdcc0;color:#0b6b48}
+/* wide score screen (≥1200px, [⇔ 악보 넓게]): use the whole screen and fold the top panel into one tidy toolbar (v50) */
+.rail-more{display:none}
+@media (min-width:1200px){
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .wrap{max-width:none;padding-inline:14px;gap:8px}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .appbar{padding-block:8px 0}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .appbar .brand small{display:none}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .rail{flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .rail > .group{flex-direction:row;align-items:center;gap:8px;padding:4px 10px 4px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .rail > .group > .glabel{font-size:12px;white-space:nowrap}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .row{flex-wrap:nowrap;gap:6px;align-items:center}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #scoreGroup{display:none}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #rangeGroup .glabel{font-size:0}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #rangeGroup .glabel::before{content:"마디";font-size:12px}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #rangeGroup .inp{width:58px}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #tempoGroup .glabel{font-size:0}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #tempoGroup .glabel::before{content:"템포 ♩";font-size:12px}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #bpm{width:70px;height:40px;font-size:22px}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #bpmRange{width:110px}
+  /* metronome: on/off button first, then count-in, sound and volume, all in one box */
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #partGroup,body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #rangeGroup{order:1}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #tempoGroup{order:2}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #demoGroup{order:3}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #metroGroup{order:4;margin-left:auto}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .go{order:5}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #settings{order:6}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #metroGroup .inp{max-width:130px}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #metroGroup #vol{width:90px!important}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .go{margin-left:0}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .go #metroBtn{display:inline-flex!important}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .go #metroBtn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .go #playBtn{display:none}
+  /* example playback: just [▶ 예시 듣기]; the rest opens with [예시 설정 ▾] */
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .rail-more{display:inline-flex}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic):not(.demo-open) #demoGroup .row > :not(#demoBtn):not(.rail-more){display:none}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #demoGroup .glabel{display:none}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #settings > summary{height:40px}
+}
+@media (min-width:1200px){
+  /* one row: [템포] [예시 듣기 · 더보기] … [메트로놈 예비·소리·크기] [메트로놈 켜기]; 튜너 켜기 is in the bottom bar, 설정 is the ⚙ at the top */
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .rail{flex-wrap:nowrap}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .go #tunerBtn,body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #settings > summary{display:none}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic):not(.demo-open) #rangeGroup,body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic):not(.demo-open) #partGroup{display:none!important}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic).demo-open .rail{flex-wrap:wrap}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #metroGroup > .glabel{display:none}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #metroGroup::before{content:"메트로놈";font-size:12px;color:var(--ink-3);font-weight:600;white-space:nowrap}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #metroGroup{padding-left:12px}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .go #metroBtn{height:44px;padding-inline:16px;font-weight:700}
+}
+@media (min-width:1200px) and (max-width:1499px){ body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #bpmRange{display:none} body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #metroGroup .inp{max-width:112px} }
