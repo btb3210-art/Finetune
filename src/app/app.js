@@ -2137,6 +2137,14 @@ function initMiniTuner(){
   $('mtFold').onclick = () => { open = !open; try { localStorage.setItem('practice-coach-ui-minituner', open ? '1' : '0'); } catch(e) {} apply(); };
   mt.addEventListener('click', (ev) => { if (!open && ev.target !== $('mtFold')) $('mtFold').click(); });
   apply();
+  // wide screens (≥1200px): score can take the whole width; the mini tuner on top then does the tuner's job
+  const wb = $('wideBtn');
+  if (wb) {
+    let wide = true; try { wide = localStorage.getItem('practice-coach-ui-wide') !== '0'; } catch(e) {}
+    const applyWide = () => { document.body.classList.toggle('score-wide', wide); wb.setAttribute('aria-pressed', wide); wb.textContent = wide ? '▤ 튜너 칸 보기' : '⇔ 악보 넓게'; wb.title = wide ? '오른쪽 튜너·박 칸을 다시 보여요' : '오른쪽 튜너 칸을 숨기고 악보를 넓게 봐요'; };
+    wb.onclick = () => { wide = !wide; try { localStorage.setItem('practice-coach-ui-wide', wide ? '1' : '0'); } catch(e) {} applyWide(); };
+    applyWide();
+  }
   // listening (practice or tuner on) → bright; otherwise "대기 중"
   setInterval(() => { const live = !!(tunerOnly || (session && !session.demo)); mt.classList.toggle('idle', !live); if (!live) updateMiniTuner(false, null); }, 200);
   // wide screens: hide while the big tuner is on screen
