@@ -1156,3 +1156,31 @@ body.score-wide .paper-head .wide-btn{background:#e7f8f0;border-color:#9fdcc0;co
   body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .go #metroBtn{height:44px;padding-inline:16px;font-weight:700}
 }
 @media (min-width:1200px) and (max-width:1499px){ body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #bpmRange{display:none} body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #metroGroup .inp{max-width:112px} }
+/* v51: squeeze every bit of space for the score on wide screens */
+.fs-btn{display:none}
+@media (min-width:1200px){
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic){padding-inline:0!important}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;row-gap:6px;padding:6px 8px 0}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .wrap > *{grid-column:1 / -1}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .wrap > .appbar{grid-column:1;grid-row:1;padding:0;gap:4px;flex-direction:column;align-self:center}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .wrap > .rail{grid-column:2;grid-row:1}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .appbar > :not(.brand):not(#hdSet){display:none!important}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .appbar .brand > div{display:none}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .appbar .brand svg{width:30px;height:30px}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .appbar #hdSet{width:40px;height:40px}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .paper-head{padding:3px 10px;min-height:0}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .paper-head .btn{height:32px;min-height:32px;padding-block:0}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #noteHint{display:none}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .mini-tuner{min-height:52px;padding-block:2px}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic).can-fs .fs-btn{display:inline-flex}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .fs-btn.on{background:var(--surface-2)}
+  /* bottom bar: a small pill in the right corner instead of a wide bar over the score */
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .dock{left:auto;right:12px;transform:none;width:300px;padding:4px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .dock button{padding:4px 0 2px!important;font-size:11px}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .dk-play .dk-pi{width:38px!important;height:38px!important}
+}
+@media (min-width:1200px){
+  /* the score box reaches down to the bottom of the screen (history stays below, scroll to see it) */
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .score-scroll{height:calc(100dvh - 186px)!important;max-height:none!important}
+  body.score-wide.mt-open:not(.ns-mode):not(.pick-mode):not(.nomic) .mini-tuner.folded ~ .score-scroll{height:calc(100dvh - 168px)!important}
+}
