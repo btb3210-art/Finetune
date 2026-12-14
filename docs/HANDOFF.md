@@ -47,11 +47,22 @@
 2. 안드로이드 테스터 **12명 이상** 모집 (Gmail 주소) → 테스터 목록에 추가 → 참여 링크 공유
 3. 테스터 12명이 **14일 연속** 설치 유지
 4. 대시보드에서 **프로덕션 액세스 신청**
-5. Play Console → 앱 무결성 → **앱 서명 키 인증서 SHA-256**을 복사해서 `assetlinks.json`에 추가 (지금은 업로드 키 지문만 있음. 이게 없으면 플레이스토어에서 받은 앱 위쪽에 주소창이 보일 수 있음)
+5. ~~앱 서명 키 SHA-256을 `assetlinks.json`에 추가~~ → 2026-12-14 지문 받음 (Play Console → Google Play로 보호됨 → Play 스토어 보호 → Play 앱 서명 → "기존 키" SHA-256, 그리고 "이전 앱 서명 키"). 사용자가 GitHub 웹에서 btb3210-art.github.io 의 파일을 직접 고친다 (Claude 앱이 그 저장소에는 쓰기 권한이 없음). 고친 뒤 테스트 폰에서 앱을 지웠다가 다시 설치해야 주소줄이 사라진다.
 
-현재 assetlinks.json:
+넣어야 할 assetlinks.json (업로드 키 · 앱 서명 키 · 이전 앱 서명 키):
 ```json
-[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"kr.woong.finetune","sha256_cert_fingerprints":["05:0F:E4:A9:D2:4A:67:E1:39:41:F7:80:D1:8F:9E:39:D2:E2:82:99:A1:BE:3E:71:B3:CB:D7:C6:CC:A6:DF:5D"]}}]
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "kr.woong.finetune",
+    "sha256_cert_fingerprints": [
+      "05:0F:E4:A9:D2:4A:67:E1:39:41:F7:80:D1:8F:9E:39:D2:E2:82:99:A1:BE:3E:71:B3:CB:D7:C6:CC:A6:DF:5D",
+      "2C:A5:85:2D:2A:D7:9B:D8:A3:D6:E6:BD:33:6A:E3:EE:E6:AE:40:24:D7:13:75:20:4B:BA:FF:69:56:00:54:1D",
+      "5D:70:6D:04:4C:CB:2E:D2:D5:77:6E:9D:A6:B4:CF:59:C4:53:31:6C:A1:66:8E:38:70:2C:23:ED:15:76:0D:09"
+    ]
+  }
+}]
 ```
 앱 서명 키 지문을 받으면 배열에 두 번째 값으로 추가한다 (기존 값은 지우지 않음).
 

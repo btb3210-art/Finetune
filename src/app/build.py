@@ -20,7 +20,9 @@ html=f'''<!doctype html>
 <title>파인튠</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<style>{css}</style></head><body>
+<style>{css}</style></head><body class="booting">
+<div id="bootSplash" class="boot-splash" aria-hidden="true"><b>파인튠</b><i></i></div>
+<script>setTimeout(function(){{document.body.classList.remove('booting')}},10000)</script>
 {body}
 <script>{osmd}</script>
 <script>{pdf}</script>

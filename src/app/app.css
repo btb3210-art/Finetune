@@ -1088,3 +1088,22 @@ body.nomic .notes-card{display:none!important}
 #gauge[data-k=near] .g-arc{stroke:var(--near)!important}
 #gauge[data-k=sharp] .g-arc{stroke:var(--sharp)!important}
 #gauge[data-k=flat] .g-arc{stroke:var(--flat)!important}
+/* start-up: show a plain splash (same colour as the app's launch screen) until the tuner screen is built, so the old score layout never flashes */
+.boot-splash{display:none}
+body.booting{background:#0b1622!important;overflow:hidden}
+body.booting > :not(.boot-splash):not(script){visibility:hidden!important}
+body.booting .boot-splash{display:flex;position:fixed;inset:0;z-index:9999;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0b1622;color:#e8f1f5;font:700 26px/1.2 "Noto Sans KR",system-ui,sans-serif;letter-spacing:.02em}
+body.booting .boot-splash i{width:28px;height:28px;border-radius:50%;border:3px solid rgba(52,211,153,.25);border-top-color:#34d399;animation:bootspin .9s linear infinite}
+@keyframes bootspin{to{transform:rotate(360deg)}}
+/* wide screens: [⇔ 악보 넓게] hides the right column so the score uses the full width; mini tuner sits on top (v49) */
+.wide-btn{display:none}
+@media (min-width:1200px){
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .wide-btn{display:inline-flex}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .stage{grid-template-columns:minmax(0,1fr)!important}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .side{display:none!important}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .mini-tuner{min-height:68px;padding-left:20px;gap:18px}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .mt-note b{font-size:30px}
+}
+.paper-head .wide-btn{background:#fff;color:#1f2a3a;border-color:#c9d1dc;font-weight:700;order:8;margin-left:auto}
+.paper-head .wide-btn + .close-score{margin-left:0}
+body.score-wide .paper-head .wide-btn{background:#e7f8f0;border-color:#9fdcc0;color:#0b6b48}
