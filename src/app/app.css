@@ -1133,7 +1133,7 @@ body.score-wide .paper-head .wide-btn{background:#e7f8f0;border-color:#9fdcc0;co
   body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .go{order:5}
   body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #settings{order:6}
   body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #metroGroup .inp{max-width:130px}
-  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #metroGroup #vol{width:90px!important}
+  body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #metroGroup #vol{width:80px!important}
   body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .go{margin-left:0}
   body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .go #metroBtn{display:inline-flex!important}
   body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .go #metroBtn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}

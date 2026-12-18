@@ -12,19 +12,20 @@ const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>
 
 /* ---------------- settings ---------------- */
 const LS_SET = 'practice-coach-settings-v1', LS_HIST = 'practice-coach-history-v1';
-const S = { bpm:80, countIn:1, vol:1, a4:440, transpose:0, octFree:true, tolC:20, tolMs:60, gate:0.008, clickFilter:true, latency:0, freeMeter:'4/4', freeGrid:2, theme:'', toneVol:0.6, guide:false, toneInst:'piano', subdiv:1, refNote:69, clickSound:'wood', demoCountIn:0, nsAnalyze:false, glideFilter:true, stringMode:'auto', zoom:1 };
+const S = { bpm:80, countIn:1, vol:1, a4:440, transpose:0, octFree:true, tolC:20, tolMs:60, gate:0.008, clickFilter:true, latency:0, freeMeter:'4/4', freeGrid:2, theme:'', toneVol:0.6, guide:false, toneInst:'piano', subdiv:1, refNote:69, clickSound:'wood', accent:'acc', demoCountIn:0, nsAnalyze:false, glideFilter:true, stringMode:'auto', zoom:1 };
 try { Object.assign(S, JSON.parse(localStorage.getItem(LS_SET) || '{}')); } catch(e) {}
 const saveSettings = () => { try { localStorage.setItem(LS_SET, JSON.stringify(S)); } catch(e) {} };
 
 function bindSettings(){
-  const map = { a4:'a4', transpose:'transpose', tolC:'tolC', tolMs:'tolMs', gate:'gate', latency:'latency', countIn:'countIn', vol:'vol', freeMeter:'freeMeter', freeGrid:'freeGrid', theme:'theme' };
+  const map = { a4:'a4', transpose:'transpose', tolC:'tolC', tolMs:'tolMs', gate:'gate', latency:'latency', countIn:'countIn', vol:'vol', accent:'accent', freeMeter:'freeMeter', freeGrid:'freeGrid', theme:'theme' };
   for (const [id,key] of Object.entries(map)) {
     const el = $(id); el.value = S[key];
     // number boxes take effect while typing (phones may never fire "change" without a done key)
     if (el.type === 'number') el.addEventListener('input', () => { const v = parseFloat(el.value); if (isFinite(v) && v >= +el.min && v <= +el.max) { S[key] = v; saveSettings(); if (key==='a4') refRetune(); if (key==='tolC') drawGaugeTol(); if (key==='latency') updateLatChip(); } });
     el.addEventListener('change', () => {
       if (el.type === 'number') { const v = parseFloat(el.value); if (!isFinite(v)) el.value = S[key]; else el.value = Math.min(+el.max, Math.max(+el.min, v)); }
-      const v = el.value; S[key] = (key==='freeMeter'||key==='theme') ? v : parseFloat(v);
+      const v = el.value; S[key] = (key==='freeMeter'||key==='theme'||key==='accent') ? v : parseFloat(v);
+      if (key==='accent' && ctx && !session && !metro.on) { const t = ctx.currentTime + 0.05, b = 60/Math.max(60, S.bpm); for (let i = 0; i < 4; i++) playClick(t + i*b, i === 0 ? 'acc' : 'norm'); }   // let them hear it
       if (key==='a4') refRetune();
       if (key==='theme') applyTheme();
       if (key==='latency') updateLatChip();
@@ -113,8 +114,10 @@ function getClickBus(){
   sat.curve = curve; sat.oversample = '2x';
   pre.connect(sat).connect(ctx.destination); clickBus = pre; return pre;
 }
-function playClick(t, kind){
+function playClick(t, kind, raw){
   if (S.vol <= 0) return;
+  // downbeat style (sound only; beat timing and analysis are unchanged): 'acc' = first beat louder, 'none' = all beats the same, 'mute' = first beat silent
+  if (!raw && (kind === 'acc' || kind === 'mid')) { if (S.accent === 'none') kind = 'norm'; else if (S.accent === 'mute' && kind === 'acc') return; }
   const set = S.vol > 2 && clickBufsLoud ? clickBufsLoud : clickBufs;   // above 200%: longer-ringing clicks (about 1.6x the sound power)
   const s = ctx.createBufferSource(); s.buffer = set[kind] || set.norm;
   const g = ctx.createGain(); g.gain.value = S.vol * 2.7;            // volume slider goes up to 300% (2.7 = 1.5x louder than the first version)
@@ -1733,7 +1736,7 @@ $('calBtn').onclick = async () => {
   if (!(await ensureMic())) return;
   const msg = $('calMsg'); const bpm = 100, n = 10, spb = 60/bpm;
   const t0 = ctx.currentTime + 0.4; const clicks = [];
-  for (let i=0;i<n;i++){ const t = t0 + i*spb; clicks.push(t); playClick(t, i%4===0?'acc':'norm'); }
+  for (let i=0;i<n;i++){ const t = t0 + i*spb; clicks.push(t); playClick(t, i%4===0?'acc':'norm', true); }
   const rec = { frames:[], onsets:[] }; const proc = makeProcessor();
   msg.textContent = '측정 중… (약 6초)'; $('calBtn').disabled = true;
   const prevVol = S.vol; if (S.vol < 0.5) S.vol = 0.8;
