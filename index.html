@@ -1197,6 +1197,44 @@ body.score-wide .paper-head .wide-btn{background:#e7f8f0;border-color:#9fdcc0;co
   body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) .score-scroll{height:calc(100dvh - 186px)!important;max-height:none!important}
   body.score-wide.mt-open:not(.ns-mode):not(.pick-mode):not(.nomic) .mini-tuner.folded ~ .score-scroll{height:calc(100dvh - 168px)!important}
 }
+/* v54: tablet held upright (701–1199px wide) */
+@media (min-width:760px) and (max-width:1199px){
+  /* tuner screen: was a phone-sized column in the middle; now everything is drawn about 1.25x bigger and fills the width */
+  body.ns-mode .appbar,body.ns-mode .side{zoom:1.25}
+  body.ns-mode .appbar,body.ns-mode .side{max-width:min(640px,calc(80vw - 8px))!important}
+  body.ns-mode .dock{zoom:1.2}
+}
+@media (min-width:701px) and (max-width:1199px){
+  /* score screen: header + settings fold into one compact toolbar so the score starts near the top */
+  body:not(.ns-mode):not(.pick-mode):not(.nomic){padding-inline:0!important}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;row-gap:6px;padding:6px 8px 0}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .wrap > *{grid-column:1 / -1}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .wrap > .appbar{grid-column:1;grid-row:1;padding:0;gap:4px;flex-direction:column;align-self:center}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .wrap > .rail{grid-column:2;grid-row:1}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .appbar > :not(.brand):not(#hdSet){display:none!important}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .appbar .brand > div{display:none}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .appbar .brand svg{width:30px;height:30px}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .appbar #hdSet{width:40px;height:40px}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .rail{flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .rail > .group{flex-direction:row;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .rail > .group > .glabel{display:none}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .row{flex-wrap:nowrap;gap:5px;align-items:center}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) #scoreGroup,body:not(.ns-mode):not(.pick-mode):not(.nomic) #bpmRange{display:none!important}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic):not(.demo-open) #rangeGroup,body:not(.ns-mode):not(.pick-mode):not(.nomic):not(.demo-open) #partGroup{display:none!important}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) #bpm{width:64px;height:40px;font-size:21px}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) #metroGroup .inp{max-width:104px;padding-inline:8px}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) #metroGroup #vol{width:64px!important}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) #metroGroup{margin-left:auto}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .go{width:auto!important;flex:none}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) #tempoGroup{order:1} body:not(.ns-mode):not(.pick-mode):not(.nomic) #demoGroup{order:2} body:not(.ns-mode):not(.pick-mode):not(.nomic) #metroGroup{order:3} body:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .go{order:4;margin-left:0} body:not(.ns-mode):not(.pick-mode):not(.nomic) #settings{order:5}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .go #tunerBtn,body:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .go #playBtn,body:not(.ns-mode):not(.pick-mode):not(.nomic) #settings > summary{display:none!important}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .go #metroBtn{display:inline-flex!important;height:42px;font-weight:700}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .rail .go #metroBtn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .rail-more{display:inline-flex}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic):not(.demo-open) #demoGroup .row > :not(#demoBtn):not(.rail-more){display:none}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) .paper-head{padding:3px 10px;min-height:0}
+  body:not(.ns-mode):not(.pick-mode):not(.nomic) #noteHint{display:none}
+}
 </style></head><body class="booting">
 <div id="bootSplash" class="boot-splash" aria-hidden="true"><b>파인튠</b><i></i></div>
 <script>setTimeout(function(){document.body.classList.remove('booting')},10000)</script>
@@ -1765,7 +1803,8 @@ async function loadMusicXML(content, name){
 let zoomBase = 1;
 // wide tablet/PC with the score taking the whole width: draw it bigger instead of squeezing more bars into a line (100% = fits ~1000px)
 function fitZoom(){ const box = $('scoreScroll'); const w = box ? box.clientWidth : 0;
-  return window.innerWidth >= 1200 && document.body.classList.contains('score-wide') && w > 1050 ? Math.min(1.7, w / 1000) : 1; }
+  if (window.innerWidth >= 1200) return document.body.classList.contains('score-wide') && w > 1050 ? Math.min(1.7, w / 1000) : 1;
+  return window.innerWidth > 700 && w > 700 ? Math.min(1.4, w / 680) : 1; }   // tablet held upright: a little bigger too
 async function applyPart(i, first){
   const ins = osmd.Sheet.Instruments; partIdx = i;
   if (ins.length > 1) ins.forEach((x, k) => { x.Visible = viewAll || (k === i); });

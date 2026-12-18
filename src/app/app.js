@@ -233,7 +233,8 @@ async function loadMusicXML(content, name){
 let zoomBase = 1;
 // wide tablet/PC with the score taking the whole width: draw it bigger instead of squeezing more bars into a line (100% = fits ~1000px)
 function fitZoom(){ const box = $('scoreScroll'); const w = box ? box.clientWidth : 0;
-  return window.innerWidth >= 1200 && document.body.classList.contains('score-wide') && w > 1050 ? Math.min(1.7, w / 1000) : 1; }
+  if (window.innerWidth >= 1200) return document.body.classList.contains('score-wide') && w > 1050 ? Math.min(1.7, w / 1000) : 1;
+  return window.innerWidth > 700 && w > 700 ? Math.min(1.4, w / 680) : 1; }   // tablet held upright: a little bigger too
 async function applyPart(i, first){
   const ins = osmd.Sheet.Instruments; partIdx = i;
   if (ins.length > 1) ins.forEach((x, k) => { x.Visible = viewAll || (k === i); });
