@@ -12,19 +12,20 @@ const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>
 
 /* ---------------- settings ---------------- */
 const LS_SET = 'practice-coach-settings-v1', LS_HIST = 'practice-coach-history-v1';
-const S = { bpm:80, countIn:1, vol:1, a4:440, transpose:0, octFree:true, tolC:20, tolMs:60, gate:0.008, clickFilter:true, latency:0, freeMeter:'4/4', freeGrid:2, theme:'', toneVol:0.6, guide:false, toneInst:'piano', subdiv:1, refNote:69, clickSound:'wood', demoCountIn:0, nsAnalyze:false, glideFilter:true, stringMode:'auto', zoom:1 };
+const S = { bpm:80, countIn:1, vol:1, a4:440, transpose:0, octFree:true, tolC:20, tolMs:60, gate:0.008, clickFilter:true, latency:0, freeMeter:'4/4', freeGrid:2, theme:'', toneVol:0.6, guide:false, toneInst:'piano', subdiv:1, refNote:69, clickSound:'wood', accent:'acc', demoCountIn:0, nsAnalyze:false, glideFilter:true, stringMode:'auto', zoom:1 };
 try { Object.assign(S, JSON.parse(localStorage.getItem(LS_SET) || '{}')); } catch(e) {}
 const saveSettings = () => { try { localStorage.setItem(LS_SET, JSON.stringify(S)); } catch(e) {} };
 
 function bindSettings(){
-  const map = { a4:'a4', transpose:'transpose', tolC:'tolC', tolMs:'tolMs', gate:'gate', latency:'latency', countIn:'countIn', vol:'vol', freeMeter:'freeMeter', freeGrid:'freeGrid', theme:'theme' };
+  const map = { a4:'a4', transpose:'transpose', tolC:'tolC', tolMs:'tolMs', gate:'gate', latency:'latency', countIn:'countIn', vol:'vol', accent:'accent', freeMeter:'freeMeter', freeGrid:'freeGrid', theme:'theme' };
   for (const [id,key] of Object.entries(map)) {
     const el = $(id); el.value = S[key];
     // number boxes take effect while typing (phones may never fire "change" without a done key)
     if (el.type === 'number') el.addEventListener('input', () => { const v = parseFloat(el.value); if (isFinite(v) && v >= +el.min && v <= +el.max) { S[key] = v; saveSettings(); if (key==='a4') refRetune(); if (key==='tolC') drawGaugeTol(); if (key==='latency') updateLatChip(); } });
     el.addEventListener('change', () => {
       if (el.type === 'number') { const v = parseFloat(el.value); if (!isFinite(v)) el.value = S[key]; else el.value = Math.min(+el.max, Math.max(+el.min, v)); }
-      const v = el.value; S[key] = (key==='freeMeter'||key==='theme') ? v : parseFloat(v);
+      const v = el.value; S[key] = (key==='freeMeter'||key==='theme'||key==='accent') ? v : parseFloat(v);
+      if (key==='accent' && ctx && !session && !metro.on) { const t = ctx.currentTime + 0.05, b = 60/Math.max(60, S.bpm); for (let i = 0; i < 4; i++) playClick(t + i*b, i === 0 ? 'acc' : 'norm'); }   // let them hear it
       if (key==='a4') refRetune();
       if (key==='theme') applyTheme();
       if (key==='latency') updateLatChip();
@@ -56,7 +57,7 @@ function updateLatChip(){ $('latText').textContent = '지연 보정 ' + Math.rou
 
 /* ---------------- audio engine ---------------- */
 let ctx = null, analyser = null, micStream = null, buf = null, sr = 48000;
-let clickBufs = null, loopOn = false, master = null;
+let clickBufs = null, clickBufsLoud = null, loopOn = false, master = null;
 async function ensureAudio(){
   if (!ctx) { ctx = new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'}); sr = ctx.sampleRate; master = ctx.createGain(); const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -4; lim.knee.value = 4; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.2; master.connect(lim).connect(ctx.destination); makeClicks(); }
   if (ctx.state === 'suspended') await ctx.resume();
@@ -91,6 +92,13 @@ function makeClicks(){
     low:     () => ({ acc: S_.low(0.8, 660, 0.1), mid: S_.low(0.55, 523, 0.09), norm: S_.low(0.5, 440, 0.09), sub: S_.low(0.2, 392, 0.06) }),
   };
   clickBufs = sets[k]();
+  // "extra loud" set for the volume range above 200%: same sound, but the ring dies away more slowly so each click carries more sound
+  clickBufsLoud = {};
+  for (const [name, b0] of Object.entries(clickBufs)) {
+    const b1 = ctx.createBuffer(b0.numberOfChannels, b0.length, b0.sampleRate);
+    for (let ch = 0; ch < b0.numberOfChannels; ch++) { const s = b0.getChannelData(ch), d = b1.getChannelData(ch); for (let i = 0; i < s.length; i++) d[i] = s[i] * Math.min(6, Math.exp(40 * i / b0.sampleRate)); }
+    clickBufsLoud[name] = b1;
+  }
 }
 function setClickSound(k, preview){
   S.clickSound = k; saveSettings();
@@ -106,10 +114,13 @@ function getClickBus(){
   sat.curve = curve; sat.oversample = '2x';
   pre.connect(sat).connect(ctx.destination); clickBus = pre; return pre;
 }
-function playClick(t, kind){
+function playClick(t, kind, raw){
   if (S.vol <= 0) return;
-  const s = ctx.createBufferSource(); s.buffer = clickBufs[kind] || clickBufs.norm;
-  const g = ctx.createGain(); g.gain.value = S.vol * 2.7;            // volume slider goes up to 200% (2.7 = 1.5x louder than before)
+  // downbeat style (sound only; beat timing and analysis are unchanged): 'acc' = first beat louder, 'none' = all beats the same, 'mute' = first beat silent
+  if (!raw && (kind === 'acc' || kind === 'mid')) { if (S.accent === 'none') kind = 'norm'; else if (S.accent === 'mute' && kind === 'acc') return; }
+  const set = S.vol > 2 && clickBufsLoud ? clickBufsLoud : clickBufs;   // above 200%: longer-ringing clicks (about 1.6x the sound power)
+  const s = ctx.createBufferSource(); s.buffer = set[kind] || set.norm;
+  const g = ctx.createGain(); g.gain.value = S.vol * 2.7;            // volume slider goes up to 300% (2.7 = 1.5x louder than the first version)
   s.connect(g).connect(getClickBus()); s.start(Math.max(t, ctx.currentTime));
 }
 async function ensureMic(){
@@ -222,7 +233,8 @@ async function loadMusicXML(content, name){
 let zoomBase = 1;
 // wide tablet/PC with the score taking the whole width: draw it bigger instead of squeezing more bars into a line (100% = fits ~1000px)
 function fitZoom(){ const box = $('scoreScroll'); const w = box ? box.clientWidth : 0;
-  return window.innerWidth >= 1200 && document.body.classList.contains('score-wide') && w > 1050 ? Math.min(1.7, w / 1000) : 1; }
+  if (window.innerWidth >= 1200) return document.body.classList.contains('score-wide') && w > 1050 ? Math.min(1.7, w / 1000) : 1;
+  return window.innerWidth > 700 && w > 700 ? Math.min(1.4, w / 680) : 1; }   // tablet held upright: a little bigger too
 async function applyPart(i, first){
   const ins = osmd.Sheet.Instruments; partIdx = i;
   if (ins.length > 1) ins.forEach((x, k) => { x.Visible = viewAll || (k === i); });
@@ -1725,7 +1737,7 @@ $('calBtn').onclick = async () => {
   if (!(await ensureMic())) return;
   const msg = $('calMsg'); const bpm = 100, n = 10, spb = 60/bpm;
   const t0 = ctx.currentTime + 0.4; const clicks = [];
-  for (let i=0;i<n;i++){ const t = t0 + i*spb; clicks.push(t); playClick(t, i%4===0?'acc':'norm'); }
+  for (let i=0;i<n;i++){ const t = t0 + i*spb; clicks.push(t); playClick(t, i%4===0?'acc':'norm', true); }
   const rec = { frames:[], onsets:[] }; const proc = makeProcessor();
   msg.textContent = '측정 중… (약 6초)'; $('calBtn').disabled = true;
   const prevVol = S.vol; if (S.vol < 0.5) S.vol = 0.8;
