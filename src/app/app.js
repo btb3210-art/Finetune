@@ -664,6 +664,8 @@ function backMark(now){
   } catch(e) {}
 }
 window.addEventListener('popstate', () => {
+  if (trIgnore) { trIgnore = false; return; }
+  if (trPushed) { trPushed = false; closeTunerResult(true); return; }
   if (backIgnore) { backIgnore = false; return; }
   if (!backPushed) return;
   backPushed = false;
@@ -1071,10 +1073,58 @@ function setTuner(on){
 }
 async function toggleTuner(){
   if (session && !session.demo) { flash('연습 분석 중에는 튜너가 이미 켜져 있어요.'); return; }
-  if (tunerOnly) { setTuner(false); return; }
-  if (await ensureMic()) { setTuner(true); flash(session && session.metro ? '메트로놈과 튜너를 함께 쓰고 있어요.' : '튜너가 켜졌어요. 메트로놈도 같이 쓰려면 [메트로놈]을 누르세요.'); }
+  if (tunerOnly) { setTuner(false); showTunerResult(); return; }
+  if (await ensureMic()) { setTuner(true); tunerSess = tunerSnap(); flash(session && session.metro ? '메트로놈과 튜너를 함께 쓰고 있어요.' : '튜너가 켜졌어요. 메트로놈도 같이 쓰려면 [메트로놈]을 누르세요.'); }
 }
 $('tunerBtn').onclick = toggleTuner;
+/* tuner-only result: when the plain tuner is turned off, sum up what was played while it was on */
+let tunerSess = null, trPushed = false, trIgnore = false;
+function tunerSnap(){
+  const L = tunerLog && tunerLog.liveSeg;
+  return { t0: performance.now(), judged: L ? L.judged : 0, inTol: L ? L.inTol : 0, by: new Map(L && L.byNote ? [...L.byNote].map(([k, v]) => [k, { ...v }]) : []) };
+}
+function fmtDur(sec){ sec = Math.max(0, Math.round(sec)); const m = Math.floor(sec / 60), r = sec % 60; return m ? `${m}분${r ? ' ' + r + '초' : ''}` : `${r}초`; }
+function showTunerResult(){
+  const snap = tunerSess; tunerSess = null; if (!snap) return;
+  const L = tunerLog && tunerLog.liveSeg, secs = (performance.now() - snap.t0) / 1000;
+  const judged = L ? L.judged - snap.judged : 0, inTol = L ? L.inTol - snap.inTol : 0;
+  if (judged < 3) { if (secs > 5) flash('튜너 결과는 음이 3개 이상 감지되면 보여 줘요. 악기를 휴대폰 가까이에서 길게 불어 보세요.'); return; }
+  const rows = [];
+  for (const [k, v] of (L.byNote || new Map())) {
+    const p = snap.by.get(k) || { n: 0, sum: 0, ok: 0 };
+    const n = v.n - p.n; if (n > 0) rows.push({ k, n, avg: (v.sum - p.sum) / n, pct: Math.round(100 * (v.ok - p.ok) / n) });
+  }
+  const acc = Math.round(100 * inTol / judged);
+  const tot = rows.reduce((a, r) => a + r.n, 0), avg = tot ? rows.reduce((a, r) => a + r.avg * r.n, 0) / tot : 0;
+  const col = acc >= 85 ? 'var(--good)' : acc >= 65 ? 'var(--warn)' : 'var(--bad)';
+  const word = acc >= 90 ? '아주 좋아요' : acc >= 75 ? '좋아요' : acc >= 55 ? '조금 더 연습해요' : '천천히 다시 해 봐요';
+  const trend = Math.abs(avg) <= exactC() ? '대체로 가운데에 잘 맞아요' : avg > 0 ? `전체적으로 조금 높아요 (평균 ${fmtSigned(Math.round(avg))}c)` : `전체적으로 조금 낮아요 (평균 ${fmtSigned(Math.round(avg))}c)`;
+  const nm = (r) => { const w = r.k - S.transpose; return `${midiName(w)} <small>${SOLFA[((w%12)+12)%12]}</small>`; };
+  const weak = rows.filter(r => r.n >= 2 && (r.pct < 80 || Math.abs(r.avg) > S.tolC / 2)).sort((a, b) => a.pct - b.pct || Math.abs(b.avg) - Math.abs(a.avg)).slice(0, 3);
+  const good = rows.filter(r => r.n >= 2 && r.pct >= 90 && !weak.includes(r)).sort((a, b) => b.n - a.n).slice(0, 4);
+  const C = 2 * Math.PI * 52;
+  let ov = $('tunerResult');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'tunerResult'; ov.className = 'tr-overlay'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', '튜너 연습 결과'); document.body.appendChild(ov);
+    ov.addEventListener('click', (ev) => { if (ev.target === ov || ev.target.closest('[data-tr-close]')) closeTunerResult(); else if (ev.target.closest('[data-tr-clear]')) { $('ncReset').click(); closeTunerResult(); } }); }
+  ov.innerHTML = `<div class="tr-card">
+    <div class="tr-top"><b>튜너 연습 결과</b><small>연습 시간 ${fmtDur(secs)} · 감지한 음 ${judged}개</small></div>
+    <div class="tr-hero"><div class="rh-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="rh-bg"/><circle cx="60" cy="60" r="52" class="rh-fg" style="stroke:${col};stroke-dasharray:${(C * acc / 100).toFixed(1)} ${C.toFixed(1)}"/></svg>
+      <div class="rh-num"><b class="num">${acc}<small>%</small></b><span>음정 정확도</span></div></div>
+      <div><div class="rh-word">${word}</div><div class="tr-line">±${S.tolC}c 안에 든 음 <b>${inTol}/${judged}</b></div><div class="tr-line" style="color:${pitchCol(avg)}">${trend}</div></div></div>
+    ${weak.length ? `<div class="tr-sec"><b>더 연습할 음</b>${weak.map(r => `<span class="tr-chip" style="--c:${pitchCol(r.avg)}">${nm(r)} ${fmtSigned(Math.round(r.avg))}c · ${r.pct}%${Math.abs(r.avg) > S.tolC ? (r.avg > 0 ? ' 높음' : ' 낮음') : Math.abs(r.avg) > exactC() ? (r.avg > 0 ? ' 조금 높음' : ' 조금 낮음') : ''}</span>`).join('')}</div>` : ''}
+    ${good.length ? `<div class="tr-sec"><b>잘 맞은 음</b>${good.map(r => `<span class="tr-chip" style="--c:var(--good)">${nm(r)} ${r.pct}%</span>`).join('')}</div>` : ''}
+    <p class="tr-note">음마다 자세한 결과는 튜너 화면 아래 <b>음별 정확도</b>에 계속 쌓여 있어요.</p>
+    <div class="tr-btns"><button type="button" class="btn ghost" data-tr-clear>기록 지우기</button><button type="button" class="btn primary" data-tr-close>닫기</button></div></div>`;
+  ov.hidden = false;
+  try { history.pushState({ ft: 'tr' }, ''); trPushed = true; } catch(e) {}
+  const b = ov.querySelector('[data-tr-close]'); if (b) b.focus();
+}
+function closeTunerResult(fromBack){
+  const ov = $('tunerResult'); if (!ov || ov.hidden) return; ov.hidden = true;
+  if (trPushed && !fromBack) { trPushed = false; trIgnore = true; try { history.back(); } catch(e) { trIgnore = false; } }
+  trPushed = false;
+}
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeTunerResult(); });
 $('metroBtn').onclick = () => toggleMetro();
 
 /* during example playback the tuner card shows the note being played */
@@ -1961,7 +2011,7 @@ function initDock(){
   const relocate = () => { const body = $('ncBody'); const fresh = ['nsLive','nsNotes'].map(id => [...document.querySelectorAll('#' + id)]);
     fresh.forEach(list => { const outside = list.find(el => !body.contains(el)); if (outside) { list.filter(el => body.contains(el)).forEach(el => el.remove()); body.appendChild(outside); } }); };
   new MutationObserver(relocate).observe($('pdfView'), { childList: true }); relocate();
-  $('ncReset').onclick = () => { tunerLog = null; renderLiveNotes(null); setLiveNs('0', '–', '–'); }; card.parentElement.querySelector(':scope > .card:nth-child(3)').classList.add('stat-card'); padCard.appendChild($('tTarget')); padCard.appendChild($('tPad'));
+  $('ncReset').onclick = () => { tunerLog = null; if (tunerSess) tunerSess = { t0: tunerSess.t0, judged: 0, inTol: 0, by: new Map() }; renderLiveNotes(null); setLiveNs('0', '–', '–'); }; card.parentElement.querySelector(':scope > .card:nth-child(3)').classList.add('stat-card'); padCard.appendChild($('tTarget')); padCard.appendChild($('tPad'));
   const hist = new Array(160).fill(null); let lastPush = 0;
   const cv = $('waveCv'), g2 = cv.getContext('2d');
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#34d399';
