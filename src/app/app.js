@@ -8,7 +8,7 @@ const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 const median = (a) => { if(!a.length) return NaN; const s=[...a].sort((x,y)=>x-y); const h=s.length>>1; return s.length%2?s[h]:(s[h-1]+s[h])/2; };
 const mean = (a) => a.length ? a.reduce((x,y)=>x+y,0)/a.length : NaN;
 const fmtSigned = (v, d=0) => (v>0?'+':v<0?'−':'±') + Math.abs(v).toFixed(d);
-const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------------- settings ---------------- */
 const LS_SET = 'practice-coach-settings-v1', LS_HIST = 'practice-coach-history-v1';
@@ -590,7 +590,7 @@ function rememberSongSoon(){
 function songCard(r, withDelete){
   const d = r.lastAt ? new Date(r.lastAt) : null; const st = r.settings || {};
   return `<div class="song ${r.id === curSongId ? 'cur' : ''}" data-song="${esc(r.id)}">
-    <span class="kind k-${r.kind}">${KIND_KO[r.kind] || ''}</span>
+    <span class="kind k-${esc(r.kind)}">${KIND_KO[r.kind] || ''}</span>
     <span class="smeta"><b>${esc(r.title)}</b><small>${d ? d.toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' }) + ' 연습' : ''}${st.bpm ? ` · ♩=${st.bpm}` : ''}${r.count ? ` · ${r.count}회` : ''}</small></span>
     <button class="btn sm" data-open-song="${esc(r.id)}">열기</button>${withDelete ? `<button class="btn sm danger" data-del-song="${esc(r.id)}">삭제</button>` : ''}</div>`;
 }
@@ -629,6 +629,7 @@ document.addEventListener('click', async (ev) => {
   const bi = ev.target.closest('[data-open-bi]'); if (bi) { noteDrawer(bi); openBuiltin(bi.dataset.openBi); return; }
   const bt = ev.target.closest('[data-bi-inst]'); if (bt) { builtinInst = bt.dataset.biInst; renderSongs(); return; }
   const sb = ev.target.closest('[data-shelf-bi]'); if (sb) { openDrawer('builtin', sb.dataset.shelfBi); return; }
+  if (ev.target.closest('[data-shelf-all]')) { $('songsBtn').click(); return; }
   const d = ev.target.closest('[data-del-song]');
   if (d) { if (d.dataset.armed !== '1') { d.dataset.armed = '1'; d.textContent = '한 번 더'; setTimeout(() => { d.dataset.armed = ''; d.textContent = '삭제'; }, 3000); return; }
     const r = songs.find(x => x.id === d.dataset.delSong); if (r) { try { await songStore.remove(r); } catch(e) {} if (curSongId === r.id) curSongId = null; refreshSongs(); } }
@@ -693,7 +694,7 @@ function showPicker(){
     <div class="pick-btns"><label class="btn" for="fileIn">악보 파일 열기</label><button class="btn" type="button" id="pickSample">샘플 악보</button></div>
     <div class="ns-shelf">
       <div class="ns-bi"><b>기본 연습곡</b>${Object.entries(BI_INST).map(([k, l]) => `<button class="btn sm" type="button" data-shelf-bi="${k}">${l} ${builtins().filter(p => p.inst === k).length}곡</button>`).join('')}<span class="msg">롱톤 · 립 슬러 · 리듬 · 활 쓰기 · 줄 넘기기 · 스케일 · 음정 · 쉬운 곡 · 캐럴 · 클래식 · 오케스트라 주제</span></div>
-      <div class="ns-sh"><b>내 곡에서 꺼내 연습하기</b><span style="flex:1"></span><label class="btn sm" for="fileIn">+ 곡 추가</label><button class="btn sm" type="button" onclick="document.getElementById('songsBtn').click()">모두 보기</button></div>
+      <div class="ns-sh"><b>내 곡에서 꺼내 연습하기</b><span style="flex:1"></span><label class="btn sm" for="fileIn">+ 곡 추가</label><button class="btn sm" type="button" data-shelf-all="1">모두 보기</button></div>
       <div class="shelf" id="shelfList"></div>
     </div>
   </div>`;

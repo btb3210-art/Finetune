@@ -94,6 +94,11 @@
 - 저장소에 개인정보·학생 이름·비밀번호·서명키를 올리지 않는다
 - 튜너 의미 색(맞음 초록, 높음 주황, 낮음 파랑)은 바꾸지 않는다
 - pdf.js는 `isEvalSupported:false` 유지 (보안 취약점 CVE-2024-4367 대응)
+- **보안 설정(v55, 12월 18일)** — 지울 때 주의:
+  - 글꼴은 `src/fonts/`(Inter·Noto Sans KR, OFL 라이선스)를 build.py 가 index.html 안에 넣는다. 구글 글꼴 서버에 연결하지 않음 → 개인정보처리방침 5항도 그렇게 고침. 새 글자가 많이 필요하면 src/fonts/README.md 대로 다시 만든다.
+  - build.py 가 웹앱(index.html)에 보안 정책(CSP) meta 를 넣는다. 스크립트는 빌드 때 계산한 해시만 실행되고, 외부 연결은 막힌다. **HTML 안에 `onclick=` 같은 인라인 이벤트를 쓰면 작동하지 않으니** addEventListener 로 단다. 외부 사이트에 연결하는 기능을 새로 넣으면 build.py 의 CSP(connect-src 등)에 그 주소를 추가해야 한다.
+  - 화면에 사용자 글(곡 제목·파일 이름·파트 이름)을 innerHTML 로 넣을 때는 반드시 `esc()` 로 감싼다.
+  - 계정 보안은 사용자가 직접: GitHub·구글 계정 2단계 인증, 서명키 두 군데 보관.
 - 예시 연주 악기 소리: tonejs-instruments 샘플 (CC-BY 3.0) — 출처 표시 유지
 - 기본 연습곡은 직접 만든 곡 + 저작권이 끝난 곡만 넣는다
 
