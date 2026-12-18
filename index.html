@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fAsBUftg6hMJPkb03crTO94NlrI2olc4khG0ZYWkbg8=' 'sha256-ZY7URFVNQ+xmv7VMctaDPTaeX5OjosBglRh80JpAEDQ=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-loQIYoa5Y2M7oVgyNFzlvI6yBpjV0wpvj9kJoLOS2wU=' 'sha256-o4vRl0F+sxI8T9KrAoMV8fm+BAe/d87kRsOLtzARGY4='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fAsBUftg6hMJPkb03crTO94NlrI2olc4khG0ZYWkbg8=' 'sha256-ZY7URFVNQ+xmv7VMctaDPTaeX5OjosBglRh80JpAEDQ=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-dWVsq3XWnpCL/altFet7VAiC0pXwiNVwM5yrKT1Rkis=' 'sha256-o4vRl0F+sxI8T9KrAoMV8fm+BAe/d87kRsOLtzARGY4='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>파인튠</title>
@@ -1639,7 +1639,7 @@ function bindSettings(){
   setBpm(S.bpm);
   $('bpm').addEventListener('change', () => setBpm(parseFloat($('bpm').value)));
   $('bpmRange').addEventListener('input', () => setBpm(parseFloat($('bpmRange').value)));
-  $('bpmDown').onclick = () => setBpm(S.bpm-2); $('bpmUp').onclick = () => setBpm(S.bpm+2);
+  $('bpmDown').onclick = () => setBpm(S.bpm-1); $('bpmUp').onclick = () => setBpm(S.bpm+1);
   applyTheme(); updateLatChip();
 }
 function setBpm(v){ setTimeout(rememberSongSoon, 0); setTimeout(metroRestartIfOn, 0); setTimeout(updateNoScoreInfo, 0); if(!isFinite(v)) v=80; S.bpm = clamp(Math.round(v),20,300); $('bpm').value=S.bpm; $('bpmRange').value=clamp(S.bpm,30,240); saveSettings(); }

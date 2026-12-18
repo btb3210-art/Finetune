@@ -48,7 +48,7 @@ function bindSettings(){
   setBpm(S.bpm);
   $('bpm').addEventListener('change', () => setBpm(parseFloat($('bpm').value)));
   $('bpmRange').addEventListener('input', () => setBpm(parseFloat($('bpmRange').value)));
-  $('bpmDown').onclick = () => setBpm(S.bpm-2); $('bpmUp').onclick = () => setBpm(S.bpm+2);
+  $('bpmDown').onclick = () => setBpm(S.bpm-1); $('bpmUp').onclick = () => setBpm(S.bpm+1);
   applyTheme(); updateLatChip();
 }
 function setBpm(v){ setTimeout(rememberSongSoon, 0); setTimeout(metroRestartIfOn, 0); setTimeout(updateNoScoreInfo, 0); if(!isFinite(v)) v=80; S.bpm = clamp(Math.round(v),20,300); $('bpm').value=S.bpm; $('bpmRange').value=clamp(S.bpm,30,240); saveSettings(); }
