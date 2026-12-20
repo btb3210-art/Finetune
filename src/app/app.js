@@ -48,6 +48,9 @@ function bindSettings(){
   setBpm(S.bpm);
   $('bpm').addEventListener('change', () => setBpm(parseFloat($('bpm').value)));
   $('bpmRange').addEventListener('input', () => setBpm(parseFloat($('bpmRange').value)));
+  { const GH = { 1: '1·2·3·4박 자리에서 시작한 음만 맞게 쳐요. 온음표·2분음표·4분음표 연습에 알맞아요.', 2: "박과 박 사이 '앤' 자리(8분음표)까지 맞게 쳐요. 8분음표가 섞인 연습에 알맞아요.", 3: '한 박을 셋으로 나눈 자리(셋잇단음표)까지 맞게 쳐요. 셋잇단 연습에 알맞아요.', 4: '한 박을 넷으로 나눈 자리(16분음표)까지 맞게 쳐요. 빠르고 잘게 나뉜 리듬 연습에 알맞아요.' };
+    const gridHelp = () => { const t = GH[$('freeGrid').value] || GH[2]; $('gridHelp').innerHTML = `<b>박자 채점 기준</b> — ${t} 연습하는 가장 짧은 음표에 맞추세요. 메트로놈 소리는 바뀌지 않아요.`; $('freeGrid').title = '박자 채점 기준: ' + t; };
+    $('freeGrid').addEventListener('change', gridHelp); gridHelp(); setTimeout(gridHelp, 0); }
   $('bpmDown').onclick = () => setBpm(S.bpm-1); $('bpmUp').onclick = () => setBpm(S.bpm+1);
   applyTheme(); updateLatChip();
 }
