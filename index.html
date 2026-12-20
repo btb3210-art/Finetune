@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fAsBUftg6hMJPkb03crTO94NlrI2olc4khG0ZYWkbg8=' 'sha256-ZY7URFVNQ+xmv7VMctaDPTaeX5OjosBglRh80JpAEDQ=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-dWVsq3XWnpCL/altFet7VAiC0pXwiNVwM5yrKT1Rkis=' 'sha256-o4vRl0F+sxI8T9KrAoMV8fm+BAe/d87kRsOLtzARGY4='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fAsBUftg6hMJPkb03crTO94NlrI2olc4khG0ZYWkbg8=' 'sha256-ZY7URFVNQ+xmv7VMctaDPTaeX5OjosBglRh80JpAEDQ=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-4xpaJcs1qLNl6IM8y1YzmZa1rnm2+JlSlK4VlOfc88s=' 'sha256-o4vRl0F+sxI8T9KrAoMV8fm+BAe/d87kRsOLtzARGY4='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>파인튠</title>
@@ -1256,6 +1256,11 @@ body.score-wide .paper-head .wide-btn{background:#e7f8f0;border-color:#9fdcc0;co
 .tr-note{font-size:12.5px;color:var(--ink-3);margin:14px 0 0}
 .tr-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 @media (max-width:360px){.tr-hero{grid-template-columns:1fr;justify-items:center;text-align:center}}
+
+/* explanation under the rhythm-grading box (tuner screen metronome panel) */
+.grid-help{display:none;margin:6px 2px 0;font-size:12.5px;line-height:1.5;color:var(--ink-3)}
+.grid-help b{color:var(--ink-2);font-weight:700}
+body.ns-mode .ns-ctl .grid-help{display:block}
 </style></head><body class="booting">
 <div id="bootSplash" class="boot-splash" aria-hidden="true"><b>파인튠</b><i></i></div>
 <script>setTimeout(function(){document.body.classList.remove('booting')},10000)</script>
@@ -1314,9 +1319,10 @@ body.score-wide .paper-head .wide-btn{background:#e7f8f0;border-color:#9fdcc0;co
           <option value="6/8">6/8</option><option value="2/2">2/2</option>
         </select>
         <select class="inp" id="freeGrid" title="박자 정확도를 잴 가장 작은 단위">
-          <option value="1">박 단위</option><option value="2" selected>8분음표</option><option value="3">셋잇단</option><option value="4">16분음표</option>
+          <option value="1">채점: 박 단위</option><option value="2" selected>채점: 8분음표까지</option><option value="3">채점: 셋잇단까지</option><option value="4">채점: 16분음표까지</option>
         </select>
       </div>
+      <p class="grid-help" id="gridHelp"></p>
     </div>
     <div class="group" id="tempoGroup">
       <span class="glabel">템포 (♩=)</span>
@@ -1639,6 +1645,9 @@ function bindSettings(){
   setBpm(S.bpm);
   $('bpm').addEventListener('change', () => setBpm(parseFloat($('bpm').value)));
   $('bpmRange').addEventListener('input', () => setBpm(parseFloat($('bpmRange').value)));
+  { const GH = { 1: '1·2·3·4박 자리에서 시작한 음만 맞게 쳐요. 온음표·2분음표·4분음표 연습에 알맞아요.', 2: "박과 박 사이 '앤' 자리(8분음표)까지 맞게 쳐요. 8분음표가 섞인 연습에 알맞아요.", 3: '한 박을 셋으로 나눈 자리(셋잇단음표)까지 맞게 쳐요. 셋잇단 연습에 알맞아요.', 4: '한 박을 넷으로 나눈 자리(16분음표)까지 맞게 쳐요. 빠르고 잘게 나뉜 리듬 연습에 알맞아요.' };
+    const gridHelp = () => { const t = GH[$('freeGrid').value] || GH[2]; $('gridHelp').innerHTML = `<b>박자 채점 기준</b> — ${t} 연습하는 가장 짧은 음표에 맞추세요. 메트로놈 소리는 바뀌지 않아요.`; $('freeGrid').title = '박자 채점 기준: ' + t; };
+    $('freeGrid').addEventListener('change', gridHelp); gridHelp(); setTimeout(gridHelp, 0); }
   $('bpmDown').onclick = () => setBpm(S.bpm-1); $('bpmUp').onclick = () => setBpm(S.bpm+1);
   applyTheme(); updateLatChip();
 }

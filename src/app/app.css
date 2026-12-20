@@ -1241,3 +1241,8 @@ body.score-wide .paper-head .wide-btn{background:#e7f8f0;border-color:#9fdcc0;co
 .tr-note{font-size:12.5px;color:var(--ink-3);margin:14px 0 0}
 .tr-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
 @media (max-width:360px){.tr-hero{grid-template-columns:1fr;justify-items:center;text-align:center}}
+
+/* explanation under the rhythm-grading box (tuner screen metronome panel) */
+.grid-help{display:none;margin:6px 2px 0;font-size:12.5px;line-height:1.5;color:var(--ink-3)}
+.grid-help b{color:var(--ink-2);font-weight:700}
+body.ns-mode .ns-ctl .grid-help{display:block}
