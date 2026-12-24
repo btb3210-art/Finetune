@@ -1,0 +1,101 @@
+# Korean template || English template. {0} {1} … stand for numbers or names (names are translated too).
+지연 보정 {0}ms || Latency {0}ms
+— {0} 연습하는 가장 짧은 음표에 맞추세요. 메트로놈 소리는 바뀌지 않아요. || — {0} Match it to the shortest note you're practicing. The metronome sound doesn't change.
+박자 채점 기준: {0} || Rhythm grading: {0}
+{0}. 파트 {1} || {0}. Part {1}
+파트 {0} || Part {0}
+이 악보에는 파트가 {0}개 있어요. 위쪽 [파트]에서 연주할 파트를 고르세요. 지금은 '{1}' 파트예요. || This score has {0} parts. Choose the part to play under [Part]. Now playing: '{1}'.
+{0} 반음 (악보 정보) || {0} semitones (from score)
+'{0}' 파트로 바꿨어요. 예시 악기도 '{1}'(으)로 맞췄어요. || Switched to the '{0}' part. Example instrument set to '{1}'.
+끝 {0} || End {0}
+{0}마디 · 음표 {1}개 · {2} || {0} bars · {1} notes · {2}
+못갖춘마디 · {0} || Pickup · {0}
+PDF {0}쪽 || PDF · {0} pages
+{0}분 {1}초 || {0} min {1} s
+{0}분 || {0} min
+{0}초 || {0} s
+{0} ({1}옥타브) || {0} (octave {1})
+({0}) 울리는 중 || ({0}) playing
+{0} 또는 {1} || {0} or {1}
+'{0}'을(를) 내 곡에 넣었어요. 다음부터는 [내 곡]에서 바로 꺼낼 수 있어요. || Added '{0}' to My scores. Next time, open it straight from [My scores].
+'{0}' 여는 중… || Opening '{0}'…
+'{0}'을(를) 열었어요. {1} || Opened '{0}'. {1}
+'{0}'을(를) 열었어요. || Opened '{0}'.
+{0} 연습 || practiced {0}
+{0}회 || {0}×
+{0} {1}곡 || {0} ({1})
+전체 스코어를 보여 줘요. 커서·분석·예시는 '{0}' 파트 기준이에요. || Showing the full score. Cursor, analysis and examples follow the '{0}' part.
+입력 {0} dB || Input {0} dB
+({0}) || ({0})
+세 번 누르면 {0}마디부터 예시 듣기 · 재생 중 한 번 누르면 정지 || Triple-tap to hear from bar {0} · Tap once during playback to stop
+{0}마디부터 예시를 들려줘요. 연습 구간도 {1}마디부터로 바뀌었어요. || Playing the example from bar {0}. The practice range now starts at bar {1}.
+전체적으로 조금 높아요 (평균 {0}c) || A little sharp overall (avg {0}c)
+전체적으로 조금 낮아요 (평균 {0}c) || A little flat overall (avg {0}c)
+연습 시간 {0} · 감지한 음 {1}개 || Time {0} · {1} notes detected
+±{0}c 안에 든 음 {1}/{2} || Within ±{0}c: {1}/{2}
+±{0}c 안에 든 음 || Notes within ±{0}c:
+{0} 조금 높음 || {0} slightly sharp
+{0} 조금 낮음 || {0} slightly flat
+{0} 높음 || {0} sharp
+{0} 낮음 || {0} flat
+메트로놈 {0}마디째 || Metronome · bar {0}
+{0}마디째 || Bar {0}
+연습 중 {0} || Practicing {0}
+{0}–{1}마디 || Bars {0}–{1}
+{0}~{1}마디 || bars {0}–{1}
+{0}마디 {1} || Bar {0} {1}
+{0}마디 || Bar {0}
+처음 {0}c || first {0}c
+±{0}ms 안에 시작 {1}/{2} || Started within ±{0}ms: {1}/{2}
+처음 짚은 자리가 ±{0}c 안 {1}/{2} || First landing within ±{0}c: {1}/{2}
+끌어서 들어간 음 {0}개 || Slid-in notes: {0}
+{0}개 음 · 중심음으로 판정 || {0} notes · judged by center
+{0}개 || {0} notes
+평균 {0}c || avg {0}c
+흔들림 ±{0}c || wobble ±{0}c
+첫 착지 평균 {0}c || first landing avg {0}c
+음 찾기 {0}ms || find {0}ms
+서두름 {0} || Rush {0}
+끌림 {0} || Drag {0}
+평균 오차 {0}ms || avg error {0}ms
+허용 범위 안 {0}/{1} || in tolerance {0}/{1}
+경향 {0}ms (−는 빨리, +는 늦게) || tendency {0}ms (− = early, + = late)
+{0}점 || {0} pts
+음 {0}개 || {0} notes
+정확 {0} || Correct {0}
+주의 {0} || Warning {0}
+틀림/놓침 {0} || Wrong/missed {0}
+음정 {0}%, 박자 {1}%. 템포를 {2}까지 올려 다시 해 보세요. || Pitch {0}%, rhythm {1}%. Try again with the tempo raised to {2}.
+{0} — 이 음들을 튜너를 보며 길게 소리 내 중심을 다시 잡아 보세요. || {0} — play these notes long while watching the tuner to find the center again.
+높음 {0} || sharp {0}
+낮음 {0} || flat {0}
+은(는) 한 음 안에서 중심음이 움직여요 (±{0}c). 활 속도와 압력을 고르게 유지해 보세요. || : the center drifts within the note (±{0}c). Keep bow speed and pressure even.
+은(는) 한 음 안에서 흔들림이 커요 (±{0}c). 비브라토를 뺀 롱톤으로 확인해 보세요. || : the pitch wobbles a lot within the note (±{0}c). Check with long tones without vibrato.
+{0} — 귀로 고치기 전에 처음 짚는 자리가 어긋나 있어요. 이 음만 천천히 짚었다 떼기를 반복하며 손가락 자리를 익혀 보세요. || {0} — your first finger placement is off before you fix it by ear. Slowly place and lift your finger on just this note to learn the spot.
+처음 {0}c → 최종 {1} || first {0}c → final {1}
+{0} — 제자리를 찾는 데 시간이 걸려요. 앞 음에서 이 음으로 넘어가는 손가락 이동만 따로 연습해 보세요. || {0} — it takes time to find the note. Practice just the finger move from the previous note to this one.
+최종 음정은 맞췄지만, 처음 짚은 자리가 범위를 벗어난 음이 {0}개예요 (짚은 뒤 귀로 고친 음 {1}개). 표의 '첫 착지' 열에서 어느 음인지 확인하고, 그 음만 천천히 짚었다 떼기를 반복해 보세요. || The final pitch was right, but {0} notes first landed outside the range ({1} fixed by ear). Find them in the table's 'First landing' column and slowly place and lift on just those notes.
+{0}개 음을 아래·위에서 끌어 올리거나 내리며 들어갔어요. 손가락을 미리 자리에 두고, 활과 동시에 정확히 내려놓아 보세요. (악보에 글리산도 표시가 있는 음은 빼고 셉니다) || {0} notes slid in from below or above. Have the finger ready and put it down exactly together with the bow. (Notes marked glissando aren't counted.)
+{0}개. {1} (악보 음 → 연주한 음) || {0}. {1} (written → played)
+{0} ({1}회) || {0} ({1}×)
+에서 평균 {0}ms 어긋남{1}. 이 리듬만 템포 {2}로 낮춰 반복해 보세요. || : off by {0}ms on average{1}. Repeat just this rhythm at tempo {2}.
+{0}의 정확도가 가장 낮아요. 연습 구간을 || {0} have the lowest accuracy. Narrow the practice range to
+{0}개 음에서 소리가 감지되지 않았어요. 쉬었거나 소리가 작았을 수 있어요. || No sound was detected on {0} notes. You may have rested or played too softly.
+{0} (글리산도) || {0} (gliss.)
+틀린 음: {0} 연주 || Wrong note: played {0}
+음정 {0} || Pitch {0}
+박자 {0} || Rhythm {0}
+타이밍 {0} || Timing {0}
+{0} (범위 안) || {0} (in range)
+{0} (높음) || {0} (sharp)
+{0} (낮음) || {0} (flat)
+{0} (빠름) || {0} (early)
+{0} (늦음) || {0} (late)
+첫 착지 {0}c → 최종 {1}c || First landing {0}c → final {1}c
+비브라토 ±{0}c || Vibrato ±{0}c
+{0} ({1}마디) || {0} (bars {1})
+최근 {0}회 || Last {0}
+보정 완료: {0}ms ({1}회 측정) || Calibrated: {0}ms ({1} measurements)
+메트로놈 리듬: {0} (눌러서 바꾸기) || Metronome rhythm: {0} (tap to change)
+감지 {0}음 · 정확 {1} || {0} notes · {1} in tune
+{0} ({1} cents) || {0} ({1} cents)

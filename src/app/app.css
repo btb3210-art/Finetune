@@ -1246,3 +1246,9 @@ body.score-wide .paper-head .wide-btn{background:#e7f8f0;border-color:#9fdcc0;co
 .grid-help{display:none;margin:6px 2px 0;font-size:12.5px;line-height:1.5;color:var(--ink-3)}
 .grid-help b{color:var(--ink-2);font-weight:700}
 body.ns-mode .ns-ctl .grid-help{display:block}
+/* English labels for the compact wide-mode header (Korean labels above stay the default) */
+@media (min-width:1200px){
+  html[lang=en] body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #rangeGroup .glabel::before{content:"Bars"}
+  html[lang=en] body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #tempoGroup .glabel::before{content:"Tempo ♩"}
+  html[lang=en] body.score-wide:not(.ns-mode):not(.pick-mode):not(.nomic) #metroGroup::before{content:"Metronome"}
+}

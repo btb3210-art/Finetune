@@ -1,0 +1,542 @@
+# Korean || English  — exact phrases (whole text pieces on screen). "text@context" = only inside that id/class.
+파인튠 || Finetune
+연주를 듣고 음정·박자를 짚어 주는 연습 앱 || Practice coach that listens to your pitch and rhythm
+마이크 꺼짐 || Mic off
+마이크 켜짐 || Mic on
+마이크 사용 불가 || Mic unavailable
+개인 연습 || Free practice
+튜너·박자기 || Tuner · Metronome
+악보 연습 || Score practice
+메트로놈 리듬 || Metronome rhythm
+한 박을 이렇게 쪼개서 울려요 || Each beat is subdivided like this
+악보 || Score
+내 곡 || My scores
+악보 열기 || Open score
+샘플 악보 || Sample score
+파트 || Part
+고른 파트만 || Selected part only
+전체 스코어 || Full score
+연습 구간 (마디) || Practice range (bars)
+박자 · 분석 격자 || Meter · grading grid
+채점: 박 단위 || Grade: beats
+채점: 8분음표까지 || Grade: to 8ths
+채점: 셋잇단까지 || Grade: to triplets
+채점: 16분음표까지 || Grade: to 16ths
+템포 (♩=) || Tempo (♩=)
+메트로놈 || Metronome
+예비박 없음 || No count-in
+예비 1마디 || 1-bar count-in
+예비 2마디 || 2-bar count-in
+첫 박 강하게 || Accent beat 1
+강세 없이 || No accent
+첫 박 빼기 || Skip beat 1
+예시 연주 || Example playback
+▶ 예시 듣기 || ▶ Listen
+예비박 없이 || No count-in
+예비박 1마디 || 1-bar count-in
+예비박 2마디 || 2-bar count-in
+연습 중 가이드 음 || Guide tone while practicing
+더보기 ▾ || More ▾
+접기 ▴ || Less ▴
+구간·메트로놈·설정 ▾ || Range · metronome · settings ▾
+설정 접기 ▴ || Hide settings ▴
+설정 || Settings
+완료 || Done
+기준음 A4 (Hz) || Reference A4 (Hz)
+악기 조성 || Instrument transposition
+C (콘서트 음) || C (concert pitch)
+B♭ (클라리넷·트럼펫) || B♭ (clarinet · trumpet)
+B♭ 테너 색소폰 || B♭ tenor sax
+E♭ 알토 색소폰 || E♭ alto sax
+E♭ 바리톤 색소폰 || E♭ baritone sax
+F (호른) || F (horn)
+A (A 클라리넷) || A (A clarinet)
+E♭ (E♭ 클라리넷) || E♭ (E♭ clarinet)
+옥타브 위 (피콜로) || Octave up (piccolo)
+옥타브 아래 (콘트라베이스·기타) || Octave down (double bass · guitar)
+악보에 적힌 음 기준으로 비교하려면 실제 울리는 음과의 차이를 고르세요. MusicXML에 이조 정보가 있으면 자동으로 맞춥니다. || To compare against the written notes, choose how far your instrument sounds from them. If the MusicXML has transposition info, it's set automatically.
+옥타브 차이 무시 || Ignore octave differences
+음정 허용 범위 (±cent) || Pitch tolerance (±cents)
+박자 허용 범위 (±ms) || Timing tolerance (±ms)
+마이크 감도 || Mic sensitivity
+높음 (작은 소리) || High (quiet sounds)
+보통 || Normal
+낮음 (시끄러운 방) || Low (noisy room)
+스피커 클릭 소리 걸러내기 || Filter out speaker clicks
+미끄러지는 음 거르기 (트롬본 슬라이드·글리산도) || Ignore sliding notes (trombone slide · glissando)
+켜 두면 음이 0.2초쯤 한 높이에 머물러야 한 음으로 셉니다. 아주 빠른 패시지가 덜 세어지면 끄세요. || When on, a note counts only after it stays at one pitch for about 0.2 s. Turn it off if very fast passages are under-counted.
+현악기 모드 || String mode
+자동 (현악기 소리를 고르면 켜짐) || Auto (on when a string sound is chosen)
+항상 켜기 || Always on
+끄기 || Off
+비브라토는 흔들림의 중심음으로 판정하고, 음마다 처음 짚은 자리(첫 착지)·최종 음정·음 찾는 시간·끌어서 들어간 음을 따로 보여 줍니다. 악보에 글리산도 표시가 있는 음은 끌어도 감점하지 않아요. || Vibrato is judged by its center pitch. For each note you also see where the finger first landed (first landing), the final pitch, the time to find the note, and slid-in notes. Notes marked glissando in the score aren't penalized for sliding.
+지연 보정 (ms) || Latency compensation (ms)
+자동 보정 측정 || Auto calibration
+스피커면 그대로 두고, 이어폰이면 클릭에 맞춰 손뼉을 치세요. || With a speaker, just wait. With earphones, clap along with the clicks.
+화면 테마 || Theme
+어두운 스튜디오 (기본) || Dark studio (default)
+밝게 || Light
+기기 설정 따라 || Follow device
+언어 · Language || Language
+메트로놈 켜기 || Metronome on
+메트로놈 끄기 || Metronome off
+튜너 켜기 || Tuner on
+튜너 끄기 || Tuner off
+⤢ 전체 화면 || ⤢ Full screen
+⤡ 전체 화면 끝 || ⤡ Exit full screen
+연습 시작 || Start practice
+분석 모드 · MusicXML || Analysis mode · MusicXML
+개인 연습 · 악보 없이 || Free practice · no score
+자유 연습 모드 · 보기 전용 악보 || Free practice · view-only score
+예시 듣기·분석을 하려면 → 악보 인식기로 변환 || For listening and analysis → convert with the score reader
+정확 || Correct
+음정·박자 벗어남 || Off in pitch or timing
+틀린 음·놓침 || Wrong or missed
+⇔ 넓게 || ⇔ Wide
+⇔ 악보 넓게 || ⇔ Wide score
+▤ 튜너 칸 보기 || ▤ Show tuner panel
+✕ 악보 닫기 || ✕ Close score
+음표: 그 음 듣기 · 오선 빈 곳 세 번: 그 마디부터 예시 · 한 번: 정지 || Note: hear it · Triple-tap the staff: play from that bar · Single tap: stop
+대기 중 || Ready
+악보 음 || Score note
+미니 튜너 || Mini tuner
+튜너 || Tuner
+악보 음: || Score note:
+입력 – || Input –
+박 || Beat
+지금까지 || So far
+감지한 음 || Notes detected
+음정 범위 안 || Pitch in range
+박자 범위 안 || Timing in range
+이어폰으로 메트로놈을 들으면 분석이 더 정확해요. || Listening to the metronome with earphones makes the analysis more accurate.
+연습 결과 || Practice results
+같은 구간 다시 || Same range again
+코칭 포인트 || Coaching points
+음별 음정 편차 || Pitch deviation by note
+평균 cent. 오른쪽은 높게, 왼쪽은 낮게 연주한 음. 회색 띠는 허용 범위. || Average cents. Right = sharp, left = flat. The gray band is the tolerance.
+리듬별 박자 정확도 || Timing accuracy by rhythm
+평균 타이밍 오차(ms, 절댓값). 점선은 허용 범위. 오른쪽 숫자는 주된 경향. || Average timing error (ms, absolute). The dashed line is the tolerance. The number on the right is the main tendency.
+마디별 정확도 || Accuracy by bar
+음정과 박자를 합친 점수. 진할수록 정확합니다. || Combined pitch and rhythm score. Darker means more accurate.
+낮음 || Low
+높음 || High
+음표별 상세 보기 || Note-by-note details
+연습 기록 || Practice history
+이 브라우저에 저장됩니다. || Saved in this browser.
+모든 곡 || All pieces
+기록 지우기 || Clear history
+음정 정확도 || Pitch accuracy
+박자 정확도 || Rhythm accuracy
+사용 순서 || How to use
+① MusicXML 악보를 열거나 샘플로 시작 → ② 템포와 연습 구간을 정하고 → ③ 연습 시작. 예비 마디 클릭 뒤 커서가 악보를 따라갑니다. 끝까지 가면 자동으로 결과가 나옵니다. || ① Open a MusicXML score or start with the sample → ② set the tempo and practice range → ③ Start practice. After the count-in clicks, the cursor follows the score. Results appear automatically at the end.
+악보 형식 || Score formats
+MusicXML(.musicxml · .xml · .mxl)은 음표별 음정·박자 분석까지 됩니다. MuseScore에서 || MusicXML (.musicxml · .xml · .mxl) gets full note-by-note pitch and rhythm analysis. In MuseScore, use
+파일 → 내보내기 → MusicXML || File → Export → MusicXML
+로 만들 수 있어요. PDF·사진 악보는 보면서 연습하고, 분석은 메트로놈 격자와 가장 가까운 음 기준으로 합니다. ||  to make one. PDF and photo scores are for reading while you practice; analysis then uses the note nearest to the metronome grid.
+악기 소리 || Instrument sounds
+예시 연주의 악기 음원은 tonejs-instruments(nbrosowsky, CC-BY 3.0) 샘플을 줄여서 넣었습니다. || Example playback uses trimmed samples from tonejs-instruments (nbrosowsky, CC-BY 3.0).
+사진·PDF 악보 변환 || Convert photo or PDF scores
+악보 인식기 || Score reader
+에 올리면 Claude가 음표를 읽어 MusicXML로 바꿔 줍니다. 저장한 파일을 여기서 열면 예시 듣기와 분석까지 됩니다. || : upload it and Claude reads the notes and turns them into MusicXML. Open the saved file here for listening and analysis.
+정확도 팁 || Accuracy tips
+처음 한 번은 설정에서 || The first time, open Settings and run
+을 해 주세요. 단선율 악기 기준이며, 화음은 가장 높은 음으로 비교합니다. 도돌이표는 펼치지 않고 적힌 순서대로 진행합니다. || . Made for single-line instruments; chords are compared by their highest note. Repeats are not expanded; the score is played in written order.
+악보함 || Score library
+닫기 || Close
+기본 연습곡 || Built-in etudes
++ 곡 추가 || + Add score
+MusicXML·PDF·사진 악보를 넣어 두면 템포·파트·연습 구간까지 곡마다 기억해요. || Add MusicXML, PDF or photo scores, and each one remembers its tempo, part and practice range.
+전체 || All
+트럼펫 || Trumpet
+트롬본 || Trombone
+바이올린 || Violin
+비올라 || Viola
+첼로 || Cello
+콘트라베이스 || Double bass
+플루트 || Flute
+클라리넷 || Clarinet
+색소폰 || Saxophone
+호른 || Horn
+튜바 || Tuba
+바순 || Bassoon
+클래식 기타 || Classical guitar
+피아노 || Piano
+실로폰 || Xylophone
+기본 전자음 || Basic synth
+파인튠이 직접 만든 기초 연습곡과 저작권이 끝난 쉬운 곡이에요. 트럼펫(B♭)·트롬본 곡은 같은 조라 함께 불 수 있고, 바이올린·비올라·첼로 곡은 같은 손가락 모양으로 연습하도록 조를 맞췄어요. || Basic etudes made by Finetune, plus easy public-domain pieces. Trumpet (B♭) and trombone pieces share keys so you can play together; violin, viola and cello pieces are keyed for the same finger patterns.
+박자기 || Metronome
+악보함 열기 || Open score library
+소리 모양 보기 켜기/끄기 || Show or hide the sound shape
+소리 지연 보정값 || Audio latency compensation
+악보 메뉴 || Score menu
+화면 고르기 || Choose screen
+메트로놈 리듬 고르기 || Choose metronome rhythm
+연습 설정 || Practice settings
+악보 없이 메트로놈·튜너·기준음으로 연습 || Practice without a score: metronome, tuner, reference tone
+연주할 파트 || Part to play
+악보 보기 || Score view
+끝 || End
+박자 정확도를 잴 가장 작은 단위 || Smallest note value used to grade rhythm
+템포 내리기 || Tempo down
+템포 올리기 || Tempo up
+템포 슬라이더 || Tempo slider
+시작 전 예비 마디 || Count-in before starting
+첫 박 소리 || Beat-1 sound
+마디 첫 박(정박)을 어떻게 울릴지 || How the first beat of each bar sounds
+메트로놈 소리 || Metronome sound
+메트로놈 크기 (최대 300%) || Metronome volume (up to 300%)
+악보를 현재 템포로 들려줍니다 || Plays the score at the current tempo
+예시 듣기 예비박 || Count-in for listening
+예시 듣기 전에 칠 예비박 || Count-in clicks before the example
+예시 악기 || Example instrument
+예시 연주에 쓸 악기 소리 || Instrument sound for example playback
+예시 음량 || Example volume
+연습할 때 작은 소리로 악보 음을 함께 들려줍니다. 이어폰을 쓰세요. || Plays the score notes softly while you practice. Use earphones.
+기준음 1Hz 내리기 || Lower reference by 1 Hz
+기준음 1Hz 올리기 || Raise reference by 1 Hz
+휴대폰 위·아래 막대를 숨기고 화면을 가득 써요 || Hide the phone's top and bottom bars and use the whole screen
+악보 크기 || Score size
+악보 작게 || Smaller score
+악보 크게 || Larger score
+오른쪽 튜너 칸을 숨기고 악보를 넓게 봐요 || Hide the tuner panel on the right and widen the score
+오른쪽 튜너·박 칸을 다시 보여요 || Show the tuner and beat panel on the right again
+미니 튜너 접기 || Collapse mini tuner
+미니 튜너 펼치기 || Expand mini tuner
+음정 게이지 || Pitch gauge
+기준음 (누르면 소리, 한 번 더 누르면 멈춤) || Reference tone (tap to play, tap again to stop)
+옥타브 || Octave
+옥타브 올리기 || Octave up
+옥타브 내리기 || Octave down
+예시 연주와 설정 || Example playback and settings
+연습 기록 추이 || Practice history trend
+이름으로 찾기 || Search by name
+주요 버튼 || Main buttons
+도 || Do
+도♯ || Do♯
+레 || Re
+미♭ || Mi♭
+미 || Mi
+파 || Fa
+파♯ || Fa♯
+솔 || Sol
+라♭ || La♭
+라 || La
+시♭ || Ti♭
+시 || Ti
+도♯ = 레♭ || Do♯ = Re♭
+레♯ = 미♭ || Re♯ = Mi♭
+파♯ = 솔♭ || Fa♯ = Sol♭
+솔♯ = 라♭ || Sol♯ = La♭
+라♯ = 시♭ || La♯ = Ti♭
+1·2·3·4박 자리에서 시작한 음만 맞게 쳐요. 온음표·2분음표·4분음표 연습에 알맞아요. || Only notes that start on beats 1·2·3·4 count as on time. Good for whole, half and quarter notes.
+박과 박 사이 '앤' 자리(8분음표)까지 맞게 쳐요. 8분음표가 섞인 연습에 알맞아요. || Notes on the beat or on the "and" (8th notes) count as on time. Good when 8th notes are mixed in.
+한 박을 셋으로 나눈 자리(셋잇단음표)까지 맞게 쳐요. 셋잇단 연습에 알맞아요. || Notes on each third of a beat (triplets) count as on time. Good for triplet practice.
+한 박을 넷으로 나눈 자리(16분음표)까지 맞게 쳐요. 빠르고 잘게 나뉜 리듬 연습에 알맞아요. || Notes on each quarter of a beat (16th notes) count as on time. Good for fast, finely divided rhythms.
+박자 채점 기준 || Rhythm grading
+우드블록 || Woodblock
+전자음 (삐) || Beep
+딸깍 || Click
+스틱 || Sticks
+카우벨 || Cowbell
+하이햇 || Hi-hat
+드럼 (킥+하이햇) || Drums (kick + hi-hat)
+낮은 톡 || Low tock
+이 화면(Claude 앱·claude.ai 페이지)에서는 마이크를 쓸 수 없어서 튜너와 분석이 꺼져 있어요. 음은 튜너 아래 음 버튼으로 귀로 맞춰 보세요. 튜너를 쓰려면 설치한 파인튠 앱이나 웹 주소에서 여세요. || The mic can't be used on this screen (Claude app or claude.ai page), so the tuner and analysis are off. Tune by ear with the note buttons under the tuner. To use the tuner, open the installed Finetune app or the web address.
+마이크를 켤 수 없어요. 휴대폰 [설정] → [애플리케이션] → [파인튠] → [권한] → [마이크]를 "앱 사용 중에만 허용"으로 바꾼 뒤 앱을 다시 열어 주세요. || Can't turn on the mic. On your phone, go to [Settings] → [Apps] → [Finetune] → [Permissions] → [Microphone], choose "Allow only while using the app", then reopen the app.
+마이크를 켤 수 없어요. 주소창 옆 자물쇠(또는 ⋮ → 사이트 설정)에서 마이크를 허용한 뒤 새로고침해 주세요. || Can't turn on the mic. Allow the microphone from the lock icon next to the address bar (or ⋮ → Site settings), then reload.
+샘플 에튀드 || Sample étude
+MusicXML 악보 || MusicXML score
+악보를 읽지 못했어요. MusicXML 파일인지 확인해 주세요. || Couldn't read the score. Please check that it's a MusicXML file.
+악보를 그리지 못했어요. || Couldn't draw the score.
+이 파트에는 음 높이가 있는 음표가 없어요. 다른 파트를 골라 주세요. || This part has no pitched notes. Please choose another part.
+PDF를 열지 못했어요. || Couldn't open the PDF.
+이미지 악보 || Image score
+위쪽 [연습 시작]을 누르면 튜너가 켜지고 음정을 세요. 연습 중에 메트로놈을 켜면 박자도 함께 세요. [연습 끝]을 누르면 결과가 나와요. || Press [Start practice] to turn on the tuner and count pitch. Turn on the metronome while practicing to count rhythm too. Press [Finish] to see the results.
+기준음 || Reference
+기준음 이름 || Reference note name
+기준음 옥타브 || Reference octave
+▶ 켜기 || ▶ Play
+■ 끄기 || ■ Stop
+마이크가 없는 태블릿·휴대폰에서도 귀로 음을 맞출 수 있어요 (A4 = || Tune by ear even on tablets and phones without a mic (A4 =
+Hz 기준) || Hz)
+이번 연습 || This session
+오늘 누적 || Today
+기준음: || Reference:
+아래 음을 누르면 그 소리가 나요 || Tap a note below to hear it
+사진·PDF 악보는 악보 인식기로 MusicXML로 바꾼 뒤 예시를 들을 수 있어요 || Convert photo or PDF scores to MusicXML with the score reader to hear examples
+PDF·사진 악보는 보기 전용이에요. 악보 위의 [악보 인식기로 변환]을 누르면 MusicXML로 바꿔 예시 듣기와 분석을 쓸 수 있어요. || PDF and photo scores are view-only. Use [convert with the score reader] above the score to turn it into MusicXML for listening and analysis.
+사진 || Photo
+지난번 템포·파트·구간 그대로예요. || Your last tempo, part and range are restored.
+곡을 열지 못했어요. 다시 눌러 주세요. || Couldn't open the score. Please tap again.
+열기 || Open
+삭제 || Delete
+한 번 더 || Tap again
+찾는 연습곡이 없어요. || No etudes found.
+찾는 곡이 없어요. || No scores found.
+아직 넣은 곡이 없어요. [+ 곡 추가]로 MusicXML·PDF·사진 악보를 넣어 보세요. || No scores yet. Use [+ Add score] to add MusicXML, PDF or photo scores.
+내 Claude 계정에 저장돼요. 태블릿·PC 어디서 열어도 같은 목록이에요. || Saved to your Claude account. Same list on any tablet or PC.
+이 브라우저에 저장돼요. || Saved in this browser.
+곡을 넣어 두면 여기서 바로 꺼내 연습할 수 있어요. || Add scores and practice them right from here.
+고른 파트만 보여 줘요. || Showing the selected part only.
+연습할 악보를 골라 주세요 || Choose a score to practice
+악보를 열면 튜너를 함께 보면서 연습할 수 있어요. 다 하면 [✕ 악보 닫기]를 누르세요. || Open a score to practice with the tuner alongside. When you're done, press [✕ Close score].
+악보 파일 열기 || Open score file
+내 곡에서 꺼내 연습하기 || Practice from My scores
+모두 보기 || See all
+악보 고르기 || Choose a score
+악보를 닫았어요. || Score closed.
+정확해요 ✓ || In tune ✓
+거의 맞아요 — 가운데로 조금만 더 || Almost — a little closer to the center
+높아요 ▼ 조금 내리세요 || Sharp ▼ bring it down a little
+낮아요 ▲ 조금 올리세요 || Flat ▲ bring it up a little
+소리를 기다리는 중… || Waiting for sound…
+소리가 작아요 — 휴대폰을 악기 가까이 두거나 [설정] → 마이크 감도 "높음" || Too quiet — move the phone closer, or set [Settings] → Mic sensitivity to "High"
+[튜너 켜기]를 누르면 소리를 들어요 || Press [Tuner on] to start listening
+예시 음 || Example note
+정확해요 || In tune
+거의 맞아요 || Almost
+높아요 || Sharp
+낮아요 || Flat
+소리를 기다리는 중 || Waiting for sound
+소리가 작아요 — 악기에 더 가까이 || Too quiet — move closer
+아래 (•) 튜너 켜기를 누르세요 || Press (•) Tuner on below
+입력 작음 || Input low
+예시 음: || Example note:
+예시 || Example
+예시를 멈췄어요. || Example stopped.
+연습 중에는 마디를 눌러도 멈추지 않아요. 먼저 [정지]를 눌러 주세요. || Tapping a bar doesn't stop practice. Press [Stop] first.
+Claude 앱 안에서는 마이크를 쓸 수 없어서 연습을 들을 수 없어요. 메트로놈은 [메트로놈 켜기], 음은 튜너 아래 음 버튼으로 맞춰 보세요. 튜너로 소리를 들으려면 설치한 파인튠 앱이나 웹 주소에서 여세요. || The mic can't be used inside the Claude app, so your playing can't be heard. Use [Metronome on] for the metronome and the note buttons under the tuner to tune. To use the tuner, open the installed Finetune app or the web address.
+마이크를 쓸 수 없어서 연습을 들을 수 없어요. 마이크 사용을 허용했는지 확인해 주세요. 메트로놈은 [메트로놈 켜기]로 따로 켤 수 있어요. || The mic isn't available, so your playing can't be heard. Please check that microphone access is allowed. You can still start the metronome with [Metronome on].
+악기 소리를 준비하고 있어요… || Loading the instrument sound…
+연습 끝 · 결과 보기 || Finish · see results
+■ 연습 끝 · 결과 보기 || ■ Finish · see results
+연습을 기록하고 있어요. 음정과 박자를 함께 세요. || Recording your practice. Counting pitch and rhythm.
+연습을 기록하고 있어요. 지금은 음정만 세고, [메트로놈]을 켜면 박자도 함께 세요. || Recording your practice. Counting pitch only for now; turn on the [Metronome] to count rhythm too.
+메트로놈 정지 || Stop metronome
+메트로놈과 튜너를 함께 쓰고 있어요. || Metronome and tuner are both on.
+메트로놈이 켜졌어요. 튜너도 같이 쓰려면 [튜너]를 누르세요. || Metronome on. Press [Tuner] to use the tuner too.
+정지 || Stop
+메트로놈이 돌아가요. 이 화면에서는 마이크를 쓸 수 없어서 튜너·분석 없이 진행해요. 음은 [기준음]으로 맞춰 보세요. || Metronome running. The mic can't be used on this screen, so there's no tuner or analysis. Tune with [Reference].
+마이크를 쓸 수 없어서 메트로놈과 커서만 따라가요. 튜너와 음정·박자 분석은 PC의 크롬·엣지에서 파인튠 파일을 열면 쓸 수 있어요. || The mic isn't available, so only the metronome and cursor run. The tuner and pitch/rhythm analysis work when you open Finetune in Chrome or Edge on a PC.
+■ 예시 정지 || ■ Stop example
+예시 연주 중이에요. 커서와 튜너 창의 음 이름을 함께 보며 들어 보세요. || Playing the example. Follow the cursor and the note name in the tuner as you listen.
+가이드 음이 함께 나와요. 스피커로 들으면 가이드 음까지 분석되니 이어폰을 쓰세요. || The guide tone is playing. Use earphones, or the guide tone gets analyzed too.
+● 연습 시작 || ● Start practice
+끝까지 따라왔어요. 템포를 바꿔 다시 해 보세요. || You followed to the end. Try again at another tempo.
+예시를 다 들었어요. 이제 [연습 시작]을 눌러 같은 템포로 따라 해 보세요. 어려우면 템포를 낮춰 다시 들어도 좋아요. || That's the whole example. Now press [Start practice] and play along at the same tempo. If it's hard, lower the tempo and listen again.
+연주 소리가 거의 감지되지 않았어요. 마이크 감도를 높이거나 악기를 마이크 가까이에서 연주해 보세요. || Almost no playing was detected. Raise the mic sensitivity or play closer to the mic.
+■ 튜너 끄기 || ■ Tuner off
+♪ 튜너 켜기 || ♪ Tuner on
+연습 분석 중에는 튜너가 이미 켜져 있어요. || The tuner is already on during practice analysis.
+튜너가 켜졌어요. 메트로놈도 같이 쓰려면 [메트로놈]을 누르세요. || Tuner on. Press [Metronome] to use the metronome too.
+튜너 결과는 음이 3개 이상 감지되면 보여 줘요. 악기를 휴대폰 가까이에서 길게 불어 보세요. || Tuner results appear once 3 or more notes are detected. Play long notes close to the phone.
+아주 좋아요 || Excellent
+좋아요 || Good
+조금 더 연습해요 || Keep practicing
+천천히 다시 해 봐요 || Try again slowly
+대체로 가운데에 잘 맞아요 || Mostly centered
+튜너 연습 결과 || Tuner session results
+더 연습할 음 || Notes to work on
+잘 맞은 음 || Well-tuned notes
+음마다 자세한 결과는 튜너 화면 아래 || Per-note details keep adding up in
+음별 정확도 || Accuracy by note
+에 계속 쌓여 있어요. ||  below the tuner.
+■ 메트로놈 끄기 || ■ Metronome off
+▶ 메트로놈 켜기 || ▶ Metronome on
+메트로놈 꺼짐 || Metronome off
+예비박 || Count-in
+아래 || Press
+(•) 튜너 켜기 || (•) Tuner on
+를 누르고 연주하면 음마다 여기에 쌓여요. ||  below and play — each note adds up here.
+막대가 오른쪽이면 높게, 왼쪽이면 낮게 낸 음이에요. || A bar to the right means sharp; to the left means flat.
+음 || Note
+평균 음정 || Avg pitch
+정확 · 첫 착지 || Correct · first landing
+온음표 || Whole note
+점2분음표 || Dotted half
+2분음표 || Half note
+점4분음표 || Dotted quarter
+4분음표 || Quarter note
+점8분음표 || Dotted 8th
+8분음표 || 8th note
+점16분음표 || Dotted 16th
+16분음표 || 16th note
+32분음표 || 32nd note
+셋잇단 4분 || Quarter triplet
+셋잇단 8분 || 8th triplet
+셋잇단 16분 || 16th triplet
+긴 음표 || Long note
+기타 짧은 음표 || Other short note
+첫 박(강박) || Beat 1 (downbeat)
+정박 || On the beat
+엇박 || Off the beat
+쉼표 다음 || After a rest
+당김음 || Syncopation
+점음표 다음 짧은 음 || Short note after a dotted note
+셋잇단 || Triplet
+붙임줄 || Tie
+메트로놈 없이 || No metronome
+8분 뒷박 || 8th offbeat
+셋잇단 2번째 || Triplet, 2nd
+셋잇단 3번째 || Triplet, 3rd
+16분 2번째 || 16th, 2nd
+16분 4번째 || 16th, 4th
+분석할 음을 찾지 못했어요. 예비박이 끝난 뒤 연주를 시작했는지 확인해 주세요. || No notes to analyze. Make sure you started playing after the count-in.
+자유 연습 || Free practice
+음정 경향 || Pitch tendency
+박자 경향 || Timing tendency
+대체로 중심에 맞음 || Mostly centered
+전체적으로 높은 편 || Tends sharp
+전체적으로 낮은 편 || Tends flat
+앞뒤로 고르게 맞음 || Evenly on time
+서두르는 편 (빨리 들어감) || Tends to rush (early)
+끄는 편 (늦게 들어감) || Tends to drag (late)
+첫 착지 정확도 || First-landing accuracy
+음 찾는 시간 || Time to find the note
+바로 제자리를 짚음 || Finds the note right away
+조금 찾아 들어감 || Searches a little
+음을 찾는 데 오래 걸림 || Takes long to find the note
+짚은 뒤 고친 음 || Fixed after landing
+비브라토 || Vibrato
+없음 || None
+비브라토 없이 연주 || Played without vibrato
+음정을 판정할 음이 없었어요. || There were no notes to judge for pitch.
+고름 || Even
+음표 길이별 || By note length
+위치 · 패턴별 || By position · pattern
+박 안의 위치별 || By position in the beat
+박자를 판정할 음이 없었어요. || There were no notes to judge for rhythm.
+연주한 음 없음 || No notes played
+음정 || Pitch
+손가락 자리 || Finger placement
+음 찾기 || Finding notes
+끌어서 들어감 || Slid in
+틀린 음 || Wrong notes
+리듬 || Rhythm
+마디 || Bar
+놓친 음 || Missed notes
+안정적 || Steady
+, 주로 서두름 || , mostly rushing
+, 주로 늦음 || , mostly late
+로 좁혀 반복해 보세요. ||  and repeat.
+눈에 띄는 약점이 없어요. 허용 범위를 좁혀(설정) 더 정밀하게 확인해 보세요. || No obvious weak spots. Narrow the tolerance (Settings) for a stricter check.
+주의 || Warning
+틀림/놓침 || Wrong/missed
+음표 || Note value
+위치 || Position
+음정(c) || Pitch (c)
+첫 착지(c) || First landing (c)
+음 찾기(ms) || Find (ms)
+타이밍(ms) || Timing (ms)
+판정 || Result
+소리 없음 || No sound
+소리 감지 안 됨 || No sound detected
+시작 시점 감지 안 됨 || Start not detected
+연습을 마치면 여기에 음정·박자 정확도 추이가 쌓입니다. || Your pitch and rhythm accuracy trend appears here after you practice.
+날짜 || Date
+곡 · 구간 || Piece · range
+박자 || Rhythm
+템포 || Tempo
+자유 || Free
+한 번 더 누르면 삭제 || Tap again to delete
+측정 중… (약 6초) || Measuring… (about 6 s)
+클릭 소리를 충분히 듣지 못했어요. 볼륨을 올리거나, 이어폰이면 손뼉을 쳐 주세요. || Couldn't hear enough clicks. Turn up the volume, or clap if you're using earphones.
+샘플 에튀드 (G장조) || Sample étude (G major)
+연습용 예제 || Practice example
+연습 중에는 크기를 바꿀 수 없어요. 연습을 멈춘 뒤 바꿔 주세요. || You can't change the size while practicing. Stop first, then change it.
+박만 || Beats only
+셋잇단음표 || Triplets
+점8분 + 16분 || Dotted 8th + 16th
+16분 + 점8분 || 16th + dotted 8th
+8분 + 16분 둘 || 8th + two 16ths
+16분 둘 + 8분 || Two 16ths + 8th
+16분 + 8분 + 16분 || 16th + 8th + 16th
+6잇단음표 || Sextuplets
+먼저 연습할 악보를 골라 주세요. || Choose a score to practice first.
+소리 모양과 음정 흐름 || Sound shape and pitch flow
+튜너를 켜면 소리 모양이 보여요 || Turn on the tuner to see the sound shape
+기준음 듣기 || Reference tone
+C · C♯ · D … 누르면 그 음이 나요 || C · C♯ · D … tap to hear the note
+튜너를 켠 동안 낸 음마다 || Each note played while the tuner is on
+지우기 || Clear
+음별 정확도 접기 || Collapse accuracy by note
+음별 정확도 펼치기 || Expand accuracy by note
+접혀 있어요 — 눌러서 펼치기 || Collapsed — tap to expand
+정확도 || Accuracy
+음마다 음정 (위 = 높게, 아래 = 낮게) || Pitch per note (up = sharp, down = flat)
+박자 타임라인 || Timing timeline
+음이 시작된 순간을 차례대로. 가운데 띠 안이면 정확, 아래는 || Each note's start, in order. Inside the middle band = on time; below =
+서두름(빨리) || rushing (early)
+, 위는 || ; above =
+끌림(늦게) || dragging (late)
+늦게 || Late
+빨리 || Early
+C 악기 || C instrument
+피아노·플루트·바이올린 || Piano · flute · violin
+트럼펫·클라리넷 || Trumpet · clarinet
+알토 색소폰 || Alto sax
+B♭ 테너 || B♭ tenor
+테너 색소폰 || Tenor sax
+E♭ 바리톤 || E♭ baritone
+바리톤 색소폰 || Baritone sax
+A 클라리넷 || A clarinet
+E♭ 소 || E♭ soprano
+E♭ 클라리넷 || E♭ clarinet
+피콜로 || Piccolo
+콘트라베이스·기타 || Double bass · guitar
+악기별 맞춤 모드 || Instrument modes
+관악기와 현악기에 맞춰 소리를 듣는 방법을 바꿔요. || Adjust how the app listens for wind and string instruments.
+트롬본·금관 슬라이드 거르기 || Ignore trombone and brass slides
+슬라이드를 움직이거나 글리산도로 미끄러지는 중간 음은 세지 않고, 도착한 음만 판정해요. || Notes passed while moving the slide or sliding a glissando aren't counted; only the note you arrive at is judged.
+현악기 비브라토 중심음 모드 || String vibrato center mode
+비브라토는 흔들림의 가운데 음으로 판정하고, 처음 짚은 자리와 음을 찾는 데 걸린 시간도 따로 봐요. || Vibrato is judged by the middle of the wobble, and first finger placement and time to find the note are shown separately.
+자동 || Auto
+이조 악기 || Transposing instruments
+악보에 적힌 음과 실제 울리는 음이 다른 악기는 여기서 골라요. 악보 파일에 이조 정보가 있으면 자동으로 맞춰요. || Choose here if your instrument sounds different from the written notes. It's set automatically if the score file has transposition info.
+합주에서 맞추는 A 음 높이예요. || The A pitch your ensemble tunes to.
+1Hz 내리기 || Down 1 Hz
+1Hz 올리기 || Up 1 Hz
+빠른 연습 · 점검 || Quick practice · check
+소리 모양 || Sound shape
+음계·음정 연습곡 || Scale & interval etudes
+박자 맞추기 || Rhythm practice
+자세한 설정 || Detailed settings
+이어폰으로 박자기를 들으면 클릭 소리가 마이크에 섞이지 않아 더 정확해요. 모든 소리는 이 기기 안에서만 분석하고, 녹음하거나 어디로 보내지 않아요. || With earphones, metronome clicks stay out of the mic, so results are more accurate. All sound is analyzed on this device only — nothing is recorded or sent anywhere.
+박자@bi-meter || Meter
+음정@bi-cat || Intervals
+음정@smeta || Intervals
+음정@ns-bi || Intervals
+개방현 || Open strings
+활 쓰기 || Bowing
+줄 넘기기 || String crossing
+롱톤 || Long tones
+립 슬러 || Lip slurs
+텅잉 || Tonguing
+아티큘레이션 || Articulation
+스케일 || Scales
+아르페지오 || Arpeggios
+반음계 || Chromatic
+쉬운 곡 || Easy pieces
+캐럴 || Carols
+클래식 주제 || Classical themes
+오케스트라 주제 || Orchestral themes
+클래식 || Classical
+초급 || Beginner
+중급 || Intermediate
+초급–중급 || Beginner–intermediate
+초중급 || Upper beginner
+초중급–중급 || Upper beginner–intermediate
+
+# reference-note list: English shows letter names only
+도 (C) || C
+도♯ (C♯) || C♯
+레 (D) || D
+미♭ (E♭) || E♭
+미 (E) || E
+파 (F) || F
+파♯ (F♯) || F♯
+솔 (G) || G
+라♭ (A♭) || A♭
+라 (A) || A
+시♭ (B♭) || B♭
+시 (B) || B
