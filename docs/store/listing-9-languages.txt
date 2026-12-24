@@ -1,5 +1,5 @@
 Finetune – Google Play 스토어 등록정보 추가 언어 문구 (9개 언어)
-(각 설명 맨 끝 "앱 화면 언어" 안내 한 줄: 앱은 영어·한국어 지원. 그 언어 화면이 생기면 고치세요)
+(각 설명 맨 끝 "앱 화면 언어" 안내 한 줄: v60부터 앱 화면 14개 언어 지원)
 
 ════════════════════════════════════════
 ■ 스페인어(중남미) Español (Latinoamérica)  [Play Console 언어 코드: es-419]
@@ -42,7 +42,7 @@ CONSEJOS
 • Escuchar el metrónomo con auriculares hace más preciso el análisis del ritmo
 • Exporta partituras como MusicXML desde MuseScore u otros programas para recibir evaluación nota por nota
 
-* La app está disponible en inglés y coreano.
+* La app está disponible en 14 idiomas, incluido el español. Usa el idioma de tu teléfono y puedes cambiarlo en Ajustes.
 
 
 ════════════════════════════════════════
@@ -86,7 +86,7 @@ DICAS
 • Ouvir o metrônomo com fones de ouvido deixa a análise de ritmo mais precisa
 • Exporte partituras como MusicXML no MuseScore ou em outros programas para ter avaliação nota por nota
 
-* O app está disponível em inglês e coreano.
+* O app está disponível em 14 idiomas, incluindo o português. Ele segue o idioma do seu celular, e você pode mudar nas Configurações.
 
 
 ════════════════════════════════════════
@@ -130,7 +130,7 @@ CONSEILS
 • Écouter le métronome avec des écouteurs rend l'analyse du rythme plus précise
 • Exportez vos partitions en MusicXML depuis MuseScore ou un autre logiciel pour une évaluation note par note
 
-* L'application est disponible en anglais et en coréen.
+* L'application est disponible en 14 langues, dont le français. Elle suit la langue de votre téléphone, et vous pouvez la changer dans les Réglages.
 
 
 ════════════════════════════════════════
@@ -174,7 +174,7 @@ TIPPS
 • Mit Kopfhörern für das Metronom wird die Rhythmus-Analyse genauer
 • Exportiere Noten aus MuseScore oder anderen Notenprogrammen als MusicXML, um Feedback für jeden einzelnen Ton zu bekommen
 
-* Die App ist auf Englisch und Koreanisch verfügbar.
+* Die App ist in 14 Sprachen verfügbar, auch auf Deutsch. Sie folgt der Sprache deines Handys; du kannst sie in den Einstellungen ändern.
 
 
 ════════════════════════════════════════
@@ -218,7 +218,7 @@ CONSIGLI
 • Ascoltare il metronomo con gli auricolari rende più precisa l'analisi del ritmo
 • Esporta gli spartiti in MusicXML da MuseScore o da altri programmi per una valutazione nota per nota
 
-* L'app è disponibile in inglese e coreano.
+* L'app è disponibile in 14 lingue, tra cui l'italiano. Segue la lingua del telefono e puoi cambiarla nelle Impostazioni.
 
 
 ════════════════════════════════════════
@@ -262,7 +262,7 @@ Finetune — это тренер для занятий на вашем инст�
 • Если слушать метроном в наушниках, анализ ритма будет точнее
 • Экспортируйте ноты в MusicXML из MuseScore или другой нотной программы, чтобы получать оценку каждой ноты
 
-* Приложение доступно на английском и корейском языках.
+* Приложение доступно на 14 языках, включая русский. Оно использует язык телефона, а сменить его можно в Настройках.
 
 
 ════════════════════════════════════════
@@ -306,7 +306,7 @@ TIPS
 • Mendengarkan metronom lewat earphone membuat analisis ritme lebih akurat
 • Ekspor partitur sebagai MusicXML dari MuseScore atau aplikasi notasi lain untuk mendapatkan penilaian per not
 
-* Aplikasi tersedia dalam bahasa Inggris dan Korea.
+* Aplikasi tersedia dalam 14 bahasa, termasuk bahasa Indonesia. Mengikuti bahasa ponsel Anda, dan bisa diubah di Pengaturan.
 
 
 ════════════════════════════════════════
@@ -350,7 +350,7 @@ MẸO
 • Nghe máy đếm nhịp bằng tai nghe giúp phân tích nhịp chính xác hơn
 • Xuất bản nhạc dạng MusicXML từ MuseScore hoặc phần mềm ký âm khác để được chấm từng nốt
 
-* Ứng dụng có tiếng Anh và tiếng Hàn.
+* Ứng dụng có 14 ngôn ngữ, gồm cả tiếng Việt. Ứng dụng theo ngôn ngữ của điện thoại, và bạn có thể đổi trong Cài đặt.
 
 
 ════════════════════════════════════════
@@ -394,5 +394,5 @@ Finetune คือโค้ชฝึกซ้อมสำหรับเคร�
 • ฟังเมโทรนอมผ่านหูฟังจะช่วยให้วิเคราะห์จังหวะได้แม่นยำขึ้น
 • ส่งออกโน้ตเพลงเป็น MusicXML จาก MuseScore หรือโปรแกรมเขียนโน้ตอื่น เพื่อรับการประเมินทีละโน้ต
 
-* แอปรองรับภาษาอังกฤษและภาษาเกาหลี
+* แอปรองรับ 14 ภาษา รวมถึงภาษาไทย แสดงตามภาษาของโทรศัพท์ และเปลี่ยนได้ในการตั้งค่า
 
