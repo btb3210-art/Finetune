@@ -540,3 +540,7 @@ E♭ 클라리넷 || E♭ clarinet
 라 (A) || A
 시♭ (B♭) || B♭
 시 (B) || B
+
+# short labels in the wide-screen header
+마디 (머리줄) || Bars
+템포 ♩ || Tempo ♩

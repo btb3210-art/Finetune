@@ -1,0 +1,753 @@
+# Tiếng Việt — number<TAB>translation (numbers from ../master.txt). Missing numbers show in English.
+2	Ứng dụng luyện tập nghe cao độ và nhịp điệu của bạn
+3	Micrô tắt
+4	Micrô bật
+5	Không dùng được micrô
+6	Luyện tự do
+7	Máy lên dây · Máy đếm nhịp
+8	Luyện theo bản nhạc
+9	Nhịp của máy đếm nhịp
+10	Mỗi phách được chia như thế này
+11	Bản nhạc
+12	Bản nhạc của tôi
+13	Mở bản nhạc
+14	Bản nhạc mẫu
+15	Bè
+16	Chỉ bè đã chọn
+17	Tổng phổ
+18	Đoạn luyện tập (ô nhịp)
+19	Nhịp · độ chi tiết chấm điểm
+20	Chấm: theo phách
+21	Chấm: đến nốt móc đơn
+22	Chấm: đến chùm ba
+23	Chấm: đến nốt móc kép
+24	Tốc độ (♩=)
+25	Máy đếm nhịp
+26	Không đếm vào
+27	Đếm vào 1 ô nhịp
+28	Đếm vào 2 ô nhịp
+29	Nhấn phách 1
+30	Không nhấn
+31	Bỏ phách 1
+32	Nghe mẫu
+33	▶ Nghe
+34	Nốt dẫn khi luyện tập
+35	Thêm ▾
+36	Thu gọn ▴
+37	Đoạn · máy đếm nhịp · cài đặt ▾
+38	Ẩn cài đặt ▴
+39	Cài đặt
+40	Xong
+41	Âm chuẩn A4 (Hz)
+42	Giọng của nhạc cụ
+43	C (âm thực)
+44	B♭ (clarinet · trumpet)
+45	Saxophone tenor B♭
+46	Saxophone alto E♭
+47	Saxophone baritone E♭
+48	F (kèn horn)
+49	A (clarinet A)
+50	E♭ (clarinet E♭)
+51	Cao hơn một quãng tám (piccolo)
+52	Thấp hơn một quãng tám (contrabass · guitar)
+53	Để so với nốt ghi trên bản nhạc, hãy chọn nhạc cụ của bạn kêu lệch bao nhiêu so với nốt ghi. Nếu MusicXML có thông tin dịch giọng, ứng dụng sẽ tự đặt.
+54	Bỏ qua chênh lệch quãng tám
+55	Độ cho phép cao độ (±cent)
+56	Độ cho phép thời gian (±ms)
+57	Độ nhạy micrô
+58	Cao (tiếng nhỏ)
+59	Bình thường
+60	Thấp (phòng ồn)
+61	Lọc tiếng tách của loa
+62	Bỏ qua nốt trượt (ống kéo trombone · glissando)
+63	Khi bật, một nốt chỉ được tính khi giữ ở cùng cao độ khoảng 0,2 giây. Tắt đi nếu đoạn rất nhanh bị đếm thiếu.
+64	Chế độ đàn dây
+65	Tự động (bật khi chọn tiếng đàn dây)
+66	Luôn bật
+67	Tắt
+68	Vibrato được chấm theo cao độ ở giữa. Với mỗi nốt, bạn còn thấy chỗ ngón tay chạm đầu tiên (lần chạm đầu), cao độ cuối, thời gian tìm nốt và các nốt trượt vào. Nốt có ký hiệu glissando trên bản nhạc không bị trừ điểm khi trượt.
+69	Bù độ trễ (ms)
+70	Tự hiệu chỉnh
+71	Dùng loa thì chỉ cần chờ. Dùng tai nghe thì vỗ tay theo tiếng tách.
+72	Giao diện
+73	Phòng thu tối (mặc định)
+74	Sáng
+75	Theo thiết bị
+76	Ngôn ngữ
+77	Bật máy đếm nhịp
+78	Tắt máy đếm nhịp
+79	Bật máy lên dây
+80	Tắt máy lên dây
+81	⤢ Toàn màn hình
+82	⤡ Thoát toàn màn hình
+83	Bắt đầu luyện
+84	Chế độ phân tích · MusicXML
+85	Luyện tự do · không bản nhạc
+86	Luyện tự do · bản nhạc chỉ để xem
+87	Để nghe mẫu và phân tích → chuyển đổi bằng trình đọc bản nhạc
+88	Đúng
+89	Lệch cao độ hoặc thời gian
+90	Sai nốt hoặc bỏ sót
+91	⇔ Rộng
+92	⇔ Bản nhạc rộng
+93	▤ Hiện ô máy lên dây
+94	✕ Đóng bản nhạc
+95	Nốt: nghe nốt đó · Chạm ba lần vào khuông: phát từ ô nhịp đó · Chạm một lần: dừng
+96	Đang chờ
+97	Nốt bản nhạc
+98	Máy lên dây mini
+99	Máy lên dây
+100	Nốt bản nhạc:
+101	Đầu vào –
+102	Phách
+103	Đến giờ
+104	Nốt đã nhận
+105	Cao độ trong phạm vi
+106	Thời gian trong phạm vi
+107	Nghe máy đếm nhịp bằng tai nghe giúp phân tích chính xác hơn.
+108	Kết quả luyện tập
+109	Luyện lại đoạn này
+110	Gợi ý luyện tập
+111	Độ lệch cao độ theo nốt
+112	Cent trung bình. Bên phải là chơi cao, bên trái là chơi thấp. Dải xám là độ cho phép.
+113	Độ chính xác thời gian theo hình nốt
+114	Sai số thời gian trung bình (ms, trị tuyệt đối). Đường đứt nét là độ cho phép. Số bên phải là xu hướng chính.
+115	Độ chính xác theo ô nhịp
+116	Điểm gộp cao độ và nhịp. Càng đậm càng chính xác.
+117	Thấp
+118	Cao
+119	Chi tiết từng nốt
+120	Lịch sử luyện tập
+121	Lưu trong trình duyệt này.
+122	Tất cả bài
+123	Xóa lịch sử
+124	Độ chính xác cao độ
+125	Độ chính xác nhịp
+126	Cách dùng
+127	① Mở bản nhạc MusicXML hoặc bắt đầu với bản mẫu → ② đặt tốc độ và đoạn luyện → ③ Bắt đầu luyện. Sau tiếng tách đếm vào, con trỏ chạy theo bản nhạc. Hết bài, kết quả tự hiện ra.
+128	Định dạng bản nhạc
+129	MusicXML (.musicxml · .xml · .mxl) được phân tích đầy đủ cao độ và nhịp từng nốt. Trong MuseScore, dùng
+130	Tệp → Xuất → MusicXML
+131	 để tạo. Bản nhạc PDF và ảnh dùng để đọc khi luyện; khi đó phân tích dựa trên nốt gần lưới máy đếm nhịp nhất.
+132	Tiếng nhạc cụ
+133	Phần nghe mẫu dùng mẫu âm thanh rút gọn từ tonejs-instruments (nbrosowsky, CC-BY 3.0).
+134	Chuyển bản nhạc ảnh hoặc PDF
+135	Trình đọc bản nhạc
+136	: tải lên, Claude sẽ đọc nốt và chuyển thành MusicXML. Mở tệp đã lưu ở đây để nghe mẫu và phân tích.
+137	Mẹo để chính xác
+138	Lần đầu, hãy mở Cài đặt và chạy
+139	. Dành cho nhạc cụ một bè; hợp âm được so theo nốt cao nhất. Dấu nhắc lại không được mở ra; bài chạy theo thứ tự ghi.
+140	Thư viện bản nhạc
+141	Đóng
+142	Bài luyện có sẵn
+143	+ Thêm bản nhạc
+144	Thêm bản nhạc MusicXML, PDF hoặc ảnh — mỗi bài nhớ tốc độ, bè và đoạn luyện riêng.
+145	Tất cả
+146	Trumpet
+147	Trombone
+148	Violin
+149	Viola
+150	Cello
+151	Contrabass
+152	Sáo flute
+153	Clarinet
+154	Saxophone
+155	Kèn horn
+156	Tuba
+157	Bassoon
+158	Guitar cổ điển
+159	Piano
+160	Đàn xylophone
+161	Âm điện tử cơ bản
+162	Bài luyện cơ bản do Finetune soạn và các bài dễ đã hết bản quyền. Bài cho trumpet (B♭) và trombone cùng giọng nên có thể chơi chung; bài cho violin, viola và cello được chọn giọng để luyện cùng thế bấm.
+163	Mở thư viện bản nhạc
+164	Bật/tắt hình dạng âm thanh
+165	Giá trị bù độ trễ âm thanh
+166	Menu bản nhạc
+167	Chọn màn hình
+168	Chọn nhịp máy đếm nhịp
+169	Cài đặt luyện tập
+170	Luyện không cần bản nhạc: máy đếm nhịp, máy lên dây, âm chuẩn
+171	Bè sẽ chơi
+172	Hiển thị bản nhạc
+173	Kết thúc
+174	Hình nốt nhỏ nhất để chấm nhịp
+175	Giảm tốc độ
+176	Tăng tốc độ
+177	Thanh trượt tốc độ
+178	Đếm vào trước khi bắt đầu
+179	Tiếng phách 1
+180	Phách đầu mỗi ô nhịp kêu thế nào
+181	Tiếng máy đếm nhịp
+182	Âm lượng máy đếm nhịp (tối đa 300%)
+183	Phát bản nhạc ở tốc độ hiện tại
+184	Đếm vào khi nghe mẫu
+185	Số tiếng đếm vào trước bản mẫu
+186	Nhạc cụ mẫu
+187	Tiếng nhạc cụ dùng để phát mẫu
+188	Âm lượng mẫu
+189	Phát nhỏ nốt của bản nhạc khi bạn luyện. Hãy dùng tai nghe.
+190	Hạ âm chuẩn 1 Hz
+191	Nâng âm chuẩn 1 Hz
+192	Ẩn thanh trên và dưới của điện thoại, dùng toàn bộ màn hình
+193	Cỡ bản nhạc
+194	Thu nhỏ bản nhạc
+195	Phóng to bản nhạc
+196	Ẩn ô máy lên dây bên phải và mở rộng bản nhạc
+197	Hiện lại ô máy lên dây và phách bên phải
+198	Thu gọn máy lên dây mini
+199	Mở rộng máy lên dây mini
+200	Đồng hồ cao độ
+201	Âm chuẩn (chạm để phát, chạm lần nữa để dừng)
+202	Quãng tám
+203	Lên quãng tám
+204	Xuống quãng tám
+205	Nghe mẫu và cài đặt
+206	Xu hướng lịch sử luyện tập
+207	Tìm theo tên
+208	Nút chính
+209	Đô
+210	Đô♯
+211	Rê
+213	Mi
+214	Fa
+216	Son
+217	La♭
+218	La
+219	Si♭
+220	Si
+221	Đô♯ = Rê♭
+222	Rê♯ = Mi♭
+223	Fa♯ = Son♭
+224	Son♯ = La♭
+225	La♯ = Si♭
+226	Chỉ những nốt bắt đầu ở phách 1·2·3·4 mới tính là đúng nhịp. Hợp với nốt tròn, trắng và đen.
+227	Nốt ở phách hoặc ở chỗ "và" (móc đơn) đều tính là đúng nhịp. Hợp khi có nốt móc đơn.
+228	Nốt ở mỗi phần ba phách (chùm ba) đều tính là đúng nhịp. Hợp để luyện chùm ba.
+229	Nốt ở mỗi phần tư phách (móc kép) đều tính là đúng nhịp. Hợp với nhịp nhanh, chia nhỏ.
+230	Cách chấm nhịp
+231	Mõ gỗ
+232	Tiếng bíp
+233	Tiếng tách
+234	Dùi trống
+235	Chuông bò
+236	Hi-hat
+237	Trống (kick + hi-hat)
+238	Tiếng cốc trầm
+239	Ở màn hình này (ứng dụng Claude hoặc trang claude.ai) không dùng được micrô nên máy lên dây và phân tích đã tắt. Hãy lên dây bằng tai với các nút nốt dưới máy lên dây. Muốn dùng máy lên dây, hãy mở ứng dụng Finetune đã cài hoặc địa chỉ web.
+240	Không bật được micrô. Trên điện thoại, vào [Cài đặt] → [Ứng dụng] → [Finetune] → [Quyền] → [Micrô], chọn "Chỉ cho phép khi dùng ứng dụng", rồi mở lại ứng dụng.
+241	Không bật được micrô. Hãy cho phép micrô ở biểu tượng ổ khóa cạnh thanh địa chỉ (hoặc ⋮ → Cài đặt trang web), rồi tải lại.
+242	Bài luyện mẫu
+243	Bản nhạc MusicXML
+244	Không đọc được bản nhạc. Hãy kiểm tra đó có phải tệp MusicXML không.
+245	Không vẽ được bản nhạc.
+246	Bè này không có nốt có cao độ. Hãy chọn bè khác.
+247	Không mở được PDF.
+248	Bản nhạc dạng ảnh
+249	Nhấn [Bắt đầu luyện] để bật máy lên dây và tính cao độ. Bật máy đếm nhịp khi luyện để tính cả nhịp. Nhấn [Kết thúc] để xem kết quả.
+250	Âm chuẩn
+251	Tên nốt chuẩn
+252	Quãng tám của nốt chuẩn
+253	▶ Phát
+254	■ Dừng
+255	Lên dây bằng tai ngay cả trên máy tính bảng và điện thoại không có micrô (A4 =
+256	Hz)
+257	Buổi này
+258	Hôm nay
+259	Âm chuẩn:
+260	Chạm vào nốt bên dưới để nghe
+261	Chuyển bản nhạc ảnh hoặc PDF sang MusicXML bằng trình đọc để nghe mẫu
+262	Bản nhạc PDF và ảnh chỉ để xem. Dùng [chuyển đổi bằng trình đọc bản nhạc] phía trên để đổi sang MusicXML, khi đó có thể nghe mẫu và phân tích.
+263	Ảnh
+264	Đã khôi phục tốc độ, bè và đoạn lần trước.
+265	Không mở được bài. Hãy chạm lại.
+266	Mở
+267	Xóa
+268	Chạm lần nữa
+269	Không tìm thấy bài luyện.
+270	Không tìm thấy bản nhạc.
+271	Chưa có bản nhạc nào. Dùng [+ Thêm bản nhạc] để thêm MusicXML, PDF hoặc ảnh.
+272	Lưu trong tài khoản Claude của bạn. Cùng một danh sách trên mọi máy tính bảng hay PC.
+273	Thêm bản nhạc rồi luyện ngay từ đây.
+274	Chỉ hiện bè đã chọn.
+275	Hãy chọn bản nhạc để luyện
+276	Mở bản nhạc để luyện kèm máy lên dây bên cạnh. Xong thì nhấn [✕ Đóng bản nhạc].
+277	Mở tệp bản nhạc
+278	Luyện từ Bản nhạc của tôi
+279	Xem tất cả
+280	Chọn bản nhạc
+281	Đã đóng bản nhạc.
+282	Chuẩn ✓
+283	Gần đúng — thêm chút nữa vào giữa
+284	Cao ▼ hạ xuống chút
+285	Thấp ▲ nâng lên chút
+286	Đang chờ âm thanh…
+287	Quá nhỏ — đưa điện thoại lại gần hoặc đặt [Cài đặt] → Độ nhạy micrô thành "Cao"
+288	Nhấn [Bật máy lên dây] để bắt đầu nghe
+289	Nốt mẫu
+290	Chuẩn
+291	Gần đúng
+292	Cao
+293	Thấp
+294	Đang chờ âm thanh
+295	Quá nhỏ — lại gần hơn
+296	Nhấn (•) Bật máy lên dây bên dưới
+297	Đầu vào nhỏ
+298	Nốt mẫu:
+299	Mẫu
+300	Đã dừng phát mẫu.
+301	Chạm ô nhịp không dừng buổi luyện. Hãy nhấn [Dừng] trước.
+302	Trong ứng dụng Claude không dùng được micrô nên không nghe được bạn chơi. Dùng [Bật máy đếm nhịp] cho máy đếm nhịp và các nút nốt dưới máy lên dây để lên dây. Muốn dùng máy lên dây, hãy mở ứng dụng Finetune đã cài hoặc địa chỉ web.
+303	Không dùng được micrô nên không nghe được bạn chơi. Hãy kiểm tra đã cho phép dùng micrô chưa. Bạn vẫn có thể bật máy đếm nhịp bằng [Bật máy đếm nhịp].
+304	Đang chuẩn bị tiếng nhạc cụ…
+305	Kết thúc · xem kết quả
+306	■ Kết thúc · xem kết quả
+307	Đang ghi lại buổi luyện. Đang tính cao độ và nhịp.
+308	Đang ghi lại buổi luyện. Hiện chỉ tính cao độ; bật [Máy đếm nhịp] để tính cả nhịp.
+309	Dừng máy đếm nhịp
+310	Đang dùng cả máy đếm nhịp và máy lên dây.
+311	Đã bật máy đếm nhịp. Nhấn [Máy lên dây] để dùng thêm máy lên dây.
+312	Dừng
+313	Máy đếm nhịp đang chạy. Màn hình này không dùng được micrô nên không có máy lên dây hay phân tích. Hãy lên dây bằng [Âm chuẩn].
+314	Không dùng được micrô nên chỉ có máy đếm nhịp và con trỏ chạy. Máy lên dây và phân tích hoạt động khi mở Finetune bằng Chrome hoặc Edge trên PC.
+315	■ Dừng mẫu
+316	Đang phát mẫu. Vừa nghe vừa theo dõi con trỏ và tên nốt trên máy lên dây.
+317	Nốt dẫn đang phát. Hãy dùng tai nghe, nếu không nốt dẫn cũng bị phân tích.
+318	● Bắt đầu luyện
+319	Bạn đã theo đến hết bài. Thử lại với tốc độ khác nhé.
+320	Đã nghe hết bản mẫu. Giờ nhấn [Bắt đầu luyện] và chơi theo cùng tốc độ. Nếu khó, hãy giảm tốc độ rồi nghe lại.
+321	Hầu như không nhận được tiếng chơi. Hãy tăng độ nhạy micrô hoặc chơi gần micrô hơn.
+322	■ Tắt máy lên dây
+323	♪ Bật máy lên dây
+324	Trong khi phân tích buổi luyện, máy lên dây đã bật sẵn.
+325	Đã bật máy lên dây. Nhấn [Máy đếm nhịp] để dùng thêm máy đếm nhịp.
+326	Kết quả máy lên dây hiện khi nhận được từ 3 nốt trở lên. Hãy chơi nốt dài gần điện thoại.
+327	Rất tốt
+328	Tốt
+329	Luyện thêm chút nữa
+330	Thử lại thật chậm
+331	Phần lớn trúng giữa
+332	Kết quả buổi luyện với máy lên dây
+333	Nốt cần luyện thêm
+334	Nốt chuẩn
+335	Chi tiết từng nốt tiếp tục được lưu ở mục
+336	Độ chính xác theo nốt
+337	 bên dưới máy lên dây.
+338	■ Tắt máy đếm nhịp
+339	▶ Bật máy đếm nhịp
+340	Đếm vào
+341	Nhấn
+342	(•) Bật máy lên dây
+343	 bên dưới rồi chơi — mỗi nốt sẽ được lưu ở đây.
+344	Thanh lệch phải là chơi cao; lệch trái là chơi thấp.
+345	Nốt
+346	Cao độ TB
+347	Đúng · lần chạm đầu
+348	Nốt tròn
+349	Nốt trắng chấm dôi
+350	Nốt trắng
+351	Nốt đen chấm dôi
+352	Nốt đen
+353	Nốt móc đơn chấm dôi
+354	Nốt móc đơn
+355	Nốt móc kép chấm dôi
+356	Nốt móc kép
+357	Nốt móc ba
+358	Chùm ba nốt đen
+359	Chùm ba móc đơn
+360	Chùm ba móc kép
+361	Nốt dài
+362	Nốt ngắn khác
+363	Phách 1 (phách mạnh)
+364	Đúng phách
+365	Nghịch phách
+366	Sau dấu lặng
+367	Đảo phách
+368	Nốt ngắn sau nốt chấm dôi
+369	Chùm ba
+370	Dấu nối
+371	Không máy đếm nhịp
+372	Nửa sau phách (móc đơn)
+373	Chùm ba, nốt 2
+374	Chùm ba, nốt 3
+375	Móc kép, nốt 2
+376	Móc kép, nốt 4
+377	Không tìm thấy nốt để phân tích. Hãy kiểm tra bạn đã bắt đầu chơi sau phần đếm vào chưa.
+378	Xu hướng cao độ
+379	Xu hướng nhịp
+380	Nhìn chung hơi cao
+381	Nhìn chung hơi thấp
+382	Đều, đúng nhịp
+383	Hay vội (vào sớm)
+384	Hay kéo (vào muộn)
+385	Độ chính xác lần chạm đầu
+386	Thời gian tìm nốt
+387	Bấm đúng chỗ ngay
+388	Tìm một chút mới vào
+389	Mất nhiều thời gian tìm nốt
+390	Sửa sau khi bấm
+391	Vibrato
+392	Không
+393	Chơi không vibrato
+394	Không có nốt để chấm cao độ.
+395	Đều
+396	Theo trường độ
+397	Theo vị trí · mẫu
+398	Theo vị trí trong phách
+399	Không có nốt để chấm nhịp.
+400	Không có nốt nào được chơi
+401	Cao độ
+402	Vị trí ngón
+403	Tìm nốt
+404	Trượt vào
+405	Nốt sai
+406	Nhịp
+407	Ô nhịp
+408	Nốt bỏ sót
+409	Ổn định
+410	, chủ yếu vội
+411	, chủ yếu muộn
+412	 rồi luyện lại.
+413	Không có điểm yếu rõ rệt. Hãy thu hẹp độ cho phép (Cài đặt) để kiểm tra kỹ hơn.
+414	Lưu ý
+415	Sai/sót
+416	Hình nốt
+417	Vị trí
+418	Cao độ (c)
+419	Chạm đầu (c)
+420	Tìm (ms)
+421	Thời gian (ms)
+422	Kết quả
+423	Không có tiếng
+424	Không nhận được âm thanh
+425	Không nhận được lúc bắt đầu
+426	Sau khi luyện, xu hướng độ chính xác cao độ và nhịp sẽ hiện ở đây.
+427	Ngày
+428	Bài · đoạn
+429	Tốc độ
+430	Tự do
+431	Chạm lần nữa để xóa
+432	Đang đo… (khoảng 6 giây)
+433	Không nghe đủ tiếng tách. Hãy tăng âm lượng, hoặc vỗ tay nếu dùng tai nghe.
+434	Bài luyện mẫu (Son trưởng)
+435	Ví dụ luyện tập
+436	Không đổi được cỡ khi đang luyện. Hãy dừng rồi đổi.
+437	Chỉ phách
+438	Chùm ba
+439	Móc đơn chấm dôi + móc kép
+440	Móc kép + móc đơn chấm dôi
+441	Móc đơn + hai móc kép
+442	Hai móc kép + móc đơn
+443	Móc kép + móc đơn + móc kép
+444	Chùm sáu
+445	Hãy chọn bản nhạc để luyện trước.
+446	Hình dạng âm thanh và đường cao độ
+447	Bật máy lên dây để xem hình dạng âm thanh
+448	Nghe âm chuẩn
+449	C · C♯ · D … chạm để nghe nốt
+450	Mỗi nốt chơi khi máy lên dây đang bật
+451	Xóa
+452	Thu gọn độ chính xác theo nốt
+453	Mở rộng độ chính xác theo nốt
+454	Đang thu gọn — chạm để mở
+455	Độ chính xác
+456	Cao độ từng nốt (trên = cao, dưới = thấp)
+457	Dòng thời gian nhịp
+458	Lúc bắt đầu của từng nốt theo thứ tự. Trong dải giữa = đúng nhịp; bên dưới =
+459	vội (sớm)
+460	; bên trên =
+461	kéo (muộn)
+462	Muộn
+463	Sớm
+464	Nhạc cụ giọng C
+465	Piano · flute · violin
+466	Trumpet · clarinet
+467	Saxophone alto
+468	Tenor B♭
+469	Saxophone tenor
+470	Baritone E♭
+471	Saxophone baritone
+472	Clarinet A
+473	Soprano E♭
+474	Clarinet E♭
+475	Piccolo
+476	Contrabass · guitar
+477	Chế độ theo nhạc cụ
+478	Điều chỉnh cách ứng dụng nghe nhạc cụ hơi và đàn dây.
+479	Bỏ qua tiếng trượt của trombone và kèn đồng
+480	Các nốt đi qua khi kéo ống hoặc trượt glissando không được tính; chỉ nốt đến nơi mới được chấm.
+481	Chế độ tâm vibrato cho đàn dây
+482	Vibrato được chấm theo điểm giữa của dao động; lần chạm ngón đầu và thời gian tìm nốt được hiện riêng.
+483	Tự động
+484	Nhạc cụ dịch giọng
+485	Chọn ở đây nếu nhạc cụ của bạn kêu khác với nốt ghi. Nếu tệp bản nhạc có thông tin dịch giọng, ứng dụng sẽ tự đặt.
+486	Cao độ nốt La mà dàn nhạc của bạn dùng để lên dây.
+487	Hạ 1 Hz
+488	Nâng 1 Hz
+489	Luyện nhanh · kiểm tra
+490	Hình dạng âm thanh
+491	Bài luyện gam & quãng
+492	Luyện nhịp
+493	Cài đặt chi tiết
+494	Dùng tai nghe thì tiếng tách của máy đếm nhịp không lọt vào micrô nên kết quả chính xác hơn. Mọi âm thanh chỉ được phân tích trên thiết bị này — không ghi âm và không gửi đi đâu.
+495	Nhịp
+496	Quãng
+497	Dây buông
+498	Kéo vĩ
+499	Chuyển dây
+500	Nốt dài
+501	Lip slur
+502	Đánh lưỡi
+503	Cách diễn tấu
+504	Gam
+505	Hợp âm rải
+506	Gam nửa cung
+507	Bài dễ
+508	Thánh ca Giáng sinh
+509	Chủ đề cổ điển
+510	Chủ đề giao hưởng
+511	Cổ điển
+512	Sơ cấp
+513	Trung cấp
+514	Sơ cấp–trung cấp
+515	Sơ trung cấp
+516	Sơ trung cấp–trung cấp
+517	Độ trễ {0} ms
+518	— {0} Hãy chọn theo hình nốt ngắn nhất bạn đang luyện. Tiếng máy đếm nhịp không đổi.
+519	Cách chấm nhịp: {0}
+520	{0}. Bè {1}
+521	Bè {0}
+522	Bản nhạc này có {0} bè. Hãy chọn bè bạn chơi ở [Bè]. Hiện đang là bè '{1}'.
+523	{0} nửa cung (theo bản nhạc)
+524	Đã chuyển sang bè '{0}'. Nhạc cụ mẫu: '{1}'.
+525	Kết thúc {0}
+526	{0} ô nhịp · {1} nốt · {2}
+527	Ô nhịp lấy đà · {0}
+528	PDF · {0} trang
+529	{0} phút {1} giây
+530	{0} phút
+531	{0} giây
+532	{0} (quãng tám {1})
+533	({0}) đang phát
+534	{0} hoặc {1}
+535	Đã thêm '{0}' vào Bản nhạc của tôi. Lần sau hãy mở ngay từ [Bản nhạc của tôi].
+536	Đang mở '{0}'…
+537	Đã mở '{0}'. {1}
+538	Đã mở '{0}'.
+539	luyện {0}
+540	{0} lần
+542	Đang hiện tổng phổ. Con trỏ, phân tích và bản mẫu theo bè '{0}'.
+543	Đầu vào {0} dB
+545	Chạm ba lần để nghe từ ô nhịp {0} · Chạm một lần khi đang phát để dừng
+546	Phát mẫu từ ô nhịp {0}. Đoạn luyện cũng đổi thành bắt đầu từ ô nhịp {1}.
+547	Nhìn chung hơi cao (TB {0}c)
+548	Nhìn chung hơi thấp (TB {0}c)
+549	Thời gian {0} · nhận {1} nốt
+550	Trong ±{0}c: {1}/{2}
+551	Nốt trong ±{0}c:
+552	{0} hơi cao
+553	{0} hơi thấp
+554	{0} cao
+555	{0} thấp
+556	Máy đếm nhịp · ô nhịp {0}
+557	Ô nhịp {0}
+558	Đang luyện {0}
+559	Ô nhịp {0}–{1}
+560	ô nhịp {0}–{1}
+561	Ô nhịp {0} {1}
+562	ban đầu {0}c
+563	Bắt đầu trong ±{0} ms: {1}/{2}
+564	Lần chạm đầu trong ±{0}c: {1}/{2}
+565	Nốt trượt vào: {0}
+566	{0} nốt · chấm theo tâm
+567	{0} nốt
+568	TB {0}c
+569	dao động ±{0}c
+570	chạm đầu TB {0}c
+571	tìm {0} ms
+572	Vội {0}
+573	Kéo {0}
+574	sai số TB {0} ms
+575	trong phạm vi {0}/{1}
+576	xu hướng {0} ms (− = sớm, + = muộn)
+577	{0} điểm
+578	Đúng {0}
+579	Lưu ý {0}
+580	Sai/sót {0}
+581	Cao độ {0}%, nhịp {1}%. Hãy thử lại với tốc độ tăng lên {2}.
+582	{0} — hãy chơi dài các nốt này và nhìn máy lên dây để tìm lại điểm giữa.
+583	cao {0}
+584	thấp {0}
+585	: tâm cao độ dịch chuyển trong một nốt (±{0}c). Hãy giữ tốc độ và lực kéo vĩ đều.
+586	: cao độ dao động nhiều trong một nốt (±{0}c). Hãy kiểm tra bằng nốt dài không vibrato.
+587	{0} — chỗ chạm ngón đầu tiên đã lệch trước khi bạn sửa bằng tai. Hãy chậm rãi đặt và nhấc ngón chỉ ở nốt này để nhớ vị trí.
+588	ban đầu {0}c → cuối {1}
+589	{0} — mất thời gian để tìm đúng chỗ. Hãy luyện riêng động tác chuyển ngón từ nốt trước sang nốt này.
+590	Cao độ cuối đã đúng, nhưng có {0} nốt chạm đầu tiên ngoài phạm vi ({1} nốt sửa bằng tai). Hãy tìm chúng ở cột 'Chạm đầu' trong bảng và chậm rãi đặt-nhấc ngón chỉ ở những nốt đó.
+591	{0} nốt được trượt vào từ dưới hoặc trên. Hãy đặt sẵn ngón và hạ xuống chính xác cùng lúc với vĩ. (Không tính nốt có ký hiệu glissando.)
+592	{0}. {1} (nốt ghi → nốt chơi)
+593	{0} ({1} lần)
+594	: lệch trung bình {0} ms{1}. Hãy luyện riêng nhịp này ở tốc độ {2}.
+595	{0} có độ chính xác thấp nhất. Hãy thu hẹp đoạn luyện thành
+596	Không nhận được âm thanh ở {0} nốt. Có thể bạn đã nghỉ hoặc chơi quá nhỏ.
+598	Nốt sai: đã chơi {0}
+599	Cao độ {0}
+600	Nhịp {0}
+601	Thời gian {0}
+602	{0} (trong phạm vi)
+603	{0} (cao)
+604	{0} (thấp)
+605	{0} (sớm)
+606	{0} (muộn)
+607	Chạm đầu {0}c → cuối {1}c
+608	Vibrato ±{0}c
+609	{0} (ô nhịp {1})
+610	{0} lần gần nhất
+611	Đã hiệu chỉnh: {0} ms (đo {1} lần)
+612	Nhịp máy đếm nhịp: {0} (chạm để đổi)
+613	{0} nốt · {1} chuẩn
+615	Đêm thánh vô cùng
+616	Grieg "Trong cung điện vua núi" · chủ đề
+618	Joy to the World (Muôn dân hãy vui)
+620	Row, Row, Row Your Boat (hát nối)
+622	Chủ đề Largo (Giao hưởng Thế giới mới)
+623	Cầu London
+624	Ông MacDonald có một nông trại
+625	Mary có một chú cừu non
+626	Mozart "Eine kleine Nachtmusik" chương 1 · mở đầu
+627	Mozart Giao hưởng số 40, chương 1 · mở đầu
+628	Minuet Son trưởng
+629	Ngôi sao nhỏ (Twinkle, Twinkle)
+630	Beethoven Giao hưởng số 5, chương 1 · mở đầu
+635	Jingle Bells (điệp khúc)
+636	Chủ đề Canon
+637	Kìa con bướm vàng (Frère Jacques)
+638	Kìa con bướm vàng (hát nối)
+639	Haydn Giao hưởng số 94 "Ngạc nhiên", chương 2 · chủ đề
+641	Ode to Joy (Khúc hoan ca)
+642	Nốt dài trên dây buông
+643	Kéo vĩ theo nhịp trên dây buông
+644	Nốt cộng hưởng
+645	Vị trí ngón (thế bấm 1)
+646	Gam trưởng, hai quãng tám
+647	Gam trưởng, một quãng tám · 12 giọng
+648	Chuyển dây (dây buông)
+649	Gam thứ hòa âm · 12 giọng
+650	Quãng ba · 12 giọng
+651	Quãng bốn và quãng năm · 12 giọng
+652	Nốt dài 2 · đi xuống từng nửa cung
+653	Nốt dài 3 · to dần và nhỏ dần · 12 giọng
+654	Nốt dài · gam ở 12 giọng
+655	Nhịp 1 · nốt chấm dôi và dấu lặng · 12 giọng
+656	Nhịp 2 · đảo phách · 12 giọng
+657	Lip slur 1 · hai nốt
+658	Lip slur 2 · ba nốt
+659	Lip slur 3 · lên xuống nhanh
+660	Gam nửa cung (C4–C5)
+661	Gam nửa cung (B♭2–B♭3)
+662	Luyến và đánh lưỡi xen kẽ · 12 giọng
+663	Hợp âm rải (1-3-5-8) · 12 giọng
+664	Gam trưởng · 12 giọng
+665	Đánh lưỡi · 12 giọng
+666	Mỗi nốt của gam giữ 4 phách, lần lượt từng giọng. Kiểm tra bằng máy lên dây để nốt ♯ và ♭ không chao.
+667	Xây dựng âm vực trầm bằng cách đi xuống từng nửa cung.
+668	Giữ các piston ghi phía trên, chỉ dùng môi chuyển giữa hai nốt. Luyến thật mượt.
+669	Ba nốt lên xuống với cùng thế piston. Nốt cao dùng tốc độ hơi, không dùng sức.
+670	Lên một quãng tám rồi xuống. Lúc đầu chậm, tiếng đều.
+671	Nhảy qua các nốt hợp âm để luyện cảm giác cao độ.
+672	Nốt 1–5 của mỗi giọng bằng nốt đen và móc đơn. Lưỡi nhẹ, tiếng dài.
+673	Tìm chính xác từng nốt khi nhảy quãng ba.
+674	Khớp chính xác piston và lưỡi.
+675	Dân ca Pháp. Cùng giọng với bản trombone nên có thể thổi chung.
+676	Chủ đề Giao hưởng số 9 của Beethoven. Có thể thổi cùng bản trombone.
+677	Giai điệu thánh ca Mỹ (1829). Nhịp 3/4, bắt đầu bằng ô nhịp lấy đà.
+678	Từ thế 1 đến thế 7 theo từng nửa cung. Kiểm tra cao độ ở mỗi thế.
+679	Giữ ống kéo ở thế ghi phía trên, chỉ dùng môi chuyển giữa hai nốt.
+680	Ba nốt lên xuống ở cùng một thế. Ống kéo không di chuyển.
+681	Chuyển chính xác từng thế một.
+682	Dân ca Pháp. Cùng giọng với bản trumpet nên có thể thổi chung.
+683	Chủ đề Giao hưởng số 9 của Beethoven. Có thể thổi cùng bản trumpet.
+684	Bài đầu tiên với ba nốt. Hãy nối tiếng thật đều.
+685	Luyện chuyển giữa nốt trầm và nốt giữa.
+686	Học nhịp chấm dôi.
+687	Hai người vào cách nhau 2 ô nhịp sẽ thành hát nối.
+688	Nhịp 6/8. Bài hát nối, hai người vào cách nhau 2 ô nhịp.
+689	Bài hát legato chậm. Nối các nốt không ngắt quãng.
+690	Luyện đánh lưỡi bằng nốt lặp lại.
+691	Nhịp 6/8. Đừng để nốt ngân dài bị tụt cao độ.
+692	Dòng đầu đi xuống theo gam trưởng. Rất hợp để thổi sau khi luyện gam.
+693	Giọng thứ nhịp 3/4. Chú ý cao độ các nốt có dấu thăng (♯).
+694	Trích "Sổ tay âm nhạc cho Anna Magdalena" của Bach (C. Petzold sáng tác). Nốt móc đơn đều.
+695	4 ô nhịp đầu: nốt dài để luyện cao độ. 4 ô nhịp sau: luyện nhảy quãng.
+696	Rất chậm. Mỗi hơi hát 2 ô nhịp.
+697	Nốt 1·3·5·8 nhỏ → to → nhỏ. Kim máy lên dây vẫn ở giữa dù âm lượng thay đổi.
+698	Hình dung trước nốt nhảy xa trong đầu rồi mới thổi.
+699	Nốt đen chấm dôi dài, nốt móc đơn theo sau ngắn.
+700	Chơi rõ các nốt bắt đầu giữa hai phách.
+701	Nốt có dấu luyến thì nối, còn lại đánh lưỡi từng nốt.
+702	Lip slur 2 nhanh bằng nốt móc đơn. Giữ các piston ghi phía trên, chỉ đổi tốc độ hơi.
+703	Lip slur 2 nhanh bằng nốt móc đơn. Giữ ống kéo ở thế ghi phía trên, chỉ đổi tốc độ hơi.
+704	Bài đầu tiên chỉ dùng năm nốt (Đô–Son). Nốt lặp lại thì ngắt nhẹ bằng lưỡi.
+705	Bài rất ngắn gồm ba nốt. Nốt móc đơn đánh lưỡi ngắn và nhẹ.
+706	Đừng để tiếng nhỏ đi khi phần giữa xuống nốt trầm.
+707	Nhanh và vui. Mọi nốt đen dài bằng nhau.
+708	Luyện vào sau dấu lặng. Nốt tròn giữ đủ 4 phách.
+709	Một nốt dài dùng hết vĩ một cách đều. Không ngắt hay rung khi chuyển dây. Dây buông cũng tiện để kiểm tra lên dây.
+710	Thêm từng ngón một và bấm lặp lại cùng chỗ. Khi bật chế độ đàn dây, "lần chạm đầu" cho biết chỗ bấm đầu tiên có đúng không.
+711	Khi bấm đúng chỗ, dây buông bên cạnh sẽ ngân theo. Tìm tiếng ngân bằng tai rồi kiểm tra bằng máy lên dây.
+712	Một lần bằng nốt trắng, một lần bằng nốt đen. Ở chỗ nửa cung (nốt 3–4 và 7–8) đặt ngón sát nhau.
+713	Hai quãng tám từ dây buông thấp nhất. Cao độ liền mạch khi chuyển dây.
+714	Dân ca Pháp. Bài đầu tiên để kiểm tra dây buông và vị trí ngón.
+715	Chủ đề Giao hưởng số 9 của Beethoven.
+716	Legato với vĩ dài. Không ngắt giữa các nốt.
+717	Nhịp 6/8. Đừng để nốt dài bị tụt cao độ.
+718	C. Petzold sáng tác. Kéo vĩ đều ở nốt móc đơn.
+719	Nửa đầu nốt dài để luyện cao độ, nửa sau luyện chuyển ngón.
+720	Bài ba nốt. Nốt móc đơn kéo vĩ ngắn.
+721	Bài đầu tiên với ba nốt. Kéo vĩ đều.
+722	Bài dùng cả bốn ngón trên một dây.
+723	Kiểm tra cao độ ở chỗ chuyển sang dây thấp hơn.
+724	Luyện bắt đầu kéo vĩ sau dấu lặng.
+725	Lặp lại cùng một nốt với vĩ ngắn.
+726	Rất chậm, kéo vĩ dài như đang hát.
+727	Giọng thứ nhịp 3/4. Bấm chính xác các nốt có dấu thăng (♯).
+728	Tay trái nghỉ; chỉ tay phải (vĩ). Nốt càng ngắn dùng càng ít vĩ, ở giữa vĩ.
+729	Chuyển dây bằng độ cao khuỷu tay, cổ tay thả lỏng. Hai nốt dưới dấu luyến kéo trong một vĩ.
+730	Nốt 6–7 cách nhau xa. Kiểm tra bằng máy lên dây.
+731	Mô-típ "Định mệnh". Lấy hơi (chuẩn bị vĩ) ở dấu lặng móc đơn, rồi chơi ba nốt ngắn và mạnh như nhau.
+732	Bắt đầu rất nhỏ, rồi bất ngờ to ở nốt cuối ô nhịp 6 (ngạc nhiên!). Từng cặp móc đơn đều nhau.
+733	4 ô nhịp đầu do toàn bộ đàn dây chơi. Nốt đen kéo vĩ mạnh và ngắn; dấu lặng chính xác.
+734	Chủ đề violin I. Cặp móc đơn nhẹ, hơi dựa vào nốt đen. Kiểm tra cao độ nốt B♭ cao.
+735	Trích tổ khúc "Peer Gynt". Lúc đầu rất nhỏ và ngắn (cello và bassoon bắt đầu). Kiểm tra các nửa cung (E♯, C) bằng máy lên dây, quen rồi hãy tăng tốc độ.
+736	Nốt thứ 7 được nâng lên nửa cung. Nhớ kiểm tra cao độ nốt đó bằng máy lên dây.
+737	Mỗi giọng có tên ghi trên ô nhịp đầu tiên của nó. Muốn luyện một giọng, hãy nhập số ô nhịp của giọng đó vào [Đoạn luyện tập].
+738	Giai điệu chủ đề đã rút gọn; cường độ, nốt hoa mỹ và quãng tám có thể khác bè thật.
+739	+ hai nốt
+740	+ ba nốt
+741	Quãng năm
+747	Giai điệu G. F. Handel, L. Mason soạn lại (1839)
+755	Dây buông + một nốt
+756	Dây buông ngân theo
+757	Dây kế tiếp: dây buông + một nốt
+758	Dân ca Đức
+759	Từng hai nốt, nối liền
+760	Đồng dao Mỹ (1830)
+761	Dân ca Mỹ (thế kỷ 18)
+762	Thánh ca người Mỹ gốc Phi
+763	Đồng dao truyền thống Anh
+764	Giai điệu truyền thống Anh (thế kỷ 16)
+765	Truyền thống (Row, Row, Row Your Boat)
+766	Cùng nốt với dây buông bên cạnh
+767	Đi lên
+768	Đồng dao truyền thống
+769	Giai điệu truyền thống (New Britain)
+770	Bài luyện có sẵn của Finetune
+771	Dân ca Pháp
+772	Dân ca Pháp (thế kỷ 18)
+773	Dây {0}
+774	Dây {0}
+775	Thế bấm {0}
+776	quãng bốn
+778	Ô nhịp
+779	Tốc độ ♩
+614	{0} ({1} cent)

@@ -3,16 +3,26 @@
 const $ = (id) => document.getElementById(id);
 /* ---------- language: Korean source text, English shown by translating what reaches the screen ----------
    LANG comes from the saved choice (practice-coach-ui-lang) or the device language. In Korean nothing below runs. */
+const LANGS = [['ko','한국어'],['en','English'],['ja','日本語'],['zh-CN','简体中文'],['zh-TW','繁體中文'],['es','Español'],['pt','Português'],['fr','Français'],['de','Deutsch'],['it','Italiano'],['ru','Русский'],['id','Bahasa Indonesia'],['vi','Tiếng Việt'],['th','ไทย']];
+function pickLang(n){ n = String(n || '').toLowerCase();
+  if (/^zh[-_](tw|hk|mo|hant)/.test(n)) return 'zh-TW'; if (/^zh/.test(n)) return 'zh-CN';
+  if (n === 'in' || /^in[-_]/.test(n)) return 'id';
+  const b = n.split(/[-_]/)[0]; return LANGS.some(l => l[0] === b) ? b : null; }
 const LANG = (() => { let v = ''; try { v = localStorage.getItem('practice-coach-ui-lang') || ''; } catch(e) {}
-  if (v === 'ko' || v === 'en') return v; const n = (navigator.languages && navigator.languages[0]) || navigator.language || 'ko'; return /^ko/i.test(n) ? 'ko' : 'en'; })();
-const LOC = LANG === 'ko' ? 'ko-KR' : 'en-US';
+  if (LANGS.some(l => l[0] === v)) return v;
+  for (const n of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language])) { const l = pickLang(n); if (l) return l; }
+  return 'en'; })();
+const LOC = { ko:'ko-KR', en:'en-US', pt:'pt-BR' }[LANG] || LANG;
 const HANGUL = /[\uAC00-\uD7A3]/;
 const I18N = (() => {
   if (LANG === 'ko') return null;
   let D = {}; try { D = JSON.parse(document.getElementById('i18nData').textContent); } catch(e) {}
-  const T = D.t || {}, cache = new Map();
+  // keys are the Korean texts; each language has its translations in the same order (empty = use English)
+  const V = (D.v && D.v[LANG]) || [], VE = (D.v && D.v.en) || [], PV = (D.pv && D.pv[LANG]) || [], PVE = (D.pv && D.pv.en) || [];
+  const T = {}; (D.k || []).forEach((k, i) => { const x = V[i] || VE[i]; if (x != null && x !== '') T[k] = x; });
+  const cache = new Map();
   const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const P = (D.p || []).map(([ko, en]) => { const lit = ko.replace(/\{\d\}/g, '').length; const order = [];
+  const P = (D.pk || []).map((ko, i) => { const en = PV[i] || PVE[i] || ko; const lit = ko.replace(/\{\d\}/g, '').length; const order = [];
     const re = new RegExp('^' + ko.split(/(\{\d\})/).map(part => { const m = part.match(/^\{(\d)\}$/); if (m) { order.push(+m[1]); return '(.*?)'; } return reEsc(part); }).join('') + '$', 's');
     return { re, en, order, lit }; }).sort((a, b) => b.lit - a.lit);
   const ctxKeys = (el) => { const out = []; for (let i = 0; el && i < 4; i++, el = el.parentElement) { if (el.id) out.push(el.id); if (el.classList) for (const c of el.classList) out.push(c); } return out; };
@@ -45,6 +55,9 @@ const I18N = (() => {
   }
   function start(){
     document.documentElement.lang = LANG; document.title = 'Finetune';
+    // short labels in the wide-screen header come from CSS; give them the translated words
+    const rs = document.documentElement.style, q = (k) => JSON.stringify(T[k] || k);
+    rs.setProperty('--lbl-bars', q('마디 (머리줄)')); rs.setProperty('--lbl-tempo', q('템포 ♩')); rs.setProperty('--lbl-metro', q('메트로놈'));
     walk(document.body);
     new MutationObserver((ms) => { for (const m of ms) {
       if (m.type === 'characterData') doText(m.target);
@@ -64,8 +77,10 @@ if (I18N) I18N.start();
 /* language picker in Settings: saved separately from other settings; the page reloads in the new language */
 function savedLang(){ try { return localStorage.getItem('practice-coach-ui-lang') || ''; } catch(e) { return ''; } }
 function setLang(v){ if (v === savedLang()) return; try { if (v) localStorage.setItem('practice-coach-ui-lang', v); else localStorage.removeItem('practice-coach-ui-lang'); } catch(e) {} location.reload(); }
+const AUTO = { ko:'자동 (기기 언어)', en:'Auto (device language)', ja:'自動 (端末の言語)', 'zh-CN':'自动 (设备语言)', 'zh-TW':'自動 (裝置語言)', es:'Automático (idioma del dispositivo)', pt:'Automático (idioma do aparelho)', fr:'Automatique (langue de l\'appareil)', de:'Automatisch (Gerätesprache)', it:'Automatico (lingua del dispositivo)', ru:'Авто (язык устройства)', id:'Otomatis (bahasa perangkat)', vi:'Tự động (ngôn ngữ máy)', th:'อัตโนมัติ (ภาษาของเครื่อง)' };
+function langOptions(){ return `<option value="">${AUTO[LANG] || AUTO.en}</option>` + LANGS.map(([c, n]) => `<option value="${c}">${n}</option>`).join(''); }
 (() => { const sel = document.getElementById('langSel'); if (!sel) return;
-  sel.value = savedLang(); if (I18N) sel.options[0].textContent = 'Auto (device language)';
+  sel.innerHTML = langOptions(); sel.value = savedLang();
   sel.addEventListener('change', () => setLang(sel.value)); })();
 const NAMES = ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
 const SOLFA = ['도','도♯','레','미♭','미','파','파♯','솔','라♭','라','시♭','시'];
@@ -2215,7 +2230,7 @@ function buildModeSheet(openDetail){
       <div class="ms-a4"><button type="button" class="btn sm" id="msA4Down" aria-label="1Hz 내리기">−</button><b class="num" id="msA4">440</b><span>Hz</span><button type="button" class="btn sm" id="msA4Up" aria-label="1Hz 올리기">+</button></div></div>
       <div class="ms-seg ms-a4q" id="msA4Quick"><button type="button" data-v="440">440</button><button type="button" data-v="441">441</button><button type="button" data-v="442">442</button><button type="button" data-v="443">443</button></div></div>
     <div class="ms-card"><div class="ms-row"><span class="ms-ic">${ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>')}</span><div class="ms-t"><b>언어 · Language</b></div></div>
-      <div class="ms-seg" id="msLang" role="radiogroup" aria-label="Language" data-no-i18n><button type="button" data-v="">${I18N ? 'Auto' : '자동'}</button><button type="button" data-v="ko">한국어</button><button type="button" data-v="en">English</button></div></div>
+      <select class="inp ms-lang" id="msLang" aria-label="Language" data-no-i18n>${langOptions()}</select></div>
     <div class="ms-sub">빠른 연습 · 점검</div>
     <div class="ms-grid">
       <button type="button" data-go="tuner">${ic('<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l3-6"/><circle cx="12" cy="16" r="1.3" class="fill"/>')}<span>튜너</span></button>
@@ -2236,7 +2251,7 @@ function buildModeSheet(openDetail){
   $('msString').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('stringMode', b.dataset.v); };
   $('msTrans').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('transpose', b.dataset.v); };
   $('msA4Quick').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('a4', b.dataset.v); };
-  $('msLang').onclick = (ev) => { const b = ev.target.closest('button'); if (b) setLang(b.dataset.v); };
+  $('msLang').onchange = (ev) => setLang(ev.target.value);
   $('msA4Down').onclick = () => fire('a4', Math.max(415, S.a4 - 1)); $('msA4Up').onclick = () => fire('a4', Math.min(450, S.a4 + 1));
   el.querySelector('.ms-grid').onclick = (ev) => {
     const b = ev.target.closest('button'); if (!b) return; const go = b.dataset.go; closeModeSheet();
@@ -2255,7 +2270,7 @@ function syncModeSheet(){
   $('msString').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === S.stringMode));
   $('msTrans').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === +S.transpose));
   $('msA4').textContent = S.a4;
-  $('msLang').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === savedLang()));
+  $('msLang').value = savedLang();
   $('msA4Quick').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === +S.a4));
 }
 
