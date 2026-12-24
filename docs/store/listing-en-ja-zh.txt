@@ -1,8 +1,8 @@
 Finetune – Google Play 스토어 등록정보 다국어 문구
 (Play Console → 기본 스토어 등록정보 → '수정할 언어 선택' → 번역 추가 → 각 언어 선택 후 붙여 넣기)
 
-※ 각 언어 설명 맨 끝의 "앱 화면 언어" 안내 한 줄은, 앱 화면에 그 언어가 추가되면 지우세요.
-   (앱 화면은 한국어·영어만 있어서, 일본어·중국어 설명에는 그 안내를 남겨 둡니다)
+※ 각 언어 설명 맨 끝 한 줄은 "앱 화면 언어" 안내입니다.
+   (v60부터 앱 화면이 14개 언어라서, 각 언어 끝 줄은 "이 언어로 나옴" 안내로 바뀌었습니다)
 
 
 ════════════════════════════════════════
@@ -46,7 +46,7 @@ TIPS
 • Listening to the metronome through earphones makes rhythm analysis more accurate
 • Export scores from MuseScore or other notation apps as MusicXML to get note-by-note feedback
 
-* The app is available in English and Korean (it follows your phone's language; you can change it in Settings).
+* The app is available in 14 languages, including English. It follows your phone's language, and you can change it in Settings.
 
 
 ════════════════════════════════════════
@@ -90,7 +90,7 @@ Finetune（ファインチューン）は、楽器の練習をサポートする
 • メトロノームをイヤホンで聴くと、リズム分析がより正確になります
 • MuseScore などの楽譜ソフトで MusicXML として書き出した楽譜を開くと、音符ごとの採点ができます
 
-※ アプリの画面は英語と韓国語に対応しています。
+※ アプリの画面は日本語を含む14言語に対応しています。スマートフォンの言語に合わせて表示され、設定から変更することもできます。
 
 
 ════════════════════════════════════════
@@ -134,7 +134,7 @@ Finetune 是一款乐器练习教练应用。在你演奏时，它会聆听并�
 • 用耳机听节拍器，节奏分析会更准确
 • 在 MuseScore 等打谱软件中导出为 MusicXML 的乐谱，可进行逐音符评分
 
-※ 应用界面支持英语和韩语。
+※ 应用界面支持包括简体中文在内的14种语言。会跟随手机语言显示，也可以在设置中更改。
 
 
 ════════════════════════════════════════
@@ -178,4 +178,4 @@ Finetune 是一款樂器練習教練 App。在你演奏時，它會聆聽並告�
 • 用耳機聽節拍器，節奏分析會更準確
 • 在 MuseScore 等打譜軟體中匯出為 MusicXML 的樂譜，可進行逐音符評分
 
-※ App 介面支援英文和韓文。
+※ App 介面支援包括繁體中文在內的 14 種語言。會跟隨手機語言顯示，也可以在設定中變更。

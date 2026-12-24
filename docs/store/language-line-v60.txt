@@ -1,0 +1,42 @@
+Play Console 스토어 설명 — 맨 끝 한 줄만 바꾸기 (v60, 앱 화면 14개 언어)
+
+각 언어의 '자세한 설명' 맨 끝 줄을 지우고 아래 줄로 바꿔 넣으세요.
+
+■ English (en-US)
+* The app is available in 14 languages, including English. It follows your phone's language, and you can change it in Settings.
+
+■ 日本語 (ja-JP)
+※ アプリの画面は日本語を含む14言語に対応しています。スマートフォンの言語に合わせて表示され、設定から変更することもできます。
+
+■ 简体中文 (zh-CN)
+※ 应用界面支持包括简体中文在内的14种语言。会跟随手机语言显示，也可以在设置中更改。
+
+■ 繁體中文 (zh-TW)
+※ App 介面支援包括繁體中文在內的 14 種語言。會跟隨手機語言顯示，也可以在設定中變更。
+
+■ Español (es-419)
+* La app está disponible en 14 idiomas, incluido el español. Usa el idioma de tu teléfono y puedes cambiarlo en Ajustes.
+
+■ Português (pt-BR)
+* O app está disponível em 14 idiomas, incluindo o português. Ele segue o idioma do seu celular, e você pode mudar nas Configurações.
+
+■ Français (fr-FR)
+* L'application est disponible en 14 langues, dont le français. Elle suit la langue de votre téléphone, et vous pouvez la changer dans les Réglages.
+
+■ Deutsch (de-DE)
+* Die App ist in 14 Sprachen verfügbar, auch auf Deutsch. Sie folgt der Sprache deines Handys; du kannst sie in den Einstellungen ändern.
+
+■ Italiano (it-IT)
+* L'app è disponibile in 14 lingue, tra cui l'italiano. Segue la lingua del telefono e puoi cambiarla nelle Impostazioni.
+
+■ Русский (ru-RU)
+* Приложение доступно на 14 языках, включая русский. Оно использует язык телефона, а сменить его можно в Настройках.
+
+■ Bahasa Indonesia (id)
+* Aplikasi tersedia dalam 14 bahasa, termasuk bahasa Indonesia. Mengikuti bahasa ponsel Anda, dan bisa diubah di Pengaturan.
+
+■ Tiếng Việt (vi)
+* Ứng dụng có 14 ngôn ngữ, gồm cả tiếng Việt. Ứng dụng theo ngôn ngữ của điện thoại, và bạn có thể đổi trong Cài đặt.
+
+■ ไทย (th)
+* แอปรองรับ 14 ภาษา รวมถึงภาษาไทย แสดงตามภาษาของโทรศัพท์ และเปลี่ยนได้ในการตั้งค่า
