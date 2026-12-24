@@ -1,5 +1,5 @@
 Finetune – Google Play 스토어 등록정보 추가 언어 문구 (9개 언어)
-(각 설명 맨 끝 "앱 화면 언어" 안내 한 줄은, 앱 화면에 그 언어가 생기면 지우세요)
+(각 설명 맨 끝 "앱 화면 언어" 안내 한 줄: 앱은 영어·한국어 지원. 그 언어 화면이 생기면 고치세요)
 
 ════════════════════════════════════════
 ■ 스페인어(중남미) Español (Latinoamérica)  [Play Console 언어 코드: es-419]
@@ -42,7 +42,7 @@ CONSEJOS
 • Escuchar el metrónomo con auriculares hace más preciso el análisis del ritmo
 • Exporta partituras como MusicXML desde MuseScore u otros programas para recibir evaluación nota por nota
 
-* Por ahora la interfaz de la app está en coreano. Pronto estará disponible en inglés.
+* La app está disponible en inglés y coreano.
 
 
 ════════════════════════════════════════
@@ -86,7 +86,7 @@ DICAS
 • Ouvir o metrônomo com fones de ouvido deixa a análise de ritmo mais precisa
 • Exporte partituras como MusicXML no MuseScore ou em outros programas para ter avaliação nota por nota
 
-* Por enquanto a interface do app está em coreano. Em breve estará disponível em inglês.
+* O app está disponível em inglês e coreano.
 
 
 ════════════════════════════════════════
@@ -130,7 +130,7 @@ CONSEILS
 • Écouter le métronome avec des écouteurs rend l'analyse du rythme plus précise
 • Exportez vos partitions en MusicXML depuis MuseScore ou un autre logiciel pour une évaluation note par note
 
-* L'interface de l'application est pour l'instant en coréen. L'anglais arrive bientôt.
+* L'application est disponible en anglais et en coréen.
 
 
 ════════════════════════════════════════
@@ -174,7 +174,7 @@ TIPPS
 • Mit Kopfhörern für das Metronom wird die Rhythmus-Analyse genauer
 • Exportiere Noten aus MuseScore oder anderen Notenprogrammen als MusicXML, um Feedback für jeden einzelnen Ton zu bekommen
 
-* Die Oberfläche der App ist derzeit auf Koreanisch. Englisch folgt in Kürze.
+* Die App ist auf Englisch und Koreanisch verfügbar.
 
 
 ════════════════════════════════════════
@@ -218,7 +218,7 @@ CONSIGLI
 • Ascoltare il metronomo con gli auricolari rende più precisa l'analisi del ritmo
 • Esporta gli spartiti in MusicXML da MuseScore o da altri programmi per una valutazione nota per nota
 
-* Per ora l'interfaccia dell'app è in coreano. L'inglese arriverà presto.
+* L'app è disponibile in inglese e coreano.
 
 
 ════════════════════════════════════════
@@ -262,7 +262,7 @@ Finetune — это тренер для занятий на вашем инст�
 • Если слушать метроном в наушниках, анализ ритма будет точнее
 • Экспортируйте ноты в MusicXML из MuseScore или другой нотной программы, чтобы получать оценку каждой ноты
 
-* Сейчас интерфейс приложения на корейском языке. Английская версия скоро появится.
+* Приложение доступно на английском и корейском языках.
 
 
 ════════════════════════════════════════
@@ -306,7 +306,7 @@ TIPS
 • Mendengarkan metronom lewat earphone membuat analisis ritme lebih akurat
 • Ekspor partitur sebagai MusicXML dari MuseScore atau aplikasi notasi lain untuk mendapatkan penilaian per not
 
-* Saat ini tampilan aplikasi masih berbahasa Korea. Bahasa Inggris segera hadir.
+* Aplikasi tersedia dalam bahasa Inggris dan Korea.
 
 
 ════════════════════════════════════════
@@ -350,7 +350,7 @@ MẸO
 • Nghe máy đếm nhịp bằng tai nghe giúp phân tích nhịp chính xác hơn
 • Xuất bản nhạc dạng MusicXML từ MuseScore hoặc phần mềm ký âm khác để được chấm từng nốt
 
-* Hiện tại giao diện ứng dụng đang là tiếng Hàn. Tiếng Anh sẽ sớm có.
+* Ứng dụng có tiếng Anh và tiếng Hàn.
 
 
 ════════════════════════════════════════
@@ -394,5 +394,5 @@ Finetune คือโค้ชฝึกซ้อมสำหรับเคร�
 • ฟังเมโทรนอมผ่านหูฟังจะช่วยให้วิเคราะห์จังหวะได้แม่นยำขึ้น
 • ส่งออกโน้ตเพลงเป็น MusicXML จาก MuseScore หรือโปรแกรมเขียนโน้ตอื่น เพื่อรับการประเมินทีละโน้ต
 
-* ขณะนี้หน้าจอแอปยังเป็นภาษาเกาหลี ภาษาอังกฤษจะมาเร็ว ๆ นี้
+* แอปรองรับภาษาอังกฤษและภาษาเกาหลี
 
