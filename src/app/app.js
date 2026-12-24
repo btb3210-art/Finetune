@@ -1,6 +1,72 @@
 (function(){
 "use strict";
 const $ = (id) => document.getElementById(id);
+/* ---------- language: Korean source text, English shown by translating what reaches the screen ----------
+   LANG comes from the saved choice (practice-coach-ui-lang) or the device language. In Korean nothing below runs. */
+const LANG = (() => { let v = ''; try { v = localStorage.getItem('practice-coach-ui-lang') || ''; } catch(e) {}
+  if (v === 'ko' || v === 'en') return v; const n = (navigator.languages && navigator.languages[0]) || navigator.language || 'ko'; return /^ko/i.test(n) ? 'ko' : 'en'; })();
+const LOC = LANG === 'ko' ? 'ko-KR' : 'en-US';
+const HANGUL = /[\uAC00-\uD7A3]/;
+const I18N = (() => {
+  if (LANG === 'ko') return null;
+  let D = {}; try { D = JSON.parse(document.getElementById('i18nData').textContent); } catch(e) {}
+  const T = D.t || {}, cache = new Map();
+  const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const P = (D.p || []).map(([ko, en]) => { const lit = ko.replace(/\{\d\}/g, '').length; const order = [];
+    const re = new RegExp('^' + ko.split(/(\{\d\})/).map(part => { const m = part.match(/^\{(\d)\}$/); if (m) { order.push(+m[1]); return '(.*?)'; } return reEsc(part); }).join('') + '$', 's');
+    return { re, en, order, lit }; }).sort((a, b) => b.lit - a.lit);
+  const ctxKeys = (el) => { const out = []; for (let i = 0; el && i < 4; i++, el = el.parentElement) { if (el.id) out.push(el.id); if (el.classList) for (const c of el.classList) out.push(c); } return out; };
+  function tr(s, el, depth){
+    if (!s || !HANGUL.test(s)) return s;
+    depth = depth || 0; if (depth > 5) return s;
+    const lead = s.match(/^\s*/)[0], trail = s.slice(lead.length).match(/\s*$/)[0], core = s.slice(lead.length, s.length - trail.length);
+    if (el) for (const k of ctxKeys(el)) { const v = T[core + '@' + k]; if (v != null) return lead + v + trail; }
+    const ck = core; if (cache.has(ck)) return lead + cache.get(ck) + trail;
+    let out = T[core], loose = null;
+    // a pattern whose filled-in result still has Korean is kept only as a last resort
+    if (out == null) for (const p of P) { const m = core.match(p.re); if (!m) continue;
+      const c = p.en.replace(/\{(\d)\}/g, (_, i) => { const at = p.order.indexOf(+i); return at < 0 ? '' : tr(m[at + 1], el, depth + 1); });
+      if (!HANGUL.test(c)) { out = c; break; } if (loose == null) loose = c; }
+    if (out == null) for (const sep of [' · ', ', ', ' / ']) { if (core.includes(sep)) { const parts = core.split(sep), t2 = parts.map(x => tr(x, el, depth + 1)); if (t2.some((x, i) => x !== parts[i])) { const c = t2.join(sep); if (!HANGUL.test(c) || loose == null) { out = c; break; } } } }
+    if (out == null) out = loose != null ? loose : core;
+    if (cache.size > 4000) cache.clear(); cache.set(ck, out);
+    return lead + out + trail;
+  }
+  const SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1 };
+  const ATTRS = ['title', 'aria-label', 'placeholder', 'alt'];
+  function doText(n){ const p = n.parentElement; if (!p || SKIP[p.nodeName] || p.closest('[data-no-i18n]')) return; const v = n.data; if (!HANGUL.test(v)) return; const t = tr(v, p); if (t !== v) n.data = t; }
+  function doAttrs(el){ for (const a of ATTRS) { const v = el.getAttribute && el.getAttribute(a); if (v && HANGUL.test(v)) { const t = tr(v, el); if (t !== v) el.setAttribute(a, t); } } }
+  function walk(root){
+    if (root.nodeType === 3) { doText(root); return; }
+    if (root.nodeType !== 1 || SKIP[root.nodeName]) return;
+    doAttrs(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.nodeType === 1 && SKIP[n.nodeName] ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    let n; while ((n = w.nextNode())) { if (n.nodeType === 3) doText(n); else doAttrs(n); }
+  }
+  function start(){
+    document.documentElement.lang = LANG; document.title = 'Finetune';
+    walk(document.body);
+    new MutationObserver((ms) => { for (const m of ms) {
+      if (m.type === 'characterData') doText(m.target);
+      else if (m.type === 'attributes') doAttrs(m.target);
+      else m.addedNodes.forEach(walk);
+    } }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  }
+  const unx = (t) => t.replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const enx = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  /* text inside a built-in MusicXML (titles, key names, composer lines) */
+  const xml = (x) => typeof x === 'string' ? x.replace(/>([^<>]*[\uAC00-\uD7A3][^<>]*)</g, (_, t) => '>' + enx(tr(unx(t))) + '<') : x;
+  return { tr, start, xml };
+})();
+const tr = (s) => I18N ? I18N.tr(s) : s;
+const trXml = (x) => I18N ? I18N.xml(x) : x;
+if (I18N) I18N.start();
+/* language picker in Settings: saved separately from other settings; the page reloads in the new language */
+function savedLang(){ try { return localStorage.getItem('practice-coach-ui-lang') || ''; } catch(e) { return ''; } }
+function setLang(v){ if (v === savedLang()) return; try { if (v) localStorage.setItem('practice-coach-ui-lang', v); else localStorage.removeItem('practice-coach-ui-lang'); } catch(e) {} location.reload(); }
+(() => { const sel = document.getElementById('langSel'); if (!sel) return;
+  sel.value = savedLang(); if (I18N) sel.options[0].textContent = 'Auto (device language)';
+  sel.addEventListener('change', () => setLang(sel.value)); })();
 const NAMES = ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
 const SOLFA = ['도','도♯','레','미♭','미','파','파♯','솔','라♭','라','시♭','시'];
 const midiName = (m) => { const r = Math.round(m); return NAMES[((r%12)+12)%12] + (Math.floor(r/12)-1); };
@@ -567,7 +633,7 @@ async function openBuiltin(id){
   const p = builtins().find(x => x.id === id); if (!p) return;
   closeDrawer(); stopAll(false); $('report').hidden = true; lastSession = null;
   applyingSong = true; curSongId = null;
-  await loadMusicXML(p.xml, p.title);
+  await loadMusicXML(trXml(p.xml), p.title);
   curBuiltin = id;
   const st = biSettings()[id]; await applySongSettings(st);
   applyingSong = false;
@@ -594,7 +660,7 @@ function songCard(r, withDelete){
   const d = r.lastAt ? new Date(r.lastAt) : null; const st = r.settings || {};
   return `<div class="song ${r.id === curSongId ? 'cur' : ''}" data-song="${esc(r.id)}">
     <span class="kind k-${esc(r.kind)}">${KIND_KO[r.kind] || ''}</span>
-    <span class="smeta"><b>${esc(r.title)}</b><small>${d ? d.toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' }) + ' 연습' : ''}${st.bpm ? ` · ♩=${st.bpm}` : ''}${r.count ? ` · ${r.count}회` : ''}</small></span>
+    <span class="smeta"><b>${esc(r.title)}</b><small>${d ? d.toLocaleDateString(LOC, { month: 'numeric', day: 'numeric' }) + ' 연습' : ''}${st.bpm ? ` · ♩=${st.bpm}` : ''}${r.count ? ` · ${r.count}회` : ''}</small></span>
     <button class="btn sm" data-open-song="${esc(r.id)}">열기</button>${withDelete ? `<button class="btn sm danger" data-del-song="${esc(r.id)}">삭제</button>` : ''}</div>`;
 }
 function renderSongs(){
@@ -603,7 +669,7 @@ function renderSongs(){
   if ($('builtinList')) {
     const q0 = ($('songSearch') && $('songSearch').value.trim().toLowerCase()) || '';
     const cats = ['개방현','활 쓰기','줄 넘기기','롱톤','립 슬러','텅잉','아티큘레이션','리듬','스케일','아르페지오','음정','반음계','쉬운 곡','캐럴','클래식 주제','오케스트라 주제'];
-    const list = builtins().filter(p => (builtinInst === 'all' || p.inst === builtinInst) && (!q0 || (p.title + p.cat).toLowerCase().includes(q0)));
+    const list = builtins().filter(p => (builtinInst === 'all' || p.inst === builtinInst) && (!q0 || (p.title + p.cat + (I18N ? tr(p.title) + tr(p.cat) : '')).toLowerCase().includes(q0)));
     $('builtinList').innerHTML = cats.map(c => { const xs = list.filter(p => p.cat === c); return xs.length ? `<div class="bi-cat">${c}</div>` + xs.map(builtinCard).join('') : ''; }).join('') || '<p class="msg">찾는 연습곡이 없어요.</p>';
     document.querySelectorAll('[data-bi-inst]').forEach(b => b.classList.toggle('on', b.dataset.biInst === builtinInst));
   }
@@ -720,7 +786,7 @@ $('songsBtn').onclick = () => openDrawer();
 $('tabMine').onclick = () => { drawerTab = 'mine'; renderSongs(); }; $('tabBuiltin').onclick = () => { drawerTab = 'builtin'; renderSongs(); }; $('songClose').onclick = closeDrawer; $('songSearch').addEventListener('input', renderSongs);
 $('songDrawer').addEventListener('click', (ev) => { if (ev.target === $('songDrawer')) closeDrawer(); });
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeDrawer(); });
-$('sampleBtn').onclick = async () => { fromDrawer = null; curSongId = null; curBuiltin = null; stopAll(false); $('report').hidden = true; lastSession=null; S.transpose = 0; $('transpose').value = 0; saveSettings(); await loadMusicXML(SAMPLE_XML, '샘플 에튀드'); };
+$('sampleBtn').onclick = async () => { fromDrawer = null; curSongId = null; curBuiltin = null; stopAll(false); $('report').hidden = true; lastSession=null; S.transpose = 0; $('transpose').value = 0; saveSettings(); await loadMusicXML(trXml(SAMPLE_XML), '샘플 에튀드'); };
 
 /* ---------------- tuner UI ---------------- */
 const G = { cx:130, cy:130, r:92 };
@@ -1550,7 +1616,7 @@ function analyzeAndReport(s, fresh){
 
   $('report').hidden = false;
   const dt = new Date(s.startedAt);
-  $('repSub').textContent = `${s.title} · ♩=${s.bpm} · ${dt.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}` + (isScore ? ` · ${s.measures[0].num}–${s.measures[s.measures.length-1].num}마디` : ' · 자유 연습');
+  $('repSub').textContent = `${s.title} · ♩=${s.bpm} · ${dt.toLocaleString(LOC,{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}` + (isScore ? ` · ${s.measures[0].num}–${s.measures[s.measures.length-1].num}마디` : ' · 자유 연습');
 
   const tile = (k, v, d, col) => `<div class="tile"><div class="k">${k}</div><div class="v" ${col?`style="color:${col}"`:''}>${v}</div><div class="d">${d}</div></div>`;
   const accCol = (v) => v == null ? '' : v >= 85 ? 'var(--good)' : v >= 65 ? 'var(--warn)' : 'var(--bad)';
@@ -1770,7 +1836,7 @@ function renderHistory(selectTitle){
   const line = (key, col) => { const p = pts.map((h,i) => h[key]==null?null:[x(i), y(h[key])]).filter(Boolean); if (!p.length) return ''; return `<polyline fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" points="${p.map(q=>q.join(',')).join(' ')}"/>` + p.map((q,i)=> `<circle cx="${q[0]}" cy="${q[1]}" r="${i===p.length-1?4.5:3}" fill="${col}" stroke="var(--surface)" stroke-width="2"/>`).join(''); };
   g += line('pitch','var(--accent)') + line('rhythm','var(--sharp)');
   // hover targets
-  pts.forEach((h,i) => { const d = new Date(h.at); g += `<rect x="${x(i)-Math.max(6, iw/pts.length/2)}" y="${T}" width="${Math.max(12, iw/pts.length)}" height="${ih}" fill="transparent" data-tip="${esc(`${d.toLocaleDateString('ko-KR')} ${d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}<br>${h.title}${h.range?` (${h.range}마디)`:''} · ♩=${h.bpm}<br>음정 ${h.pitch}% · 박자 ${h.rhythm ?? '–'}%`)}"/>`; });
+  pts.forEach((h,i) => { const d = new Date(h.at); g += `<rect x="${x(i)-Math.max(6, iw/pts.length/2)}" y="${T}" width="${Math.max(12, iw/pts.length)}" height="${ih}" fill="transparent" data-tip="${esc(`${d.toLocaleDateString(LOC)} ${d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})}<br>${h.title}${h.range?` (${h.range}마디)`:''} · ♩=${h.bpm}<br>음정 ${h.pitch}% · 박자 ${h.rhythm ?? '–'}%`)}"/>`; });
   const lastP = pts[pts.length-1];
   const pUp = lastP.rhythm == null || lastP.pitch >= lastP.rhythm;
   const lab = (v, up) => `<text x="${x(pts.length-1)-8}" y="${up ? y(v)-9 : y(v)+18}" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ink)">${v}%</text>`;
@@ -1779,7 +1845,7 @@ function renderHistory(selectTitle){
   g += `<text x="${L}" y="${H-6}" font-size="11" fill="var(--ink-3)">최근 ${pts.length}회</text>`;
   svg.innerHTML = g;
   $('hlist').innerHTML = `<div class="hitem head"><span>날짜</span><span>곡 · 구간</span><span>음정</span><span>박자</span><span class="bpmc">템포</span></div>` +
-    list.slice(-8).reverse().map(h => { const d=new Date(h.at); return `<div class="hitem"><span class="num">${d.toLocaleDateString('ko-KR',{month:'2-digit',day:'2-digit'})} ${d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false})}</span><span class="t">${esc(h.title)}${h.range?` · ${h.range}마디`:h.mode==='free'?' · 자유':''}</span><span class="num">${h.pitch}%</span><span class="num">${h.rhythm ?? '–'}${h.rhythm!=null?'%':''}</span><span class="num bpmc">${h.bpm}</span></div>`; }).join('');
+    list.slice(-8).reverse().map(h => { const d=new Date(h.at); return `<div class="hitem"><span class="num">${d.toLocaleDateString(LOC,{month:'2-digit',day:'2-digit'})} ${d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit',hour12:false})}</span><span class="t">${esc(h.title)}${h.range?` · ${h.range}마디`:h.mode==='free'?' · 자유':''}</span><span class="num">${h.pitch}%</span><span class="num">${h.rhythm ?? '–'}${h.rhythm!=null?'%':''}</span><span class="num bpmc">${h.bpm}</span></div>`; }).join('');
 }
 $('histFilter').onchange = () => renderHistory();
 let clearArmed = false;
@@ -2148,6 +2214,8 @@ function buildModeSheet(openDetail){
     <div class="ms-card"><div class="ms-row"><span class="ms-ic">${ic('<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l3-6"/>')}</span><div class="ms-t"><b>기준음</b><small>합주에서 맞추는 A 음 높이예요.</small></div>
       <div class="ms-a4"><button type="button" class="btn sm" id="msA4Down" aria-label="1Hz 내리기">−</button><b class="num" id="msA4">440</b><span>Hz</span><button type="button" class="btn sm" id="msA4Up" aria-label="1Hz 올리기">+</button></div></div>
       <div class="ms-seg ms-a4q" id="msA4Quick"><button type="button" data-v="440">440</button><button type="button" data-v="441">441</button><button type="button" data-v="442">442</button><button type="button" data-v="443">443</button></div></div>
+    <div class="ms-card"><div class="ms-row"><span class="ms-ic">${ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>')}</span><div class="ms-t"><b>언어 · Language</b></div></div>
+      <div class="ms-seg" id="msLang" role="radiogroup" aria-label="Language" data-no-i18n><button type="button" data-v="">${I18N ? 'Auto' : '자동'}</button><button type="button" data-v="ko">한국어</button><button type="button" data-v="en">English</button></div></div>
     <div class="ms-sub">빠른 연습 · 점검</div>
     <div class="ms-grid">
       <button type="button" data-go="tuner">${ic('<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l3-6"/><circle cx="12" cy="16" r="1.3" class="fill"/>')}<span>튜너</span></button>
@@ -2168,6 +2236,7 @@ function buildModeSheet(openDetail){
   $('msString').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('stringMode', b.dataset.v); };
   $('msTrans').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('transpose', b.dataset.v); };
   $('msA4Quick').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('a4', b.dataset.v); };
+  $('msLang').onclick = (ev) => { const b = ev.target.closest('button'); if (b) setLang(b.dataset.v); };
   $('msA4Down').onclick = () => fire('a4', Math.max(415, S.a4 - 1)); $('msA4Up').onclick = () => fire('a4', Math.min(450, S.a4 + 1));
   el.querySelector('.ms-grid').onclick = (ev) => {
     const b = ev.target.closest('button'); if (!b) return; const go = b.dataset.go; closeModeSheet();
@@ -2186,6 +2255,7 @@ function syncModeSheet(){
   $('msString').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === S.stringMode));
   $('msTrans').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === +S.transpose));
   $('msA4').textContent = S.a4;
+  $('msLang').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === savedLang()));
   $('msA4Quick').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === +S.a4));
 }
 
