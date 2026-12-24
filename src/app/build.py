@@ -19,14 +19,14 @@ _I2={}
 for k,v in _I.items():
     _I2[k]=v
     if k=='violin': _I2['viola']=_va
-inst=json.dumps(_I2,ensure_ascii=False); builtin=open(ROOT+'etudes/builtin.json').read().replace('</','<\\/'); i18n=open(ROOT+'i18n/en.json',encoding='utf-8').read().replace('</','<\\/'); css=fontcss+open('app.css').read(); body=open('body.html').read(); js=open('app.js').read()
+inst=json.dumps(_I2,ensure_ascii=False); builtin=open(ROOT+'etudes/builtin.json').read().replace('</','<\\/'); i18n=open(ROOT+'i18n/i18n.json',encoding='utf-8').read().replace('</','<\\/'); css=fontcss+open('app.css').read(); body=open('body.html').read(); js=open('app.js').read()
 html=f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>파인튠</title>
 <style>{css}</style></head><body class="booting">
 <div id="bootSplash" class="boot-splash" aria-hidden="true"><b>파인튠</b><i></i></div>
-<script>try{{var l=localStorage.getItem('practice-coach-ui-lang')||((navigator.language||'ko').slice(0,2)==='ko'?'ko':'en');if(l==='en'){{document.documentElement.lang='en';document.querySelector('#bootSplash b').textContent='Finetune';}}}}catch(e){{}}</script>
+<script>try{{var l=localStorage.getItem('practice-coach-ui-lang')||((navigator.language||'ko').slice(0,2)==='ko'?'ko':'x');if(l!=='ko'){{document.querySelector('#bootSplash b').textContent='Finetune';}}}}catch(e){{}}</script>
 <script>setTimeout(function(){{document.body.classList.remove('booting')}},10000)</script>
 {body}
 <script>{osmd}</script>

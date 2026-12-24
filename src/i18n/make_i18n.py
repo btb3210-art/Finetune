@@ -1,6 +1,9 @@
-"""Builds src/i18n/en.json (English screen text) from:
-   ui_exact.txt / ui_patterns.txt (screens) + the built-in etudes (titles, descriptions, sheet text).
-   Run after changing etudes or the txt files:  cd src/i18n && python3 make_en.py"""
+"""Builds src/i18n/i18n.json — every screen language except Korean — for build.py.
+   Korean is the source text in the app. English is written next to it in ui_exact.txt / ui_patterns.txt
+   and in the tables below (built-in etudes). Other languages translate the ENGLISH text:
+   master.txt numbers every English phrase once; lang/<code>.txt gives "number<TAB>translation".
+   A phrase missing in a language shows in English.
+   Run after changing etudes or any txt file:  cd src/i18n && python3 make_i18n.py"""
 import json, re, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 def load(fn):
@@ -159,23 +162,134 @@ def sheet_en(s):
     if m: return {'1': '1st', '2': '2nd', '3': '3rd'}.get(m.group(1), m.group(1) + 'th') + ' position'
     return T.get(s)
 
+
+LANGS = ['en', 'ja', 'zh-CN', 'zh-TW', 'es', 'pt', 'fr', 'de', 'it', 'ru', 'id', 'vi', 'th']
+
+# ---- key names ("내림나장조") per language -------------------------------------------------------
+LET = {'다': 'C', '라': 'D', '마': 'E', '바': 'F', '사': 'G', '가': 'A', '나': 'B'}
+SOLF = {'C': 'Do', 'D': 'Re', 'E': 'Mi', 'F': 'Fa', 'G': 'Sol', 'A': 'La', 'B': 'Si'}
+def key_name(k, lang):
+    m = re.fullmatch(r'(올림|내림)?([다라마바사가나])(장조|단조)', k)
+    if not m: return None
+    L, acc, maj = LET[m.group(2)], {'올림': '#', '내림': 'b', None: ''}[m.group(1)], m.group(3) == '장조'
+    sym = {'#': '♯', 'b': '♭', '': ''}[acc]
+    if lang == 'ja':
+        n = dict(zip('CDEFGAB', 'ハニホヘトイロ'))[L]; return {'#': '嬰', 'b': '変', '': ''}[acc] + n + ('長調' if maj else '短調')
+    if lang in ('zh-CN', 'zh-TW'):
+        return {'#': '升', 'b': '降', '': ''}[acc] + L + (('大调' if maj else '小调') if lang == 'zh-CN' else ('大調' if maj else '小調'))
+    if lang == 'de':
+        if acc == 'b': n = {'B': 'B', 'E': 'Es', 'A': 'As'}.get(L, L + 'es')
+        elif acc == '#': n = L + 'is'
+        else: n = 'H' if L == 'B' else L
+        return (n + '-Dur') if maj else (n.lower() + '-Moll')
+    if lang in ('es', 'pt', 'fr', 'it'):
+        n = SOLF[L]
+        if lang == 'pt': n = {'Do': 'Dó', 'Re': 'Ré', 'Fa': 'Fá', 'La': 'Lá'}.get(n, n)
+        if lang == 'fr': n = {'Re': 'Ré'}.get(n, n)
+        a = {'es': {'#': ' sostenido', 'b': ' bemol'}, 'pt': {'#': ' sustenido', 'b': ' bemol'}, 'fr': {'#': ' dièse', 'b': ' bémol'}, 'it': {'#': ' diesis', 'b': ' bemolle'}}[lang].get(acc, '')
+        mode = {'es': (' mayor', ' menor'), 'pt': (' maior', ' menor'), 'fr': (' majeur', ' mineur'), 'it': (' maggiore', ' minore')}[lang][0 if maj else 1]
+        return n + a + mode
+    if lang == 'ru':
+        n = {'C': 'До', 'D': 'Ре', 'E': 'Ми', 'F': 'Фа', 'G': 'Соль', 'A': 'Ля', 'B': 'Си'}[L]
+        return n + {'#': '-диез', 'b': '-бемоль', '': ''}[acc] + (' мажор' if maj else ' минор')
+    if lang == 'id': return L + sym + (' mayor' if maj else ' minor')
+    if lang == 'vi': return L + sym + (' trưởng' if maj else ' thứ')
+    if lang == 'th': return L + sym + (' เมเจอร์' if maj else ' ไมเนอร์')
+    return L + sym + (' major' if maj else ' minor')
+
+# ---- English phrases used to build etude texts (also numbered in master.txt) ----------------------
+EXTRA = ['String {0}', 'Strings {0}', 'Position {0}', '4ths', '{0}: {1}']
+
 d = json.load(open(os.path.join(HERE, '..', 'etudes', 'builtin.json'), encoding='utf-8'))
-missing = []
-for x in d:
-    te = title_en(x['title']); 
-    if te: T[x['title']] = te
-    else: missing.append(('title', x['title']))
-    desc = x['desc']; tail = ''
-    for ko, en in ((TIP, TIP_EN), (ONOTE, ONOTE_EN)):
-        if desc.endswith(ko): desc = desc[:-len(ko)]; tail = en
-    if desc in DESC: T[x['desc']] = DESC[desc] + tail
-    else: missing.append(('desc', desc))
-    for s in set(t.strip() for t in re.findall(r'>([^<>]*[가-힣][^<>]*)<', x['xml'])):
-        s = s.replace('&quot;', '"').replace('&amp;', '&')
-        if s in T: continue
-        e = sheet_en(s) or title_en(s)
-        if e: T[s] = e
-        else: missing.append(('sheet', s))
-json.dump({'t': T, 'p': P}, open(os.path.join(HERE, 'en.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print('entries', len(T), 'patterns', len(P), 'missing', len(set(missing)))
-for m in sorted(set(missing)): print('  MISSING', m)
+master_path = os.path.join(HERE, 'master.txt')
+master = {}
+if os.path.exists(master_path):
+    for line in open(master_path, encoding='utf-8'):
+        if '\t' in line: i, t = line.rstrip('\n').split('\t', 1); master[t] = int(i)
+def need(en):
+    if en not in master: master[en] = max(master.values(), default=0) + 1
+    return master[en]
+def cap(x): return x[:1].upper() + x[1:]
+plain = lambda x: re.fullmatch(r'[A-G][♯♭]?( = [A-G][♯♭]?)?', x) is not None
+for ko, en in load('ui_exact.txt'): 
+    if not plain(en): need(en)
+for ko, en in P: need(en)
+for v in list(SONG.values()) + [cap(v) for v in REST.values()] + list(DESC.values()) + [TIP_EN.strip(), ONOTE_EN.strip()] + list(SHEET.values()) + EXTRA: need(v)
+with open(master_path, 'w', encoding='utf-8') as f:
+    for t, i in sorted(master.items(), key=lambda x: x[1]): f.write(f'{i}\t{t}\n')
+
+def table(lang):
+    if lang == 'en': return None
+    out = {}; p = os.path.join(HERE, 'lang', lang + '.txt')
+    if os.path.exists(p):
+        for line in open(p, encoding='utf-8'):
+            line = line.rstrip('\n')
+            if not line or line.startswith('#') or '\t' not in line: continue
+            i, t = line.split('\t', 1); out[int(i)] = t
+    return out
+
+# Korean key -> how to make it in a language
+def build(lang):
+    tb = table(lang); miss = set()
+    def L(en):
+        if tb is None or not en: return en
+        i = master.get(en)
+        if i is None or i not in tb: miss.add(en); return en
+        return tb[i]
+    def F(tpl, *a):
+        t = L(tpl)
+        for k, v in enumerate(a): t = t.replace('{%d}' % k, v)
+        return t
+    def title(t):
+        m = re.fullmatch(r'(.*) \((트럼펫|트롬본|바이올린|비올라|첼로)\)', t)
+        base, suf = (m.group(1), ' (' + L(INST[m.group(2)]) + ')') if m else (t, '')
+        if base in SONG: return L(SONG[base]) + suf
+        m2 = re.fullmatch(r'(트럼펫|트롬본|바이올린|비올라|첼로) (.*)', base)
+        if m2 and m2.group(2) in REST: return F('{0}: {1}', L(INST[m2.group(1)]), L(cap(REST[m2.group(2)]))) + suf
+        return None
+    def sheet(s):
+        if s in SHEET: return L(SHEET[s])
+        m = re.fullmatch(r'(\S+?조)(?: \(([A-G][♭♯]?)\))?(?: · (4도|p → f))?', s)
+        if m and key_name(m.group(1), lang):
+            out = key_name(m.group(1), lang)
+            if m.group(3): out += ' · ' + (L('4ths') if m.group(3) == '4도' else 'p → f')
+            return out
+        m = re.fullmatch(r'(\d)번 줄', s)
+        if m: return F('String {0}', m.group(1))
+        m = re.fullmatch(r'(\d)·(\d)번 줄', s)
+        if m: return F('Strings {0}', m.group(1) + '·' + m.group(2))
+        m = re.fullmatch(r'(\d)포지션', s)
+        if m:
+            if lang == 'en': return {'1': '1st', '2': '2nd', '3': '3rd'}.get(m.group(1), m.group(1) + 'th') + ' position'
+            return F('Position {0}', m.group(1))
+        return None
+    T2, missing = {}, []
+    for ko, en in load('ui_exact.txt'): T2[ko] = L(en) if not plain(en) else en
+    for x in d:
+        te = title(x['title'])
+        if te: T2[x['title']] = te
+        else: missing.append(('title', x['title']))
+        desc, tail_ = x['desc'], ''
+        for ko, en in ((TIP, TIP_EN), (ONOTE, ONOTE_EN)):
+            if desc.endswith(ko): desc = desc[:-len(ko)]; tail_ = ' ' + L(en.strip())
+        if desc in DESC: T2[x['desc']] = L(DESC[desc]) + tail_
+        else: missing.append(('desc', desc))
+        for s in set(t.strip() for t in re.findall(r'>([^<>]*[가-힣][^<>]*)<', x['xml'])):
+            s = s.replace('&quot;', '"').replace('&amp;', '&')
+            if s in T2: continue
+            e = sheet(s) or title(s)
+            if e: T2[s] = e
+            else: missing.append(('sheet', s))
+    P2 = [[ko, L(en)] for ko, en in P]
+    return T2, P2, missing, miss
+
+keys, pkeys = None, [ko for ko, en in P]
+out = {'k': None, 'pk': pkeys, 'v': {}, 'pv': {}}
+for lang in LANGS:
+    T2, P2, missing, miss = build(lang)
+    if keys is None: keys = list(T2.keys()); out['k'] = keys
+    out['v'][lang] = [T2.get(k, '') for k in keys]
+    out['pv'][lang] = [en for ko, en in P2]
+    print(f'{lang:6} entries {len(T2)}  untranslated {len(miss)}' + (f'  ETUDE-MISSING {len(missing)}' if missing else ''))
+    for m in sorted(set(missing))[:20]: print('   MISSING', m)
+json.dump(out, open(os.path.join(HERE, 'i18n.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

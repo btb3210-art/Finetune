@@ -1,0 +1,750 @@
+# Português (Brasil) — number<TAB>translation (numbers from ../master.txt). Missing numbers show in English.
+2	App de estudo que ouve sua afinação e seu ritmo
+3	Microfone desligado
+4	Microfone ligado
+5	Microfone indisponível
+6	Estudo livre
+7	Afinador · Metrônomo
+8	Estudo com partitura
+9	Ritmo do metrônomo
+10	Cada tempo é subdividido assim
+11	Partitura
+12	Minhas partituras
+13	Abrir partitura
+14	Partitura de exemplo
+15	Parte
+16	Só a parte escolhida
+17	Grade completa
+18	Trecho de estudo (compassos)
+19	Compasso · precisão da avaliação
+20	Avaliar: tempos
+21	Avaliar: até colcheias
+22	Avaliar: até tercinas
+23	Avaliar: até semicolcheias
+24	Andamento (♩=)
+25	Metrônomo
+26	Sem contagem
+27	Contagem de 1 compasso
+28	Contagem de 2 compassos
+29	Acentuar o tempo 1
+30	Sem acento
+31	Pular o tempo 1
+32	Exemplo sonoro
+33	▶ Ouvir
+34	Nota guia durante o estudo
+35	Mais ▾
+36	Menos ▴
+37	Trecho · metrônomo · ajustes ▾
+38	Ocultar ajustes ▴
+39	Ajustes
+40	Concluir
+41	Referência A4 (Hz)
+42	Transposição do instrumento
+43	C (som real)
+44	B♭ (clarinete · trompete)
+45	Sax tenor em B♭
+46	Sax alto em E♭
+47	Sax barítono em E♭
+48	F (trompa)
+49	A (clarinete em A)
+50	E♭ (clarinete em E♭)
+51	Uma oitava acima (flautim)
+52	Uma oitava abaixo (contrabaixo · violão)
+53	Para comparar com as notas escritas, escolha quanto seu instrumento soa diferente delas. Se o MusicXML tiver dados de transposição, isso é ajustado automaticamente.
+54	Ignorar diferenças de oitava
+55	Tolerância de afinação (±cents)
+56	Tolerância de tempo (±ms)
+57	Sensibilidade do microfone
+58	Alta (sons fracos)
+59	Normal
+60	Baixa (sala barulhenta)
+61	Filtrar cliques do alto-falante
+62	Ignorar notas deslizadas (vara do trombone · glissando)
+63	Ligado, uma nota só conta depois de ficar cerca de 0,2 s na mesma altura. Desligue se passagens muito rápidas forem pouco contadas.
+64	Modo cordas
+65	Auto (liga ao escolher um som de corda)
+66	Sempre ligado
+67	Desligado
+68	O vibrato é avaliado pela altura central. Para cada nota você também vê onde o dedo caiu primeiro (primeira pousada), a afinação final, o tempo para achar a nota e as notas arrastadas. Notas com glissando na partitura não perdem pontos por deslizar.
+69	Compensação de latência (ms)
+70	Calibração automática
+71	Com alto-falante, apenas aguarde. Com fones, bata palmas junto com os cliques.
+72	Tema
+73	Estúdio escuro (padrão)
+74	Claro
+75	Seguir o aparelho
+76	Idioma
+77	Ligar metrônomo
+78	Desligar metrônomo
+79	Ligar afinador
+80	Desligar afinador
+81	⤢ Tela cheia
+82	⤡ Sair da tela cheia
+83	Começar a estudar
+84	Modo análise · MusicXML
+85	Estudo livre · sem partitura
+86	Estudo livre · partitura só para leitura
+87	Para ouvir e analisar → converta com o leitor de partituras
+88	Correto
+89	Fora na afinação ou no tempo
+90	Nota errada ou perdida
+91	⇔ Largo
+92	⇔ Partitura larga
+93	▤ Mostrar painel do afinador
+94	✕ Fechar partitura
+95	Nota: ouvir · Três toques na pauta: tocar a partir daquele compasso · Um toque: parar
+96	Aguardando
+97	Nota da partitura
+98	Miniafinador
+99	Afinador
+100	Nota da partitura:
+101	Entrada –
+102	Tempo
+103	Até agora
+104	Notas detectadas
+105	Afinação na faixa
+106	Tempo na faixa
+107	Ouvir o metrônomo com fones deixa a análise mais precisa.
+108	Resultados do estudo
+109	Repetir o mesmo trecho
+110	Dicas
+111	Desvio de afinação por nota
+112	Média em cents. À direita, notas altas; à esquerda, baixas. A faixa cinza é a tolerância.
+113	Precisão rítmica por figura
+114	Erro médio de tempo (ms, absoluto). A linha tracejada é a tolerância. O número à direita é a tendência principal.
+115	Precisão por compasso
+116	Pontuação de afinação e ritmo combinados. Mais escuro, mais preciso.
+117	Baixo
+118	Alto
+119	Detalhes nota a nota
+120	Histórico de estudo
+121	Salvo neste navegador.
+122	Todas as músicas
+123	Apagar histórico
+124	Precisão de afinação
+125	Precisão rítmica
+126	Como usar
+127	① Abra uma partitura MusicXML ou comece com o exemplo → ② defina o andamento e o trecho → ③ Começar a estudar. Depois dos cliques de contagem, o cursor segue a partitura. No fim, os resultados aparecem automaticamente.
+128	Formatos de partitura
+129	MusicXML (.musicxml · .xml · .mxl) permite análise completa de afinação e ritmo nota a nota. No MuseScore, use
+130	Arquivo → Exportar → MusicXML
+131	 para gerar. Partituras em PDF e foto servem para ler enquanto estuda; a análise usa a nota mais próxima da grade do metrônomo.
+132	Sons de instrumentos
+133	O exemplo sonoro usa amostras reduzidas de tonejs-instruments (nbrosowsky, CC-BY 3.0).
+134	Converter partituras em foto ou PDF
+135	Leitor de partituras
+136	: envie e o Claude lê as notas e as transforma em MusicXML. Abra aqui o arquivo salvo para ouvir e analisar.
+137	Dicas de precisão
+138	Na primeira vez, abra Ajustes e faça a
+139	. Feito para instrumentos melódicos; acordes são comparados pela nota mais aguda. Ritornelos não são expandidos; a partitura segue a ordem escrita.
+140	Biblioteca de partituras
+141	Fechar
+142	Estudos incluídos
+143	+ Adicionar partitura
+144	Adicione partituras MusicXML, PDF ou foto: cada uma lembra seu andamento, parte e trecho de estudo.
+145	Tudo
+146	Trompete
+147	Trombone
+148	Violino
+149	Viola
+150	Violoncelo
+151	Contrabaixo
+152	Flauta
+153	Clarinete
+154	Saxofone
+155	Trompa
+156	Tuba
+157	Fagote
+158	Violão clássico
+159	Piano
+160	Xilofone
+161	Sintetizador básico
+162	Estudos básicos feitos pelo Finetune e músicas fáceis de domínio público. As peças de trompete (B♭) e trombone têm a mesma tonalidade para tocar juntos; as de violino, viola e violoncelo usam as mesmas posições de dedos.
+163	Abrir biblioteca de partituras
+164	Mostrar ou ocultar a forma do som
+165	Compensação de latência do áudio
+166	Menu da partitura
+167	Escolher tela
+168	Escolher ritmo do metrônomo
+169	Ajustes de estudo
+170	Estudar sem partitura: metrônomo, afinador, nota de referência
+171	Parte a tocar
+172	Visualização da partitura
+173	Fim
+174	Menor figura usada para avaliar o ritmo
+175	Diminuir andamento
+176	Aumentar andamento
+177	Controle de andamento
+178	Contagem antes de começar
+179	Som do tempo 1
+180	Como soa o primeiro tempo de cada compasso
+181	Som do metrônomo
+182	Volume do metrônomo (até 300%)
+183	Toca a partitura no andamento atual
+184	Contagem para ouvir
+185	Cliques de contagem antes do exemplo
+186	Instrumento do exemplo
+187	Som do instrumento para o exemplo
+188	Volume do exemplo
+189	Toca baixinho as notas da partitura enquanto você estuda. Use fones.
+190	Baixar a referência 1 Hz
+191	Subir a referência 1 Hz
+192	Oculta as barras de cima e de baixo do celular e usa a tela toda
+193	Tamanho da partitura
+194	Partitura menor
+195	Partitura maior
+196	Oculta o painel do afinador à direita e alarga a partitura
+197	Mostra de novo o painel do afinador e dos tempos
+198	Recolher miniafinador
+199	Expandir miniafinador
+200	Medidor de afinação
+201	Nota de referência (toque para soar, toque de novo para parar)
+202	Oitava
+203	Subir oitava
+204	Baixar oitava
+205	Exemplo sonoro e ajustes
+206	Evolução do histórico
+207	Buscar pelo nome
+208	Botões principais
+209	Dó
+210	Dó♯
+211	Ré
+214	Fá
+215	Fá♯
+217	Lá♭
+218	Lá
+219	Si♭
+220	Si
+221	Dó♯ = Ré♭
+222	Ré♯ = Mi♭
+223	Fá♯ = Sol♭
+224	Sol♯ = Lá♭
+225	Lá♯ = Si♭
+226	Só contam no tempo as notas que começam nos tempos 1·2·3·4. Bom para semibreves, mínimas e semínimas.
+227	Contam no tempo as notas no tempo ou no "e" (colcheias). Bom quando há colcheias.
+228	Contam no tempo as notas em cada terço do tempo (tercinas). Bom para estudar tercinas.
+229	Contam no tempo as notas em cada quarto do tempo (semicolcheias). Bom para ritmos rápidos e subdivididos.
+230	Avaliação rítmica
+231	Bloco de madeira
+232	Bipe
+233	Clique
+234	Baquetas
+235	Cowbell
+236	Chimbal
+237	Bateria (bumbo + chimbal)
+238	Toc grave
+239	Nesta tela (app Claude ou página claude.ai) o microfone não pode ser usado, então o afinador e a análise estão desligados. Afine de ouvido com os botões de nota abaixo do afinador. Para usar o afinador, abra o app Finetune instalado ou o endereço web.
+240	Não foi possível ligar o microfone. No celular, vá em [Configurações] → [Apps] → [Finetune] → [Permissões] → [Microfone], escolha "Permitir apenas durante o uso do app" e abra o app de novo.
+241	Não foi possível ligar o microfone. Permita o microfone pelo cadeado ao lado da barra de endereço (ou ⋮ → Configurações do site) e recarregue.
+242	Estudo de exemplo
+243	Partitura MusicXML
+244	Não foi possível ler a partitura. Verifique se é um arquivo MusicXML.
+245	Não foi possível desenhar a partitura.
+246	Esta parte não tem notas com altura definida. Escolha outra parte.
+247	Não foi possível abrir o PDF.
+248	Partitura em imagem
+249	Toque em [Começar a estudar] para ligar o afinador e contar a afinação. Ligue o metrônomo durante o estudo para contar também o ritmo. Toque em [Terminar] para ver os resultados.
+250	Referência
+251	Nome da nota de referência
+252	Oitava de referência
+253	▶ Tocar
+254	■ Parar
+255	Afine de ouvido mesmo em tablets e celulares sem microfone (A4 =
+256	Hz)
+257	Esta sessão
+258	Hoje
+259	Referência:
+260	Toque numa nota abaixo para ouvi-la
+261	Converta partituras em foto ou PDF para MusicXML com o leitor para ouvir exemplos
+262	Partituras em PDF e foto são só para leitura. Use [converter com o leitor de partituras] acima da partitura para transformá-la em MusicXML e poder ouvir e analisar.
+263	Foto
+264	Seu último andamento, parte e trecho foram restaurados.
+265	Não foi possível abrir a partitura. Toque de novo.
+266	Abrir
+267	Excluir
+268	Toque de novo
+269	Nenhum estudo encontrado.
+270	Nenhuma partitura encontrada.
+271	Ainda não há partituras. Use [+ Adicionar partitura] para adicionar MusicXML, PDF ou fotos.
+272	Salvo na sua conta Claude. A mesma lista em qualquer tablet ou PC.
+273	Adicione partituras e estude direto daqui.
+274	Mostrando só a parte escolhida.
+275	Escolha uma partitura para estudar
+276	Abra uma partitura para estudar com o afinador ao lado. Quando terminar, toque em [✕ Fechar partitura].
+277	Abrir arquivo de partitura
+278	Estudar com Minhas partituras
+279	Ver tudo
+280	Escolher partitura
+281	Partitura fechada.
+282	Afinado ✓
+283	Quase — um pouco mais para o centro
+284	Alto ▼ abaixe um pouco
+285	Baixo ▲ suba um pouco
+286	Aguardando som…
+287	Muito fraco — aproxime o celular ou ponha [Ajustes] → Sensibilidade do microfone em "Alta"
+288	Toque em [Ligar afinador] para começar a ouvir
+289	Nota de exemplo
+290	Afinado
+291	Quase
+292	Alto
+293	Baixo
+294	Aguardando som
+295	Muito fraco — chegue mais perto
+296	Toque em (•) Ligar afinador abaixo
+297	Entrada baixa
+298	Nota de exemplo:
+299	Exemplo
+300	Exemplo parado.
+301	Tocar num compasso não para o estudo. Toque primeiro em [Parar].
+302	No app Claude o microfone não pode ser usado, então não dá para ouvir o que você toca. Use [Ligar metrônomo] para o metrônomo e os botões de nota abaixo do afinador para afinar. Para usar o afinador, abra o app Finetune instalado ou o endereço web.
+303	O microfone não está disponível, então não dá para ouvir o que você toca. Verifique se o acesso ao microfone está permitido. Você ainda pode ligar o metrônomo com [Ligar metrônomo].
+304	Carregando o som do instrumento…
+305	Terminar · ver resultados
+306	■ Terminar · ver resultados
+307	Gravando seu estudo. Contando afinação e ritmo.
+308	Gravando seu estudo. Por enquanto só a afinação; ligue o [Metrônomo] para contar também o ritmo.
+309	Parar metrônomo
+310	Metrônomo e afinador ligados.
+311	Metrônomo ligado. Toque em [Afinador] para usar também o afinador.
+312	Parar
+313	Metrônomo tocando. Nesta tela o microfone não pode ser usado, então não há afinador nem análise. Afine com [Referência].
+314	O microfone não está disponível, então só o metrônomo e o cursor funcionam. O afinador e a análise funcionam ao abrir o Finetune no Chrome ou Edge de um PC.
+315	■ Parar exemplo
+316	Tocando o exemplo. Siga o cursor e o nome da nota no afinador enquanto ouve.
+317	A nota guia está tocando. Use fones, ou a nota guia também será analisada.
+318	● Começar a estudar
+319	Você chegou até o fim. Tente de novo em outro andamento.
+320	Esse é o exemplo inteiro. Agora toque em [Começar a estudar] e toque junto no mesmo andamento. Se estiver difícil, diminua o andamento e ouça de novo.
+321	Quase nenhum som foi detectado. Aumente a sensibilidade do microfone ou toque mais perto dele.
+322	■ Desligar afinador
+323	♪ Ligar afinador
+324	O afinador já está ligado durante a análise.
+325	Afinador ligado. Toque em [Metrônomo] para usar também o metrônomo.
+326	Os resultados do afinador aparecem quando 3 ou mais notas são detectadas. Toque notas longas perto do celular.
+327	Excelente
+328	Bom
+329	Continue estudando
+330	Tente de novo devagar
+331	Quase sempre no centro
+332	Resultados da sessão de afinador
+333	Notas para trabalhar
+334	Notas bem afinadas
+335	Os detalhes por nota continuam se acumulando em
+336	Precisão por nota
+337	 abaixo do afinador.
+338	■ Desligar metrônomo
+339	▶ Ligar metrônomo
+340	Contagem
+341	Toque em
+342	(•) Ligar afinador
+343	 abaixo e toque: cada nota se acumula aqui.
+344	Barra à direita significa alto; à esquerda, baixo.
+345	Nota
+346	Afinação média
+347	Correto · primeira pousada
+348	Semibreve
+349	Mínima pontuada
+350	Mínima
+351	Semínima pontuada
+352	Semínima
+353	Colcheia pontuada
+354	Colcheia
+355	Semicolcheia pontuada
+356	Semicolcheia
+357	Fusa
+358	Tercina de semínimas
+359	Tercina de colcheias
+360	Tercina de semicolcheias
+361	Nota longa
+362	Outra nota curta
+363	Tempo 1 (tempo forte)
+364	No tempo
+365	Contratempo
+366	Depois de uma pausa
+367	Síncope
+368	Nota curta após pontuada
+369	Tercina
+370	Ligadura
+371	Sem metrônomo
+372	Contratempo de colcheia
+373	Tercina, 2ª
+374	Tercina, 3ª
+375	Semicolcheia, 2ª
+376	Semicolcheia, 4ª
+377	Nenhuma nota para analisar. Verifique se começou a tocar depois da contagem.
+378	Tendência de afinação
+379	Tendência de tempo
+380	Tende a alto
+381	Tende a baixo
+382	Bem no tempo
+383	Tende a correr (adiantado)
+384	Tende a arrastar (atrasado)
+385	Precisão da primeira pousada
+386	Tempo para achar a nota
+387	Acha a nota na hora
+388	Procura um pouco
+389	Demora para achar a nota
+390	Corrigida após pousar
+391	Vibrato
+392	Nenhum
+393	Tocado sem vibrato
+394	Não houve notas para avaliar a afinação.
+395	Uniforme
+396	Por duração
+397	Por posição · padrão
+398	Por posição no tempo
+399	Não houve notas para avaliar o ritmo.
+400	Nenhuma nota tocada
+401	Afinação
+402	Posição dos dedos
+403	Achar as notas
+404	Arrastada
+405	Notas erradas
+406	Ritmo
+407	Compasso
+408	Notas perdidas
+409	Estável
+410	, quase sempre correndo
+411	, quase sempre atrasado
+412	 e repita.
+413	Sem pontos fracos claros. Diminua a tolerância (Ajustes) para uma verificação mais rigorosa.
+414	Atenção
+415	Errada/perdida
+416	Figura
+417	Posição
+418	Afinação (c)
+419	Primeira pousada (c)
+420	Achar (ms)
+421	Tempo (ms)
+422	Resultado
+423	Sem som
+424	Nenhum som detectado
+425	Início não detectado
+426	A evolução da sua afinação e ritmo aparece aqui depois que você estudar.
+427	Data
+428	Música · trecho
+429	Andamento
+430	Livre
+431	Toque de novo para excluir
+432	Medindo… (cerca de 6 s)
+433	Não deu para ouvir cliques suficientes. Aumente o volume ou bata palmas se estiver de fones.
+434	Estudo de exemplo (Sol maior)
+435	Exemplo de estudo
+436	Não é possível mudar o tamanho durante o estudo. Pare primeiro e depois mude.
+437	Só os tempos
+438	Tercinas
+439	Colcheia pontuada + semicolcheia
+440	Semicolcheia + colcheia pontuada
+441	Colcheia + duas semicolcheias
+442	Duas semicolcheias + colcheia
+443	Semicolcheia + colcheia + semicolcheia
+444	Sextinas
+445	Escolha primeiro uma partitura para estudar.
+446	Forma do som e curva de afinação
+447	Ligue o afinador para ver a forma do som
+448	Nota de referência
+449	C · C♯ · D … toque para ouvir a nota
+450	Cada nota tocada com o afinador ligado
+451	Limpar
+452	Recolher precisão por nota
+453	Expandir precisão por nota
+454	Recolhido — toque para expandir
+455	Precisão
+456	Afinação por nota (cima = alto, baixo = baixo)
+457	Linha do tempo
+458	O início de cada nota, em ordem. Dentro da faixa do meio = no tempo; abaixo =
+459	correndo (adiantado)
+460	; acima =
+461	arrastando (atrasado)
+462	Atrasado
+463	Adiantado
+464	Instrumento em C
+465	Piano · flauta · violino
+466	Trompete · clarinete
+467	Sax alto
+468	Tenor B♭
+469	Sax tenor
+470	Barítono E♭
+471	Sax barítono
+472	Clarinete em A
+473	Soprano E♭
+474	Clarinete em E♭
+475	Flautim
+476	Contrabaixo · violão
+477	Modos por instrumento
+478	Ajuste como o app ouve instrumentos de sopro e de corda.
+479	Ignorar deslizes do trombone e metais
+480	Notas pelas quais você passa ao mover a vara ou fazer glissando não contam; só a nota de chegada é avaliada.
+481	Modo de centro do vibrato (cordas)
+482	O vibrato é avaliado pelo centro da oscilação, e a primeira pousada do dedo e o tempo para achar a nota aparecem separados.
+483	Auto
+484	Instrumentos transpositores
+485	Escolha aqui se seu instrumento soa diferente das notas escritas. É ajustado automaticamente se o arquivo tiver dados de transposição.
+486	O Lá com que seu grupo afina.
+487	Baixar 1 Hz
+488	Subir 1 Hz
+489	Estudo rápido · verificação
+490	Forma do som
+491	Estudos de escalas e intervalos
+492	Estudo de ritmo
+493	Ajustes detalhados
+494	Com fones, os cliques do metrônomo não entram no microfone e os resultados ficam mais precisos. Todo o som é analisado só neste aparelho; nada é gravado nem enviado.
+495	Compasso
+496	Intervalos
+497	Cordas soltas
+498	Arco
+499	Troca de corda
+500	Notas longas
+501	Flexibilidade (lip slurs)
+502	Articulação de língua
+503	Articulação
+504	Escalas
+505	Arpejos
+506	Cromática
+507	Músicas fáceis
+508	Canções de Natal
+509	Temas clássicos
+510	Temas orquestrais
+511	Clássica
+512	Iniciante
+513	Intermediário
+514	Iniciante–intermediário
+515	Iniciante avançado
+516	Iniciante avançado–intermediário
+517	Latência {0} ms
+518	— {0} Ajuste para a menor figura que você estuda. O som do metrônomo não muda.
+519	Avaliação rítmica: {0}
+520	{0}. Parte {1}
+521	Parte {0}
+522	Esta partitura tem {0} partes. Escolha a parte a tocar em [Parte]. Agora: '{1}'.
+523	{0} semitons (da partitura)
+524	Mudou para a parte '{0}'. Instrumento do exemplo: '{1}'.
+525	Fim {0}
+526	{0} compassos · {1} notas · {2}
+527	Anacruse · {0}
+528	PDF · {0} páginas
+529	{0} min {1} s
+530	{0} min
+531	{0} s
+532	{0} (oitava {1})
+533	({0}) tocando
+534	{0} ou {1}
+535	'{0}' adicionada a Minhas partituras. Da próxima vez, abra direto em [Minhas partituras].
+536	Abrindo '{0}'…
+537	'{0}' aberta. {1}
+538	'{0}' aberta.
+539	estudou {0}
+542	Mostrando a grade completa. Cursor, análise e exemplos seguem a parte '{0}'.
+543	Entrada {0} dB
+545	Três toques para ouvir a partir do compasso {0} · Um toque durante a reprodução para parar
+546	Exemplo a partir do compasso {0}. O trecho de estudo agora começa no compasso {1}.
+547	Um pouco alto no geral (média {0}c)
+548	Um pouco baixo no geral (média {0}c)
+549	Tempo {0} · {1} notas detectadas
+550	Dentro de ±{0}c: {1}/{2}
+551	Notas dentro de ±{0}c:
+552	{0} um pouco alto
+553	{0} um pouco baixo
+554	{0} alto
+555	{0} baixo
+556	Metrônomo · compasso {0}
+557	Compasso {0}
+558	Estudando {0}
+559	Compassos {0}–{1}
+560	compassos {0}–{1}
+561	Compasso {0} {1}
+562	início {0}c
+563	Começou dentro de ±{0} ms: {1}/{2}
+564	Primeira pousada dentro de ±{0}c: {1}/{2}
+565	Notas arrastadas: {0}
+566	{0} notas · avaliadas pelo centro
+567	{0} notas
+568	média {0}c
+569	oscilação ±{0}c
+570	primeira pousada média {0}c
+571	achar {0} ms
+572	Corre {0}
+573	Arrasta {0}
+574	erro médio {0} ms
+575	na tolerância {0}/{1}
+576	tendência {0} ms (− = adiantado, + = atrasado)
+577	{0} pts
+578	Corretas {0}
+579	Atenção {0}
+580	Erradas/perdidas {0}
+581	Afinação {0}%, ritmo {1}%. Tente de novo com o andamento em {2}.
+582	{0} — toque essas notas longas olhando o afinador para reencontrar o centro.
+583	alto {0}
+584	baixo {0}
+585	: o centro se move dentro da nota (±{0}c). Mantenha velocidade e pressão do arco uniformes.
+586	: a afinação oscila muito dentro da nota (±{0}c). Confira com notas longas sem vibrato.
+587	{0} — a primeira pousada do dedo está fora antes de você corrigir de ouvido. Pouse e levante o dedo devagar só nesta nota para aprender o lugar.
+588	início {0}c → final {1}
+589	{0} — você demora para achar a nota. Estude só o movimento do dedo da nota anterior para esta.
+590	A afinação final estava certa, mas {0} notas pousaram primeiro fora da faixa ({1} corrigidas de ouvido). Encontre-as na coluna 'Primeira pousada' da tabela e pouse e levante o dedo devagar só nelas.
+591	{0} notas entraram deslizando de baixo ou de cima. Deixe o dedo pronto e pouse-o junto com o arco. (Notas com glissando não contam.)
+592	{0}. {1} (escrita → tocada)
+594	: desvio médio de {0} ms{1}. Repita só este ritmo no andamento {2}.
+595	{0} têm a menor precisão. Reduza o trecho de estudo para
+596	Nenhum som foi detectado em {0} notas. Talvez você tenha pausado ou tocado muito fraco.
+598	Nota errada: tocou {0}
+599	Afinação {0}
+600	Ritmo {0}
+601	Tempo {0}
+602	{0} (na faixa)
+603	{0} (alto)
+604	{0} (baixo)
+605	{0} (adiantado)
+606	{0} (atrasado)
+607	Primeira pousada {0}c → final {1}c
+608	Vibrato ±{0}c
+609	{0} (compassos {1})
+610	Últimas {0}
+611	Calibrado: {0} ms ({1} medições)
+612	Ritmo do metrônomo: {0} (toque para mudar)
+613	{0} notas · {1} afinadas
+615	Noite feliz
+616	Grieg "Na gruta do rei da montanha" · tema
+618	Alegria para o mundo
+620	Rema, rema, rema o barco (cânone)
+622	Tema do Largo (Sinfonia do Novo Mundo)
+623	Ponte de Londres
+624	Seu Lobato tinha um sítio
+625	Mary tinha um carneirinho
+626	Mozart "Pequena serenata noturna" 1º mov. · início
+627	Mozart Sinfonia nº 40, 1º mov. · início
+628	Minueto em Sol
+629	Brilha, brilha, estrelinha
+630	Beethoven Sinfonia nº 5, 1º mov. · início
+634	Maravilhosa graça (Amazing Grace)
+635	Bate o sino (refrão)
+636	Tema do Cânone
+637	Frère Jacques (Irmão Jacó)
+638	Frère Jacques (cânone)
+639	Haydn Sinfonia nº 94 "A Surpresa", 2º mov. · tema
+641	Hino à alegria
+642	Notas longas em cordas soltas
+643	Ritmos de arco em cordas soltas
+644	Notas que ressoam
+645	Posição dos dedos (1ª posição)
+646	Escalas maiores, duas oitavas
+647	Escalas maiores, uma oitava · 12 tonalidades
+648	Troca de corda (cordas soltas)
+649	Escalas menores harmônicas · 12 tonalidades
+650	Terças · 12 tonalidades
+651	Quartas e quintas · 12 tonalidades
+652	Notas longas 2 · descendo por semitons
+653	Notas longas 3 · crescendo e diminuendo · 12 tonalidades
+654	Notas longas · escalas em 12 tonalidades
+655	Ritmo 1 · pontuadas e pausas · 12 tonalidades
+656	Ritmo 2 · síncope · 12 tonalidades
+657	Flexibilidade 1 · duas notas
+658	Flexibilidade 2 · três notas
+659	Flexibilidade 3 · sobe e desce rápido
+660	Escala cromática (C4–C5)
+661	Escala cromática (B♭2–B♭3)
+662	Ligado e língua alternados · 12 tonalidades
+663	Arpejos (1-3-5-8) · 12 tonalidades
+664	Escalas maiores · 12 tonalidades
+665	Articulação de língua · 12 tonalidades
+666	Cada nota da escala por 4 tempos, tonalidade por tonalidade. Confira no afinador se as notas com ♯ e ♭ ficam estáveis.
+667	Desenvolva o grave descendo por semitons.
+668	Segure os pistos indicados acima e passe entre duas notas só com os lábios. Ligado e suave.
+669	Três notas sobe e desce nos mesmos pistos. Na nota aguda, velocidade do ar, não força.
+670	Suba uma oitava e volte. Devagar no começo, com som uniforme.
+671	Salte pelas notas do acorde para treinar o ouvido.
+672	Notas 1–5 de cada tonalidade em semínimas e colcheias. Língua leve, som longo.
+673	Ache cada nota com exatidão saltando em terças.
+674	Sincronize exatamente pistos e língua.
+675	Canção folclórica francesa. Mesma tonalidade da versão de trombone, para tocar juntos.
+676	Tema da Sinfonia nº 9 de Beethoven. Toca junto com a versão de trombone.
+677	Hino norte-americano (1829). Em 3/4, começa com anacruse.
+678	Da 1ª à 7ª posição por semitons. Confira a afinação em cada posição.
+679	Deixe a vara na posição indicada acima e passe entre duas notas só com os lábios.
+680	Três notas sobe e desce numa posição. A vara não se mexe.
+681	Passe com exatidão de uma posição para a seguinte.
+682	Canção folclórica francesa. Mesma tonalidade da versão de trompete, para tocar juntos.
+683	Tema da Sinfonia nº 9 de Beethoven. Toca junto com a versão de trompete.
+684	Uma primeira música com três notas. Mantenha o som uniforme e ligado.
+685	Estudo para passar entre notas graves e médias.
+686	Aprenda ritmos pontuados.
+687	Dois músicos entrando com 2 compassos de diferença formam um cânone.
+688	Em 6/8. Um cânone com dois músicos entrando com 2 compassos de diferença.
+689	Uma canção lenta e ligada. Una as notas sem interrupções.
+690	Articulação de língua com notas repetidas.
+691	Em 6/8. Não deixe as notas longas baixarem de afinação.
+692	A primeira linha desce por uma escala maior. Ótima depois do estudo de escalas.
+693	Tonalidade menor em 3/4. Cuidado com a afinação das notas com sustenido (♯).
+694	Do "Caderno de Anna Magdalena" de Bach (de C. Petzold). Colcheias uniformes.
+695	Primeiros 4 compassos: notas longas para a afinação. Últimos 4: saltos.
+696	Bem devagar. Cante 2 compassos por respiração.
+697	Notas 1·3·5·8 fraco → forte → fraco. Mantenha a agulha do afinador no centro ao mudar o volume.
+698	Imagine os saltos grandes antes de tocá-los.
+699	Semínimas pontuadas longas; as colcheias seguintes, curtas.
+700	Deixe claras as notas que começam entre os tempos.
+701	Ligue as notas com ligadura; articule as outras uma a uma.
+702	Flexibilidade 2 rápida em colcheias. Segure os pistos indicados e mude só a velocidade do ar.
+703	Flexibilidade 2 rápida em colcheias. Deixe a vara na posição indicada e mude só a velocidade do ar.
+704	Uma primeira música com cinco notas (Dó–Sol). Articule de leve as notas repetidas.
+705	Uma música bem curta de três notas. Língua curta e leve nas colcheias.
+706	Não deixe o som diminuir quando a parte do meio desce para o grave.
+707	Rápido e alegre. Todas as semínimas com a mesma duração.
+708	Estude entrar depois das pausas. Segure as semibreves os 4 tempos.
+709	Uma nota longa usando o arco inteiro por igual. Sem cortes nem tremores ao trocar de corda. Cordas soltas também servem para conferir a afinação.
+710	Acrescente um dedo por vez e pouse nos mesmos lugares repetidamente. Com o modo cordas, "primeira pousada" mostra se a primeira colocação está certa.
+711	Quando você acerta o lugar, a corda solta vizinha ressoa junto. Procure a ressonância de ouvido e confira no afinador.
+712	Uma vez em mínimas, outra em semínimas. Junte os dedos nos semitons (notas 3–4 e 7–8).
+713	Duas oitavas a partir da corda solta mais grave. Afinação contínua ao trocar de corda.
+714	Canção folclórica francesa. Uma primeira música para conferir cordas soltas e dedos.
+715	Tema da Sinfonia nº 9 de Beethoven.
+716	Legato com arcadas longas. Sem cortes entre as notas.
+717	Em 6/8. Não deixe as notas longas baixarem de afinação.
+718	De C. Petzold. Arcadas uniformes nas colcheias.
+719	Primeiro notas longas para a afinação, depois movimentos de dedos.
+720	Uma música de três notas. Arcadas curtas nas colcheias.
+721	Uma primeira música com três notas. Arcadas uniformes.
+722	Uma música que usa os quatro dedos numa corda.
+723	Confira a afinação onde passa para a corda mais grave.
+724	Estude começar o arco depois das pausas.
+725	Repita a mesma nota com arcadas curtas.
+726	Bem devagar, cantando com arcadas longas.
+727	Tonalidade menor em 3/4. Pouse com exatidão as notas com sustenido (♯).
+728	Mão esquerda descansa; só a direita (arco). Quanto mais curta a nota, menos arco, no meio do arco.
+729	Troque de corda pela altura do cotovelo e mantenha o pulso solto. Duas notas sob uma curva (ligadura) vão numa só arcada.
+730	Entre as notas 6 e 7 há um passo largo. Confira no afinador.
+731	O motivo do "destino". Respire (ou prepare o arco) na pausa de colcheia e toque as três notas igualmente curtas e fortes.
+732	Comece bem fraco e de repente forte na última nota do compasso 6 (surpresa!). Pares de colcheias uniformes.
+733	Os primeiros 4 compassos, tocados por todas as cordas. Arcadas fortes e curtas nas semínimas; pausas exatas.
+734	Tema do primeiro violino. Pares de colcheias leves, apoiando um pouco nas semínimas. Confira a afinação do B♭ agudo.
+735	Da suíte "Peer Gynt". Bem fraco e curto no início (violoncelos e fagotes começam). Confira os semitons (E♯, C) no afinador e aumente o andamento quando estiver à vontade.
+736	A 7ª nota sobe um semitom. Confira bem a afinação dela no afinador.
+737	Cada tonalidade aparece acima do seu primeiro compasso. Para estudar só uma, digite os números dos compassos dela em [Trecho de estudo].
+738	Um tema encurtado; dinâmica, ornamentos e oitavas podem diferir da parte real.
+739	+ duas notas
+740	+ três notas
+741	5ª
+747	Melodia de G. F. Händel, arr. L. Mason (1839)
+755	Corda solta + uma nota
+756	A corda solta ressoa junto
+757	Próxima corda: corda solta + uma nota
+758	Canção folclórica alemã
+759	De duas em duas, ligadas
+760	Canção infantil norte-americana (1830)
+761	Canção folclórica norte-americana (séc. XVIII)
+762	Spiritual afro-americano
+763	Cantiga infantil tradicional inglesa
+764	Melodia tradicional inglesa (séc. XVI)
+765	Tradicional (Row, Row, Row Your Boat)
+766	Mesma nota da corda solta vizinha
+767	Subindo
+768	Cantiga infantil tradicional
+769	Melodia tradicional (New Britain)
+770	Estudo incluído do Finetune
+771	Canção folclórica francesa
+772	Canção folclórica francesa (séc. XVIII)
+773	Corda {0}
+774	Cordas {0}
+775	Posição {0}
+776	quartas
+778	Compassos
+779	Andamento ♩

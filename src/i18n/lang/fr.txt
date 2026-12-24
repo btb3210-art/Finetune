@@ -1,0 +1,741 @@
+# Français — number<TAB>translation (numbers from ../master.txt). Missing numbers show in English.
+2	Appli d'entraînement qui écoute votre justesse et votre rythme
+3	Micro coupé
+4	Micro activé
+5	Micro indisponible
+6	Pratique libre
+7	Accordeur · Métronome
+8	Travail sur partition
+9	Rythme du métronome
+10	Chaque temps est subdivisé ainsi
+11	Partition
+12	Mes partitions
+13	Ouvrir une partition
+14	Partition d'exemple
+15	Partie
+16	Partie choisie seulement
+17	Conducteur complet
+18	Passage à travailler (mesures)
+19	Mesure · finesse de l'évaluation
+20	Évaluer : temps
+21	Évaluer : jusqu'aux croches
+22	Évaluer : jusqu'aux triolets
+23	Évaluer : jusqu'aux doubles croches
+24	Tempo (♩=)
+25	Métronome
+26	Sans décompte
+27	Décompte d'1 mesure
+28	Décompte de 2 mesures
+29	Accentuer le 1er temps
+30	Sans accent
+31	Sauter le 1er temps
+32	Exemple audio
+33	▶ Écouter
+34	Note guide pendant le travail
+35	Plus ▾
+36	Moins ▴
+37	Passage · métronome · réglages ▾
+38	Masquer les réglages ▴
+39	Réglages
+40	OK
+41	Diapason A4 (Hz)
+42	Transposition de l'instrument
+43	C (son réel)
+44	B♭ (clarinette · trompette)
+45	Saxo ténor en B♭
+46	Saxo alto en E♭
+47	Saxo baryton en E♭
+48	F (cor)
+49	A (clarinette en A)
+50	E♭ (clarinette en E♭)
+51	Octave au-dessus (piccolo)
+52	Octave en dessous (contrebasse · guitare)
+53	Pour comparer avec les notes écrites, choisissez l'écart entre le son réel de votre instrument et l'écrit. Si le MusicXML contient la transposition, elle est réglée automatiquement.
+54	Ignorer les différences d'octave
+55	Tolérance de justesse (±cents)
+56	Tolérance de rythme (±ms)
+57	Sensibilité du micro
+58	Haute (sons faibles)
+59	Normale
+60	Basse (pièce bruyante)
+61	Filtrer les clics du haut-parleur
+62	Ignorer les notes glissées (coulisse du trombone · glissando)
+63	Activé, une note ne compte que si elle reste environ 0,2 s à la même hauteur. Désactivez-le si des passages très rapides sont sous-comptés.
+64	Mode cordes
+65	Auto (activé si un son de cordes est choisi)
+66	Toujours activé
+67	Désactivé
+68	Le vibrato est jugé sur sa hauteur centrale. Pour chaque note, vous voyez aussi où le doigt s'est posé d'abord (premier appui), la justesse finale, le temps pour trouver la note et les notes glissées. Les notes marquées glissando ne sont pas pénalisées.
+69	Compensation de latence (ms)
+70	Calibrage automatique
+71	Avec un haut-parleur, attendez simplement. Avec des écouteurs, frappez dans vos mains avec les clics.
+72	Thème
+73	Studio sombre (par défaut)
+74	Clair
+75	Selon l'appareil
+76	Langue
+77	Métronome activé
+78	Métronome coupé
+79	Allumer l'accordeur
+80	Éteindre l'accordeur
+81	⤢ Plein écran
+82	⤡ Quitter le plein écran
+83	Commencer
+84	Mode analyse · MusicXML
+85	Pratique libre · sans partition
+86	Pratique libre · partition en lecture seule
+87	Pour écouter et analyser → convertir avec le lecteur de partitions
+88	Juste
+89	Écart de justesse ou de rythme
+90	Fausse note ou oubli
+91	⇔ Large
+92	⇔ Partition large
+93	▤ Afficher l'accordeur
+94	✕ Fermer la partition
+95	Note : l'écouter · Trois touches sur la portée : jouer depuis cette mesure · Une touche : arrêt
+96	Prêt
+97	Note de la partition
+98	Mini-accordeur
+99	Accordeur
+100	Note de la partition :
+101	Entrée –
+102	Temps
+103	Jusqu'ici
+104	Notes détectées
+105	Justesse dans la tolérance
+106	Rythme dans la tolérance
+107	Écouter le métronome avec des écouteurs rend l'analyse plus précise.
+108	Résultats
+109	Refaire le même passage
+110	Conseils
+111	Écart de justesse par note
+112	Cents moyens. À droite trop haut, à gauche trop bas. La bande grise est la tolérance.
+113	Précision rythmique par figure
+114	Écart de temps moyen (ms, absolu). La ligne pointillée est la tolérance. Le chiffre à droite est la tendance principale.
+115	Précision par mesure
+116	Score combiné justesse et rythme. Plus c'est foncé, plus c'est précis.
+117	Bas
+118	Haut
+119	Détail note par note
+120	Historique
+121	Enregistré dans ce navigateur.
+122	Tous les morceaux
+123	Effacer l'historique
+124	Justesse
+125	Précision rythmique
+126	Mode d'emploi
+127	① Ouvrez une partition MusicXML ou commencez avec l'exemple → ② réglez le tempo et le passage → ③ Commencer. Après le décompte, le curseur suit la partition. Les résultats s'affichent automatiquement à la fin.
+128	Formats de partition
+129	MusicXML (.musicxml · .xml · .mxl) permet l'analyse complète de justesse et de rythme note par note. Dans MuseScore, utilisez
+130	Fichier → Exporter → MusicXML
+131	 pour en créer un. Les partitions PDF et photo servent à lire pendant le travail ; l'analyse utilise alors la note la plus proche de la grille du métronome.
+132	Sons d'instruments
+133	L'exemple audio utilise des échantillons réduits de tonejs-instruments (nbrosowsky, CC-BY 3.0).
+134	Convertir une partition photo ou PDF
+135	Lecteur de partitions
+136	 : envoyez-la et Claude lit les notes et les convertit en MusicXML. Ouvrez ici le fichier enregistré pour écouter et analyser.
+137	Conseils de précision
+138	La première fois, ouvrez Réglages et lancez le
+139	. Conçu pour les instruments monodiques ; les accords sont comparés par leur note la plus haute. Les reprises ne sont pas développées ; la partition est jouée dans l'ordre écrit.
+140	Bibliothèque de partitions
+141	Fermer
+142	Études intégrées
+143	+ Ajouter
+144	Ajoutez des partitions MusicXML, PDF ou photo : chacune garde son tempo, sa partie et son passage.
+145	Tout
+146	Trompette
+147	Trombone
+148	Violon
+149	Alto
+150	Violoncelle
+151	Contrebasse
+152	Flûte
+153	Clarinette
+154	Saxophone
+155	Cor
+156	Tuba
+157	Basson
+158	Guitare classique
+159	Piano
+160	Xylophone
+161	Synthé simple
+162	Études de base créées par Finetune et morceaux faciles du domaine public. Les morceaux de trompette (B♭) et de trombone sont dans les mêmes tonalités pour jouer ensemble ; ceux de violon, alto et violoncelle utilisent les mêmes doigtés.
+163	Ouvrir la bibliothèque
+164	Afficher ou masquer la forme du son
+165	Compensation de latence audio
+166	Menu de la partition
+167	Choisir l'écran
+168	Choisir le rythme du métronome
+169	Réglages de travail
+170	Travailler sans partition : métronome, accordeur, note de référence
+171	Partie à jouer
+172	Affichage de la partition
+173	Fin
+174	Plus petite valeur utilisée pour évaluer le rythme
+175	Ralentir
+176	Accélérer
+177	Curseur de tempo
+178	Décompte avant de commencer
+179	Son du 1er temps
+180	Comment sonne le premier temps de chaque mesure
+181	Son du métronome
+182	Volume du métronome (jusqu'à 300 %)
+183	Joue la partition au tempo actuel
+184	Décompte pour l'écoute
+185	Clics de décompte avant l'exemple
+186	Instrument de l'exemple
+187	Son d'instrument pour l'exemple
+188	Volume de l'exemple
+189	Joue doucement les notes de la partition pendant le travail. Utilisez des écouteurs.
+190	Baisser le diapason de 1 Hz
+191	Monter le diapason de 1 Hz
+192	Masque les barres du haut et du bas du téléphone et utilise tout l'écran
+193	Taille de la partition
+194	Partition plus petite
+195	Partition plus grande
+196	Masque l'accordeur à droite et élargit la partition
+197	Réaffiche l'accordeur et les temps à droite
+198	Replier le mini-accordeur
+199	Déplier le mini-accordeur
+200	Jauge de justesse
+201	Note de référence (touchez pour jouer, encore pour arrêter)
+202	Octave
+203	Octave au-dessus
+204	Octave en dessous
+205	Exemple audio et réglages
+206	Évolution de l'historique
+207	Rechercher par nom
+208	Boutons principaux
+209	Do
+210	Do♯
+211	Ré
+219	Si♭
+220	Si
+221	Do♯ = Ré♭
+222	Ré♯ = Mi♭
+225	La♯ = Si♭
+226	Seules les notes qui commencent sur les temps 1·2·3·4 sont à temps. Idéal pour rondes, blanches et noires.
+227	Les notes sur le temps ou sur le « et » (croches) sont à temps. Idéal quand il y a des croches.
+228	Les notes sur chaque tiers de temps (triolets) sont à temps. Idéal pour travailler les triolets.
+229	Les notes sur chaque quart de temps (doubles croches) sont à temps. Idéal pour les rythmes rapides et fins.
+230	Évaluation du rythme
+231	Wood-block
+232	Bip
+233	Clic
+234	Baguettes
+235	Cloche
+236	Charleston
+237	Batterie (grosse caisse + charleston)
+238	Toc grave
+239	Sur cet écran (appli Claude ou page claude.ai), le micro est inutilisable : l'accordeur et l'analyse sont désactivés. Accordez à l'oreille avec les boutons de notes sous l'accordeur. Pour utiliser l'accordeur, ouvrez l'appli Finetune installée ou l'adresse web.
+240	Impossible d'activer le micro. Sur votre téléphone, allez dans [Paramètres] → [Applications] → [Finetune] → [Autorisations] → [Micro], choisissez « Autoriser seulement si l'appli est en cours d'utilisation », puis rouvrez l'appli.
+241	Impossible d'activer le micro. Autorisez-le via le cadenas à côté de la barre d'adresse (ou ⋮ → Paramètres du site), puis rechargez.
+242	Étude d'exemple
+243	Partition MusicXML
+244	Impossible de lire la partition. Vérifiez qu'il s'agit d'un fichier MusicXML.
+245	Impossible d'afficher la partition.
+246	Cette partie n'a pas de notes à hauteur déterminée. Choisissez une autre partie.
+247	Impossible d'ouvrir le PDF.
+248	Partition image
+249	Touchez [Commencer] pour allumer l'accordeur et compter la justesse. Allumez le métronome pendant le travail pour compter aussi le rythme. Touchez [Terminer] pour voir les résultats.
+250	Référence
+251	Nom de la note de référence
+252	Octave de référence
+253	▶ Jouer
+254	■ Arrêter
+255	Accordez à l'oreille même sur tablette ou téléphone sans micro (A4 =
+256	Hz)
+257	Cette séance
+258	Aujourd'hui
+259	Référence :
+260	Touchez une note ci-dessous pour l'entendre
+261	Convertissez les partitions photo ou PDF en MusicXML avec le lecteur pour écouter des exemples
+262	Les partitions PDF et photo sont en lecture seule. Utilisez [convertir avec le lecteur de partitions] au-dessus pour la passer en MusicXML et pouvoir écouter et analyser.
+263	Photo
+264	Votre dernier tempo, partie et passage sont restaurés.
+265	Impossible d'ouvrir la partition. Touchez à nouveau.
+266	Ouvrir
+267	Supprimer
+268	Touchez encore
+269	Aucune étude trouvée.
+270	Aucune partition trouvée.
+271	Aucune partition pour l'instant. Utilisez [+ Ajouter] pour ajouter du MusicXML, des PDF ou des photos.
+272	Enregistré dans votre compte Claude. La même liste sur toutes vos tablettes et PC.
+273	Ajoutez des partitions et travaillez-les directement d'ici.
+274	Seule la partie choisie est affichée.
+275	Choisissez une partition à travailler
+276	Ouvrez une partition pour travailler avec l'accordeur à côté. Quand vous avez fini, touchez [✕ Fermer la partition].
+277	Ouvrir un fichier de partition
+278	Travailler depuis Mes partitions
+279	Tout voir
+280	Choisir une partition
+281	Partition fermée.
+282	Juste ✓
+283	Presque — encore un peu vers le centre
+284	Trop haut ▼ baissez un peu
+285	Trop bas ▲ montez un peu
+286	En attente du son…
+287	Trop faible — rapprochez le téléphone ou mettez [Réglages] → Sensibilité du micro sur « Haute »
+288	Touchez [Allumer l'accordeur] pour commencer l'écoute
+289	Note d'exemple
+290	Juste
+291	Presque
+292	Trop haut
+293	Trop bas
+294	En attente du son
+295	Trop faible — rapprochez-vous
+296	Touchez (•) Allumer l'accordeur ci-dessous
+297	Entrée faible
+298	Note d'exemple :
+299	Exemple
+300	Exemple arrêté.
+301	Toucher une mesure n'arrête pas le travail. Touchez d'abord [Arrêter].
+302	Dans l'appli Claude, le micro est inutilisable : votre jeu ne peut pas être entendu. Utilisez [Métronome activé] pour le métronome et les boutons de notes sous l'accordeur pour accorder. Pour utiliser l'accordeur, ouvrez l'appli Finetune installée ou l'adresse web.
+303	Le micro n'est pas disponible : votre jeu ne peut pas être entendu. Vérifiez que l'accès au micro est autorisé. Vous pouvez quand même lancer le métronome avec [Métronome activé].
+304	Chargement du son de l'instrument…
+305	Terminer · voir les résultats
+306	■ Terminer · voir les résultats
+307	Enregistrement de votre travail. Justesse et rythme comptés.
+308	Enregistrement de votre travail. Seule la justesse est comptée ; allumez le [Métronome] pour compter aussi le rythme.
+309	Arrêter le métronome
+310	Métronome et accordeur sont allumés.
+311	Métronome allumé. Touchez [Accordeur] pour l'utiliser aussi.
+312	Arrêter
+313	Métronome en marche. Sur cet écran, le micro est inutilisable : pas d'accordeur ni d'analyse. Accordez avec [Référence].
+314	Le micro n'est pas disponible : seuls le métronome et le curseur fonctionnent. L'accordeur et l'analyse fonctionnent en ouvrant Finetune dans Chrome ou Edge sur un PC.
+315	■ Arrêter l'exemple
+316	Lecture de l'exemple. Suivez le curseur et le nom de la note dans l'accordeur en écoutant.
+317	La note guide joue. Utilisez des écouteurs, sinon elle sera analysée aussi.
+318	● Commencer
+319	Vous êtes allé jusqu'au bout. Réessayez à un autre tempo.
+320	C'était l'exemple complet. Touchez maintenant [Commencer] et jouez au même tempo. Si c'est difficile, baissez le tempo et réécoutez.
+321	Presque aucun son détecté. Augmentez la sensibilité du micro ou jouez plus près.
+322	■ Éteindre l'accordeur
+323	♪ Allumer l'accordeur
+324	L'accordeur est déjà allumé pendant l'analyse.
+325	Accordeur allumé. Touchez [Métronome] pour l'utiliser aussi.
+326	Les résultats de l'accordeur s'affichent dès 3 notes détectées. Jouez des notes longues près du téléphone.
+327	Excellent
+328	Bien
+329	Continuez à travailler
+330	Réessayez lentement
+331	Plutôt bien centré
+332	Résultats de la séance d'accordeur
+333	Notes à travailler
+334	Notes bien justes
+335	Le détail par note continue de s'accumuler dans
+336	Précision par note
+337	 sous l'accordeur.
+338	■ Couper le métronome
+339	▶ Activer le métronome
+340	Décompte
+341	Touchez
+342	(•) Allumer l'accordeur
+343	 ci-dessous et jouez : chaque note s'ajoute ici.
+344	Une barre à droite signifie trop haut ; à gauche, trop bas.
+345	Note
+346	Justesse moy.
+347	Juste · premier appui
+348	Ronde
+349	Blanche pointée
+350	Blanche
+351	Noire pointée
+352	Noire
+353	Croche pointée
+354	Croche
+355	Double croche pointée
+356	Double croche
+357	Triple croche
+358	Triolet de noires
+359	Triolet de croches
+360	Triolet de doubles
+361	Note longue
+362	Autre note courte
+363	1er temps (temps fort)
+364	Sur le temps
+365	À contretemps
+366	Après un silence
+367	Syncope
+368	Note courte après une pointée
+369	Triolet
+370	Liaison
+371	Sans métronome
+372	Contretemps de croche
+373	Triolet, 2e
+374	Triolet, 3e
+375	Double, 2e
+376	Double, 4e
+377	Aucune note à analyser. Vérifiez que vous avez commencé à jouer après le décompte.
+378	Tendance de justesse
+379	Tendance rythmique
+380	Plutôt trop haut
+381	Plutôt trop bas
+382	Bien en place
+383	Tendance à presser (en avance)
+384	Tendance à traîner (en retard)
+385	Précision du premier appui
+386	Temps pour trouver la note
+387	Trouve la note tout de suite
+388	Cherche un peu
+389	Met du temps à trouver la note
+390	Corrigée après l'appui
+391	Vibrato
+392	Aucun
+393	Joué sans vibrato
+394	Aucune note à juger pour la justesse.
+395	Régulier
+396	Par durée
+397	Par position · motif
+398	Par position dans le temps
+399	Aucune note à juger pour le rythme.
+400	Aucune note jouée
+401	Justesse
+402	Placement des doigts
+403	Trouver les notes
+404	Glissée
+405	Fausses notes
+406	Rythme
+407	Mesure
+408	Notes oubliées
+409	Stable
+410	, surtout en avance
+411	, surtout en retard
+412	 et répétez.
+413	Pas de point faible évident. Réduisez la tolérance (Réglages) pour un contrôle plus strict.
+414	Attention
+415	Fausse/oubliée
+416	Valeur
+417	Position
+418	Justesse (c)
+419	Premier appui (c)
+420	Trouver (ms)
+421	Décalage (ms)
+422	Résultat
+423	Pas de son
+424	Aucun son détecté
+425	Début non détecté
+426	L'évolution de votre justesse et de votre rythme s'affichera ici après le travail.
+427	Date
+428	Morceau · passage
+429	Tempo
+430	Libre
+431	Touchez encore pour supprimer
+432	Mesure en cours… (environ 6 s)
+433	Pas assez de clics entendus. Montez le volume, ou frappez dans vos mains avec des écouteurs.
+434	Étude d'exemple (Sol majeur)
+435	Exemple d'entraînement
+436	Impossible de changer la taille pendant le travail. Arrêtez d'abord.
+437	Temps seulement
+438	Triolets
+439	Croche pointée + double
+440	Double + croche pointée
+441	Croche + deux doubles
+442	Deux doubles + croche
+443	Double + croche + double
+444	Sextolets
+445	Choisissez d'abord une partition à travailler.
+446	Forme du son et courbe de justesse
+447	Allumez l'accordeur pour voir la forme du son
+448	Note de référence
+449	C · C♯ · D … touchez pour entendre la note
+450	Chaque note jouée accordeur allumé
+451	Effacer
+452	Replier la précision par note
+453	Déplier la précision par note
+454	Replié — touchez pour déplier
+455	Précision
+456	Justesse par note (haut = trop haut, bas = trop bas)
+457	Chronologie du rythme
+458	Le début de chaque note, dans l'ordre. Dans la bande du milieu = à temps ; en dessous =
+459	en avance (presse)
+460	 ; au-dessus =
+461	en retard (traîne)
+462	Retard
+463	Avance
+464	Instrument en C
+465	Piano · flûte · violon
+466	Trompette · clarinette
+467	Saxo alto
+468	Ténor B♭
+469	Saxo ténor
+470	Baryton E♭
+471	Saxo baryton
+472	Clarinette en A
+473	Soprano E♭
+474	Clarinette en E♭
+475	Piccolo
+476	Contrebasse · guitare
+477	Modes par instrument
+478	Adaptez l'écoute de l'appli aux vents et aux cordes.
+479	Ignorer les glissements du trombone et des cuivres
+480	Les notes traversées en déplaçant la coulisse ou en glissant ne comptent pas ; seule la note d'arrivée est jugée.
+481	Mode centre du vibrato (cordes)
+482	Le vibrato est jugé sur le milieu de l'oscillation, et le premier appui du doigt et le temps pour trouver la note sont affichés à part.
+483	Auto
+484	Instruments transpositeurs
+485	Choisissez ici si votre instrument sonne différemment de l'écrit. C'est réglé automatiquement si le fichier contient la transposition.
+486	Le La sur lequel votre ensemble s'accorde.
+487	−1 Hz
+488	+1 Hz
+489	Entraînement rapide · contrôle
+490	Forme du son
+491	Études de gammes et d'intervalles
+492	Travail du rythme
+493	Réglages détaillés
+494	Avec des écouteurs, les clics du métronome n'entrent pas dans le micro : les résultats sont plus précis. Tout le son est analysé sur cet appareil uniquement ; rien n'est enregistré ni envoyé.
+495	Mesure
+496	Intervalles
+497	Cordes à vide
+498	Coups d'archet
+499	Changements de corde
+500	Notes tenues
+501	Liaisons de lèvres
+502	Coups de langue
+503	Articulation
+504	Gammes
+505	Arpèges
+506	Chromatique
+507	Morceaux faciles
+508	Chants de Noël
+509	Thèmes classiques
+510	Thèmes d'orchestre
+511	Classique
+512	Débutant
+513	Intermédiaire
+514	Débutant–intermédiaire
+515	Débutant avancé
+516	Débutant avancé–intermédiaire
+517	Latence {0} ms
+518	— {0} Réglez-le sur la plus petite valeur que vous travaillez. Le son du métronome ne change pas.
+519	Évaluation du rythme : {0}
+520	{0}. Partie {1}
+521	Partie {0}
+522	Cette partition a {0} parties. Choisissez la partie à jouer dans [Partie]. Actuellement : « {1} ».
+523	{0} demi-tons (d'après la partition)
+524	Partie « {0} » choisie. Instrument de l'exemple : « {1} ».
+525	Fin {0}
+526	{0} mesures · {1} notes · {2}
+527	Anacrouse · {0}
+528	PDF · {0} pages
+529	{0} min {1} s
+530	{0} min
+531	{0} s
+532	{0} (octave {1})
+533	({0}) en cours
+534	{0} ou {1}
+535	« {0} » ajoutée à Mes partitions. La prochaine fois, ouvrez-la directement depuis [Mes partitions].
+536	Ouverture de « {0} »…
+537	« {0} » ouverte. {1}
+538	« {0} » ouverte.
+539	travaillé {0}
+542	Conducteur complet affiché. Curseur, analyse et exemples suivent la partie « {0} ».
+543	Entrée {0} dB
+545	Trois touches pour écouter depuis la mesure {0} · Une touche pendant la lecture pour arrêter
+546	Exemple depuis la mesure {0}. Le passage commence maintenant à la mesure {1}.
+547	Un peu trop haut dans l'ensemble (moy. {0}c)
+548	Un peu trop bas dans l'ensemble (moy. {0}c)
+549	Durée {0} · {1} notes détectées
+550	Dans ±{0}c : {1}/{2}
+551	Notes dans ±{0}c :
+552	{0} un peu haut
+553	{0} un peu bas
+554	{0} trop haut
+555	{0} trop bas
+556	Métronome · mesure {0}
+557	Mesure {0}
+558	En cours : {0}
+559	Mesures {0}–{1}
+560	mesures {0}–{1}
+561	Mesure {0} {1}
+562	début {0}c
+563	Départ dans ±{0} ms : {1}/{2}
+564	Premier appui dans ±{0}c : {1}/{2}
+565	Notes glissées : {0}
+566	{0} notes · jugées au centre
+567	{0} notes
+568	moy. {0}c
+569	oscillation ±{0}c
+570	premier appui moy. {0}c
+571	trouver {0} ms
+572	Presse {0}
+573	Traîne {0}
+574	écart moy. {0} ms
+575	dans la tolérance {0}/{1}
+576	tendance {0} ms (− = en avance, + = en retard)
+577	{0} pts
+578	Justes {0}
+579	Attention {0}
+580	Fausses/oubliées {0}
+581	Justesse {0} %, rythme {1} %. Réessayez avec le tempo monté à {2}.
+582	{0} — jouez ces notes longues en regardant l'accordeur pour retrouver le centre.
+583	haut {0}
+584	bas {0}
+585	 : le centre bouge dans la note (±{0}c). Gardez une vitesse et une pression d'archet régulières.
+586	 : la justesse oscille beaucoup dans la note (±{0}c). Vérifiez avec des notes tenues sans vibrato.
+587	{0} — le premier appui du doigt est décalé avant la correction à l'oreille. Posez et levez lentement le doigt sur cette note seule pour apprendre la place.
+588	début {0}c → final {1}
+589	{0} — trouver la note prend du temps. Travaillez seulement le déplacement du doigt depuis la note précédente.
+590	La justesse finale était bonne, mais {0} notes se sont d'abord posées hors tolérance ({1} corrigées à l'oreille). Repérez-les dans la colonne « Premier appui » du tableau et posez-levez lentement le doigt sur elles seules.
+591	{0} notes sont entrées en glissant d'en dessous ou d'au-dessus. Préparez le doigt et posez-le exactement avec l'archet. (Les notes marquées glissando ne comptent pas.)
+592	{0}. {1} (écrite → jouée)
+594	 : décalage moyen de {0} ms{1}. Répétez ce rythme seul au tempo {2}.
+595	{0} ont la précision la plus basse. Réduisez le passage à
+596	Aucun son détecté sur {0} notes. Vous avez peut-être fait une pause ou joué trop doucement.
+598	Fausse note : {0} jouée
+599	Justesse {0}
+600	Rythme {0}
+601	Décalage {0}
+602	{0} (dans la tolérance)
+603	{0} (trop haut)
+604	{0} (trop bas)
+605	{0} (en avance)
+606	{0} (en retard)
+607	Premier appui {0}c → final {1}c
+608	Vibrato ±{0}c
+609	{0} (mesures {1})
+610	{0} dernières
+611	Calibré : {0} ms ({1} mesures)
+612	Rythme du métronome : {0} (touchez pour changer)
+613	{0} notes · {1} justes
+615	Douce nuit
+616	Grieg « Dans l'antre du roi de la montagne » · thème
+618	Joie dans le monde
+620	Rame, rame, rame ton bateau (canon)
+622	Thème du Largo (Symphonie du Nouveau Monde)
+623	Le pont de Londres
+624	Dans la ferme à Mathurin
+625	Marie avait un petit agneau
+626	Mozart « Une petite musique de nuit » 1er mvt · début
+627	Mozart Symphonie n° 40, 1er mvt · début
+628	Menuet en Sol
+629	Ah ! vous dirai-je, maman
+630	Beethoven Symphonie n° 5, 1er mvt · début
+635	Vive le vent (refrain)
+636	Thème du Canon
+638	Frère Jacques (canon)
+639	Haydn Symphonie n° 94 « La Surprise », 2e mvt · thème
+641	Hymne à la joie
+642	Notes tenues sur cordes à vide
+643	Rythmes d'archet sur cordes à vide
+644	Notes qui résonnent
+645	Placement des doigts (1re position)
+646	Gammes majeures, deux octaves
+647	Gammes majeures, une octave · 12 tonalités
+648	Changements de corde (cordes à vide)
+649	Gammes mineures harmoniques · 12 tonalités
+650	Tierces · 12 tonalités
+651	Quartes et quintes · 12 tonalités
+652	Notes tenues 2 · en descendant par demi-tons
+653	Notes tenues 3 · crescendo et diminuendo · 12 tonalités
+654	Notes tenues · gammes dans 12 tonalités
+655	Rythme 1 · notes pointées et silences · 12 tonalités
+656	Rythme 2 · syncopes · 12 tonalités
+657	Liaisons de lèvres 1 · deux notes
+658	Liaisons de lèvres 2 · trois notes
+659	Liaisons de lèvres 3 · montées-descentes rapides
+660	Gamme chromatique (C4–C5)
+661	Gamme chromatique (B♭2–B♭3)
+662	Liaisons et coups de langue · 12 tonalités
+663	Arpèges (1-3-5-8) · 12 tonalités
+664	Gammes majeures · 12 tonalités
+665	Coups de langue · 12 tonalités
+666	Chaque note de la gamme tenue 4 temps, tonalité par tonalité. Vérifiez à l'accordeur que les notes ♯ et ♭ restent stables.
+667	Développez le grave en descendant par demi-tons.
+668	Gardez les pistons indiqués et passez d'une note à l'autre avec les lèvres seulement. Lié et souple.
+669	Trois notes montées et descendues sur les mêmes pistons. Pour l'aigu, la vitesse de l'air, pas la force.
+670	Montez d'une octave et redescendez. Lentement d'abord, avec un son égal.
+671	Sautez par les notes de l'accord pour travailler l'oreille.
+672	Notes 1 à 5 de chaque tonalité en noires et croches. Langue légère, son long.
+673	Trouvez chaque note avec exactitude en sautant par tierces.
+674	Synchronisez exactement pistons et langue.
+675	Chanson populaire française. Même tonalité que la version trombone, pour jouer ensemble.
+676	Thème de la Symphonie n° 9 de Beethoven. Se joue avec la version trombone.
+677	Cantique américain (1829). À 3/4, commence par une anacrouse.
+678	De la 1re à la 7e position par demi-tons. Vérifiez la justesse à chaque position.
+679	Gardez la coulisse à la position indiquée et passez d'une note à l'autre avec les lèvres seulement.
+680	Trois notes montées et descendues sur une position. La coulisse ne bouge pas.
+681	Passez exactement d'une position à la suivante.
+682	Chanson populaire française. Même tonalité que la version trompette, pour jouer ensemble.
+683	Thème de la Symphonie n° 9 de Beethoven. Se joue avec la version trompette.
+684	Un premier morceau sur trois notes. Gardez un son égal et lié.
+685	Exercice pour passer entre notes graves et médiums.
+686	Apprenez les rythmes pointés.
+687	Deux musiciens entrant à 2 mesures d'écart forment un canon.
+688	À 6/8. Un canon où deux musiciens entrent à 2 mesures d'écart.
+689	Une chanson lente et liée. Reliez les notes sans coupure.
+690	Coups de langue sur notes répétées.
+691	À 6/8. Les notes tenues ne doivent pas baisser.
+692	La première ligne descend une gamme majeure. Parfait après les gammes.
+693	Mineur à 3/4. Attention à la justesse des notes diésées (♯).
+694	Du « Petit livre d'Anna Magdalena » de Bach (de C. Petzold). Croches régulières.
+695	4 premières mesures : notes longues pour la justesse. 4 dernières : sauts.
+696	Très lentement. Chantez 2 mesures par respiration.
+697	Notes 1·3·5·8 doux → fort → doux. Gardez l'aiguille de l'accordeur au centre quand le volume change.
+698	Entendez les grands sauts dans votre tête avant de les jouer.
+699	Noires pointées longues, croches suivantes courtes.
+700	Rendez nettes les notes qui commencent entre les temps.
+701	Liez les notes liées ; détachez les autres une à une.
+702	Liaisons de lèvres 2 rapides en croches. Gardez les pistons indiqués et changez seulement la vitesse de l'air.
+703	Liaisons de lèvres 2 rapides en croches. Gardez la coulisse à la position indiquée et changez seulement la vitesse de l'air.
+704	Un premier morceau sur cinq notes (Do–Sol). Détachez légèrement les notes répétées.
+705	Un très court morceau de trois notes. Langue courte et légère sur les croches.
+706	Ne laissez pas le son diminuer quand le milieu descend dans le grave.
+707	Rapide et enjoué. Toutes les noires de même longueur.
+708	Travaillez les entrées après les silences. Tenez les rondes 4 temps.
+709	Une note longue en utilisant tout l'archet régulièrement. Pas de coupure ni de tremblement aux changements de corde. Les cordes à vide servent aussi à vérifier l'accord.
+710	Ajoutez un doigt à la fois et reposez-le aux mêmes endroits. En mode cordes, « premier appui » montre si votre placement initial est juste.
+711	Quand vous tombez juste, la corde à vide voisine résonne. Cherchez la résonance à l'oreille et vérifiez à l'accordeur.
+712	Une fois en blanches, une fois en noires. Doigts rapprochés aux demi-tons (notes 3–4 et 7–8).
+713	Deux octaves depuis la corde à vide la plus grave. Justesse continue d'une corde à l'autre.
+714	Chanson populaire française. Un premier morceau pour vérifier cordes à vide et doigts.
+715	Thème de la Symphonie n° 9 de Beethoven.
+716	Legato à grands archets. Pas de coupure entre les notes.
+717	À 6/8. Les notes longues ne doivent pas baisser.
+718	De C. Petzold. Archets réguliers sur les croches.
+719	D'abord des notes longues pour la justesse, puis des déplacements de doigts.
+720	Un morceau de trois notes. Archets courts sur les croches.
+721	Un premier morceau sur trois notes. Archets réguliers.
+722	Un morceau qui utilise les quatre doigts sur une corde.
+723	Vérifiez la justesse au passage sur la corde plus grave.
+724	Travaillez le départ de l'archet après les silences.
+725	Répétez la même note avec des archets courts.
+726	Très lentement, en chantant avec de grands archets.
+727	Mineur à 3/4. Placez exactement les notes diésées (♯).
+728	Main gauche au repos ; main droite (archet) seulement. Plus la note est courte, moins d'archet, au milieu de l'archet.
+729	Changez de corde avec la hauteur du coude, poignet souple. Deux notes sous une courbe (liaison) dans un seul archet.
+730	Les notes 6 et 7 sont très écartées. Vérifiez à l'accordeur.
+731	Le motif du « destin ». Respirez (ou préparez l'archet) sur le demi-soupir, puis jouez les trois notes également courtes et fortes.
+732	Commencez très doucement, puis soudain fort sur la dernière note de la mesure 6 (surprise !). Paires de croches régulières.
+733	Les 4 premières mesures, jouées par toutes les cordes. Archets forts et courts sur les noires ; silences exacts.
+734	Thème du premier violon. Paires de croches légères, en appuyant un peu sur les noires. Vérifiez la justesse du B♭ aigu.
+735	De la suite « Peer Gynt ». Très doux et court au début (violoncelles et bassons commencent). Vérifiez les demi-tons (E♯, C) à l'accordeur, puis montez le tempo quand vous êtes à l'aise.
+736	La 7e note est haussée d'un demi-ton. Vérifiez bien sa justesse à l'accordeur.
+737	Chaque tonalité est indiquée au-dessus de sa première mesure. Pour n'en travailler qu'une, saisissez ses numéros de mesure dans [Passage à travailler].
+738	Un thème abrégé ; nuances, ornements et octaves peuvent différer de la vraie partie.
+739	+ deux notes
+740	+ trois notes
+741	Quinte
+747	Mélodie de G. F. Haendel, arr. L. Mason (1839)
+755	Corde à vide + une note
+756	La corde à vide résonne
+757	Corde suivante : corde à vide + une note
+758	Chanson populaire allemande
+759	Deux notes à la fois, liées
+760	Comptine américaine (1830)
+761	Chanson populaire américaine (XVIIIe s.)
+762	Negro spiritual
+763	Comptine anglaise traditionnelle
+764	Mélodie anglaise traditionnelle (XVIe s.)
+765	Traditionnel (Row, Row, Row Your Boat)
+766	Même note que la corde à vide voisine
+767	En montant
+768	Comptine traditionnelle
+769	Mélodie traditionnelle (New Britain)
+770	Étude intégrée Finetune
+771	Chanson populaire française
+772	Chanson populaire française (XVIIIe s.)
+773	Corde {0}
+774	Cordes {0}
+775	Position {0}
+776	quartes
+778	Mesures

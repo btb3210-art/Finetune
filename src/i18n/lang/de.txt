@@ -1,0 +1,753 @@
+# Deutsch — number<TAB>translation (numbers from ../master.txt). Missing numbers show in English.
+2	Übe-App, die deine Intonation und deinen Rhythmus hört
+3	Mikro aus
+4	Mikro an
+5	Mikro nicht verfügbar
+6	Freies Üben
+7	Stimmgerät · Metronom
+8	Mit Noten üben
+9	Metronom-Rhythmus
+10	Jeder Schlag wird so unterteilt
+11	Noten
+12	Meine Noten
+13	Noten öffnen
+14	Beispielnoten
+15	Stimme
+16	Nur gewählte Stimme
+17	Partitur
+18	Übebereich (Takte)
+19	Taktart · Bewertungsraster
+20	Bewerten: Schläge
+21	Bewerten: bis Achtel
+22	Bewerten: bis Triolen
+23	Bewerten: bis Sechzehntel
+24	Tempo (♩=)
+25	Metronom
+26	Kein Einzähler
+27	1 Takt Einzähler
+28	2 Takte Einzähler
+29	Zählzeit 1 betonen
+30	Ohne Betonung
+31	Zählzeit 1 auslassen
+32	Hörbeispiel
+33	▶ Anhören
+34	Führungston beim Üben
+35	Mehr ▾
+36	Weniger ▴
+37	Bereich · Metronom · Einstellungen ▾
+38	Einstellungen ausblenden ▴
+39	Einstellungen
+40	Fertig
+41	Stimmton A4 (Hz)
+42	Transposition des Instruments
+43	C (klingend)
+44	B♭ (Klarinette · Trompete)
+45	B♭-Tenorsaxofon
+46	E♭-Altsaxofon
+47	E♭-Baritonsaxofon
+48	F (Horn)
+49	A (A-Klarinette)
+50	E♭ (E♭-Klarinette)
+51	Oktave höher (Piccolo)
+52	Oktave tiefer (Kontrabass · Gitarre)
+53	Um mit den notierten Tönen zu vergleichen, wähle, wie weit dein Instrument davon abweicht. Enthält die MusicXML eine Transposition, wird sie automatisch übernommen.
+54	Oktavunterschiede ignorieren
+55	Intonationstoleranz (±Cent)
+56	Timing-Toleranz (±ms)
+57	Mikrofonempfindlichkeit
+58	Hoch (leise Töne)
+59	Normal
+60	Niedrig (lauter Raum)
+61	Lautsprecher-Klicks herausfiltern
+62	Gleitende Töne ignorieren (Posaunenzug · Glissando)
+63	Wenn an, zählt ein Ton erst, wenn er etwa 0,2 s auf einer Tonhöhe bleibt. Ausschalten, wenn sehr schnelle Passagen zu wenig gezählt werden.
+64	Streichermodus
+65	Auto (an, wenn ein Streicherklang gewählt ist)
+66	Immer an
+67	Aus
+68	Vibrato wird nach seiner mittleren Tonhöhe bewertet. Zu jedem Ton siehst du außerdem, wo der Finger zuerst landete (erste Landung), die Endintonation, die Zeit bis zum Ton und hineingezogene Töne. Töne mit Glissando-Zeichen werden fürs Gleiten nicht bestraft.
+69	Latenzausgleich (ms)
+70	Automatisch kalibrieren
+71	Mit Lautsprecher einfach warten. Mit Kopfhörern im Takt der Klicks klatschen.
+72	Design
+73	Dunkles Studio (Standard)
+74	Hell
+75	Wie Gerät
+76	Sprache
+77	Metronom an
+78	Metronom aus
+79	Stimmgerät an
+80	Stimmgerät aus
+81	⤢ Vollbild
+82	⤡ Vollbild beenden
+83	Üben starten
+84	Analysemodus · MusicXML
+85	Freies Üben · ohne Noten
+86	Freies Üben · Noten nur zum Ansehen
+87	Zum Anhören und Analysieren → mit dem Notenleser umwandeln
+88	Richtig
+89	Intonation oder Timing daneben
+90	Falsch oder verpasst
+91	⇔ Breit
+92	⇔ Noten breit
+93	▤ Stimmgerät-Leiste zeigen
+94	✕ Noten schließen
+95	Note: anhören · Dreimal aufs Notensystem tippen: ab diesem Takt abspielen · Einmal: Stopp
+96	Bereit
+97	Notenton
+98	Mini-Stimmgerät
+99	Stimmgerät
+100	Notenton:
+101	Eingang –
+102	Schlag
+103	Bisher
+104	Erkannte Töne
+105	Intonation im Bereich
+106	Timing im Bereich
+107	Mit Kopfhörern gehörtes Metronom macht die Analyse genauer.
+108	Übe-Ergebnis
+109	Gleichen Bereich wiederholen
+110	Tipps
+111	Intonationsabweichung je Ton
+112	Durchschnittliche Cent. Rechts zu hoch, links zu tief gespielt. Das graue Band ist die Toleranz.
+113	Timing-Genauigkeit je Rhythmus
+114	Durchschnittlicher Timing-Fehler (ms, absolut). Die gestrichelte Linie ist die Toleranz. Die Zahl rechts ist die Haupttendenz.
+115	Genauigkeit je Takt
+116	Kombinierte Punktzahl aus Intonation und Rhythmus. Je dunkler, desto genauer.
+117	Niedrig
+118	Hoch
+119	Details Ton für Ton
+120	Übeverlauf
+121	In diesem Browser gespeichert.
+122	Alle Stücke
+123	Verlauf löschen
+124	Intonationsgenauigkeit
+125	Rhythmusgenauigkeit
+126	So geht's
+127	① MusicXML-Noten öffnen oder mit dem Beispiel starten → ② Tempo und Übebereich festlegen → ③ Üben starten. Nach den Einzähler-Klicks folgt der Cursor den Noten. Am Ende erscheinen die Ergebnisse automatisch.
+128	Notenformate
+129	MusicXML (.musicxml · .xml · .mxl) ermöglicht die volle Analyse von Intonation und Rhythmus Ton für Ton. In MuseScore über
+130	Datei → Exportieren → MusicXML
+131	 erstellen. PDF- und Fotonoten sind zum Mitlesen beim Üben; die Analyse nimmt dann den Ton, der dem Metronomraster am nächsten liegt.
+132	Instrumentenklänge
+133	Das Hörbeispiel nutzt gekürzte Samples von tonejs-instruments (nbrosowsky, CC-BY 3.0).
+134	Foto- oder PDF-Noten umwandeln
+135	Notenleser
+136	: hochladen, dann liest Claude die Noten und macht MusicXML daraus. Öffne die gespeicherte Datei hier zum Anhören und Analysieren.
+137	Tipps für Genauigkeit
+138	Beim ersten Mal in den Einstellungen
+139	 ausführen. Für einstimmige Instrumente gedacht; Akkorde werden mit ihrem höchsten Ton verglichen. Wiederholungen werden nicht ausgeschrieben; gespielt wird in notierter Reihenfolge.
+140	Notenbibliothek
+141	Schließen
+142	Eingebaute Etüden
+143	+ Noten hinzufügen
+144	Füge MusicXML-, PDF- oder Fotonoten hinzu – jedes Stück merkt sich Tempo, Stimme und Übebereich.
+145	Alle
+146	Trompete
+147	Posaune
+148	Violine
+149	Bratsche
+150	Cello
+151	Kontrabass
+152	Flöte
+153	Klarinette
+154	Saxofon
+155	Horn
+156	Tuba
+157	Fagott
+158	Konzertgitarre
+159	Klavier
+160	Xylofon
+161	Einfacher Synth
+162	Von Finetune erstellte Grundlagen-Etüden und leichte gemeinfreie Stücke. Trompeten- (B♭) und Posaunenstücke stehen in gleichen Tonarten zum Zusammenspielen; Violine, Bratsche und Cello haben Tonarten mit gleichen Griffmustern.
+163	Notenbibliothek öffnen
+164	Klangform zeigen oder ausblenden
+165	Audio-Latenzausgleich
+166	Notenmenü
+167	Ansicht wählen
+168	Metronom-Rhythmus wählen
+169	Übe-Einstellungen
+170	Ohne Noten üben: Metronom, Stimmgerät, Referenzton
+171	Gespielte Stimme
+172	Notenansicht
+173	Ende
+174	Kleinster Notenwert für die Rhythmusbewertung
+175	Tempo verringern
+176	Tempo erhöhen
+177	Tempo-Regler
+178	Einzähler vor dem Start
+179	Klang der Zählzeit 1
+180	Wie der erste Schlag jedes Takts klingt
+181	Metronom-Klang
+182	Metronom-Lautstärke (bis 300 %)
+183	Spielt die Noten im aktuellen Tempo
+184	Einzähler fürs Anhören
+185	Einzähler-Klicks vor dem Beispiel
+186	Beispiel-Instrument
+187	Instrumentenklang fürs Hörbeispiel
+188	Beispiel-Lautstärke
+189	Spielt beim Üben die Notentöne leise mit. Kopfhörer verwenden.
+190	Stimmton um 1 Hz senken
+191	Stimmton um 1 Hz erhöhen
+192	Blendet die obere und untere Leiste des Handys aus und nutzt den ganzen Bildschirm
+193	Notengröße
+194	Noten kleiner
+195	Noten größer
+196	Blendet die Stimmgerät-Leiste rechts aus und verbreitert die Noten
+197	Zeigt Stimmgerät und Schlag-Leiste rechts wieder
+198	Mini-Stimmgerät einklappen
+199	Mini-Stimmgerät ausklappen
+200	Intonationsanzeige
+201	Referenzton (tippen zum Spielen, nochmal zum Stoppen)
+202	Oktave
+203	Oktave höher
+204	Oktave tiefer
+205	Hörbeispiel und Einstellungen
+206	Verlauf der Übe-Ergebnisse
+207	Nach Name suchen
+208	Hauptschaltflächen
+209	C
+210	C♯
+211	D
+212	E♭
+213	E
+214	F
+215	F♯
+216	G
+217	A♭
+218	A
+219	B
+220	H
+221	C♯ = D♭
+222	D♯ = E♭
+223	F♯ = G♭
+224	G♯ = A♭
+225	A♯ = B
+226	Nur Töne, die auf Zählzeit 1·2·3·4 beginnen, gelten als pünktlich. Gut für ganze, halbe und Viertelnoten.
+227	Töne auf dem Schlag oder auf dem „und“ (Achtel) gelten als pünktlich. Gut, wenn Achtel vorkommen.
+228	Töne auf jedem Drittel des Schlags (Triolen) gelten als pünktlich. Gut zum Triolen-Üben.
+229	Töne auf jedem Viertel des Schlags (Sechzehntel) gelten als pünktlich. Gut für schnelle, fein unterteilte Rhythmen.
+230	Rhythmusbewertung
+231	Holzblock
+232	Piepton
+233	Klick
+234	Sticks
+235	Kuhglocke
+236	Hi-Hat
+237	Schlagzeug (Bassdrum + Hi-Hat)
+238	Tiefes Tock
+239	Auf diesem Bildschirm (Claude-App oder claude.ai-Seite) kann das Mikrofon nicht genutzt werden; Stimmgerät und Analyse sind aus. Stimme nach Gehör mit den Tontasten unter dem Stimmgerät. Für das Stimmgerät öffne die installierte Finetune-App oder die Webadresse.
+240	Mikrofon lässt sich nicht einschalten. Gehe am Handy zu [Einstellungen] → [Apps] → [Finetune] → [Berechtigungen] → [Mikrofon], wähle „Nur während der Nutzung der App zulassen“ und öffne die App neu.
+241	Mikrofon lässt sich nicht einschalten. Erlaube das Mikrofon über das Schloss neben der Adressleiste (oder ⋮ → Website-Einstellungen) und lade neu.
+242	Beispiel-Etüde
+243	MusicXML-Noten
+244	Noten konnten nicht gelesen werden. Bitte prüfen, ob es eine MusicXML-Datei ist.
+245	Noten konnten nicht dargestellt werden.
+246	Diese Stimme hat keine Töne mit Tonhöhe. Bitte eine andere Stimme wählen.
+247	PDF konnte nicht geöffnet werden.
+248	Bildnoten
+249	Tippe auf [Üben starten], um das Stimmgerät einzuschalten und die Intonation zu zählen. Schalte beim Üben das Metronom ein, um auch den Rhythmus zu zählen. Tippe auf [Beenden] für die Ergebnisse.
+250	Referenz
+251	Name des Referenztons
+252	Oktave des Referenztons
+253	▶ Spielen
+254	■ Stopp
+255	Stimme nach Gehör, auch auf Tablets und Handys ohne Mikrofon (A4 =
+256	Hz)
+257	Diese Einheit
+258	Heute
+259	Referenz:
+260	Tippe unten auf einen Ton, um ihn zu hören
+261	Wandle Foto- oder PDF-Noten mit dem Notenleser in MusicXML um, um Beispiele zu hören
+262	PDF- und Fotonoten sind nur zum Ansehen. Mit [mit dem Notenleser umwandeln] über den Noten wird MusicXML daraus – dann gehen Anhören und Analyse.
+263	Foto
+264	Dein letztes Tempo, deine Stimme und dein Bereich sind wiederhergestellt.
+265	Stück konnte nicht geöffnet werden. Bitte nochmal tippen.
+266	Öffnen
+267	Löschen
+268	Nochmal tippen
+269	Keine Etüden gefunden.
+270	Keine Noten gefunden.
+271	Noch keine Noten. Füge mit [+ Noten hinzufügen] MusicXML-, PDF- oder Fotonoten hinzu.
+272	In deinem Claude-Konto gespeichert. Dieselbe Liste auf jedem Tablet oder PC.
+273	Füge Noten hinzu und übe sie direkt von hier.
+274	Nur die gewählte Stimme wird gezeigt.
+275	Wähle Noten zum Üben
+276	Öffne Noten, um mit dem Stimmgerät daneben zu üben. Wenn du fertig bist, tippe auf [✕ Noten schließen].
+277	Notendatei öffnen
+278	Aus „Meine Noten“ üben
+279	Alle zeigen
+280	Noten wählen
+281	Noten geschlossen.
+282	Sauber ✓
+283	Fast — noch etwas zur Mitte
+284	Zu hoch ▼ etwas tiefer
+285	Zu tief ▲ etwas höher
+286	Warte auf Ton…
+287	Zu leise — Handy näher halten oder [Einstellungen] → Mikrofonempfindlichkeit auf „Hoch“
+288	Tippe auf [Stimmgerät an], um zuzuhören
+289	Beispielton
+290	Sauber
+291	Fast
+292	Zu hoch
+293	Zu tief
+294	Warte auf Ton
+295	Zu leise — näher heran
+296	Unten auf (•) Stimmgerät an tippen
+297	Eingang leise
+298	Beispielton:
+299	Beispiel
+300	Beispiel gestoppt.
+301	Tippen auf einen Takt stoppt das Üben nicht. Tippe zuerst auf [Stopp].
+302	In der Claude-App kann das Mikrofon nicht genutzt werden, daher wird dein Spiel nicht gehört. Nutze [Metronom an] für das Metronom und die Tontasten unter dem Stimmgerät zum Stimmen. Für das Stimmgerät öffne die installierte Finetune-App oder die Webadresse.
+303	Das Mikrofon ist nicht verfügbar, daher wird dein Spiel nicht gehört. Bitte prüfe, ob der Mikrofonzugriff erlaubt ist. Das Metronom kannst du trotzdem mit [Metronom an] starten.
+304	Instrumentenklang wird geladen…
+305	Beenden · Ergebnis ansehen
+306	■ Beenden · Ergebnis ansehen
+307	Dein Üben wird aufgezeichnet. Intonation und Rhythmus werden gezählt.
+308	Dein Üben wird aufgezeichnet. Vorerst nur Intonation; schalte das [Metronom] ein, um auch den Rhythmus zu zählen.
+309	Metronom stoppen
+310	Metronom und Stimmgerät sind beide an.
+311	Metronom an. Tippe auf [Stimmgerät], um es auch zu nutzen.
+312	Stopp
+313	Metronom läuft. Auf diesem Bildschirm kann das Mikrofon nicht genutzt werden, daher kein Stimmgerät und keine Analyse. Stimme mit [Referenz].
+314	Das Mikrofon ist nicht verfügbar, daher laufen nur Metronom und Cursor. Stimmgerät und Analyse funktionieren, wenn du Finetune in Chrome oder Edge am PC öffnest.
+315	■ Beispiel stoppen
+316	Beispiel läuft. Folge beim Hören dem Cursor und dem Tonnamen im Stimmgerät.
+317	Der Führungston spielt. Nutze Kopfhörer, sonst wird er mitanalysiert.
+318	● Üben starten
+319	Du bist bis zum Ende mitgekommen. Probier es in einem anderen Tempo.
+320	Das war das ganze Beispiel. Tippe jetzt auf [Üben starten] und spiel im gleichen Tempo mit. Wenn es schwer ist, Tempo senken und nochmal anhören.
+321	Fast kein Spiel erkannt. Mikrofonempfindlichkeit erhöhen oder näher am Mikrofon spielen.
+322	■ Stimmgerät aus
+323	♪ Stimmgerät an
+324	Während der Übe-Analyse ist das Stimmgerät schon an.
+325	Stimmgerät an. Tippe auf [Metronom], um es auch zu nutzen.
+326	Stimmgerät-Ergebnisse erscheinen ab 3 erkannten Tönen. Spiel lange Töne nah am Handy.
+327	Ausgezeichnet
+328	Gut
+329	Weiter üben
+330	Nochmal langsam
+331	Meist gut in der Mitte
+332	Ergebnis der Stimmgerät-Einheit
+333	Töne zum Üben
+334	Sauber getroffene Töne
+335	Details je Ton sammeln sich weiter in
+336	Genauigkeit je Ton
+337	 unter dem Stimmgerät.
+338	■ Metronom aus
+339	▶ Metronom an
+340	Einzähler
+341	Tippe unten auf
+342	(•) Stimmgerät an
+343	 und spiel — jeder Ton sammelt sich hier.
+344	Ein Balken nach rechts heißt zu hoch, nach links zu tief.
+345	Ton
+346	Ø Intonation
+347	Richtig · erste Landung
+348	Ganze Note
+349	Punktierte Halbe
+350	Halbe Note
+351	Punktierte Viertel
+352	Viertelnote
+353	Punktierte Achtel
+354	Achtelnote
+355	Punktierte Sechzehntel
+356	Sechzehntelnote
+357	Zweiunddreißigstel
+358	Viertel-Triole
+359	Achtel-Triole
+360	Sechzehntel-Triole
+361	Lange Note
+362	Andere kurze Note
+363	Zählzeit 1 (betont)
+364	Auf dem Schlag
+365	Zwischen den Schlägen
+366	Nach einer Pause
+367	Synkope
+368	Kurze Note nach Punktierung
+369	Triole
+370	Haltebogen
+371	Ohne Metronom
+372	Achtel-Offbeat
+373	Triole, 2.
+374	Triole, 3.
+375	Sechzehntel, 2.
+376	Sechzehntel, 4.
+377	Keine Töne zum Analysieren. Bitte erst nach dem Einzähler zu spielen beginnen.
+378	Intonationstendenz
+379	Timing-Tendenz
+380	Eher zu hoch
+381	Eher zu tief
+382	Gleichmäßig im Takt
+383	Neigt zum Eilen (zu früh)
+384	Neigt zum Schleppen (zu spät)
+385	Genauigkeit der ersten Landung
+386	Zeit bis zum Ton
+387	Trifft den Ton sofort
+388	Sucht ein wenig
+389	Braucht lange bis zum Ton
+390	Nach dem Aufsetzen korrigiert
+391	Vibrato
+392	Keins
+393	Ohne Vibrato gespielt
+394	Keine Töne zur Intonationsbewertung.
+395	Gleichmäßig
+396	Nach Notenwert
+397	Nach Position · Muster
+398	Nach Position im Schlag
+399	Keine Töne zur Rhythmusbewertung.
+400	Keine Töne gespielt
+401	Intonation
+402	Fingerposition
+403	Töne finden
+404	Hineingezogen
+405	Falsche Töne
+406	Rhythmus
+407	Takt
+408	Verpasste Töne
+409	Stabil
+410	, meist eilend
+411	, meist zu spät
+412	 ein und wiederhole.
+413	Keine deutlichen Schwachstellen. Verringere die Toleranz (Einstellungen) für eine strengere Prüfung.
+414	Achtung
+415	Falsch/verpasst
+416	Notenwert
+417	Position
+418	Intonation (c)
+419	Erste Landung (c)
+420	Finden (ms)
+421	Timing (ms)
+422	Ergebnis
+423	Kein Ton
+424	Kein Ton erkannt
+425	Beginn nicht erkannt
+426	Nach dem Üben erscheint hier der Verlauf deiner Intonations- und Rhythmusgenauigkeit.
+427	Datum
+428	Stück · Bereich
+429	Tempo
+430	Frei
+431	Nochmal tippen zum Löschen
+432	Messung läuft… (ca. 6 s)
+433	Nicht genug Klicks gehört. Lauter stellen oder bei Kopfhörern klatschen.
+434	Beispiel-Etüde (G-Dur)
+435	Übungsbeispiel
+436	Die Größe lässt sich beim Üben nicht ändern. Erst stoppen, dann ändern.
+437	Nur Schläge
+438	Triolen
+439	Punktierte Achtel + Sechzehntel
+440	Sechzehntel + punktierte Achtel
+441	Achtel + zwei Sechzehntel
+442	Zwei Sechzehntel + Achtel
+443	Sechzehntel + Achtel + Sechzehntel
+444	Sextolen
+445	Wähle zuerst Noten zum Üben.
+446	Klangform und Tonhöhenverlauf
+447	Schalte das Stimmgerät ein, um die Klangform zu sehen
+448	Referenzton
+449	C · C♯ · D … tippen, um den Ton zu hören
+450	Jeder Ton, solange das Stimmgerät an ist
+451	Löschen
+452	Genauigkeit je Ton einklappen
+453	Genauigkeit je Ton ausklappen
+454	Eingeklappt — zum Ausklappen tippen
+455	Genauigkeit
+456	Intonation je Ton (oben = zu hoch, unten = zu tief)
+457	Timing-Zeitleiste
+458	Der Beginn jedes Tons der Reihe nach. Im mittleren Band = pünktlich; unten =
+459	eilend (zu früh)
+460	; oben =
+461	schleppend (zu spät)
+462	Spät
+463	Früh
+464	C-Instrument
+465	Klavier · Flöte · Violine
+466	Trompete · Klarinette
+467	Altsaxofon
+468	B♭-Tenor
+469	Tenorsaxofon
+470	E♭-Bariton
+471	Baritonsaxofon
+472	A-Klarinette
+473	E♭-Sopran
+474	E♭-Klarinette
+475	Piccolo
+476	Kontrabass · Gitarre
+477	Instrumentenmodi
+478	Passe an, wie die App Blas- und Streichinstrumenten zuhört.
+479	Posaunen- und Blechbläser-Glissandi ignorieren
+480	Töne, die beim Bewegen des Zugs oder beim Gleiten durchlaufen werden, zählen nicht; nur der Zielton wird bewertet.
+481	Vibrato-Mittenmodus (Streicher)
+482	Vibrato wird nach der Mitte der Schwankung bewertet; erste Fingerlandung und Zeit bis zum Ton werden getrennt gezeigt.
+483	Auto
+484	Transponierende Instrumente
+485	Wähle hier, wenn dein Instrument anders klingt als notiert. Enthält die Notendatei eine Transposition, wird sie automatisch gesetzt.
+486	Das A, auf das dein Ensemble stimmt.
+487	−1 Hz
+488	+1 Hz
+489	Schnell üben · prüfen
+490	Klangform
+491	Tonleiter- & Intervall-Etüden
+492	Rhythmus üben
+493	Detaillierte Einstellungen
+494	Mit Kopfhörern gelangen Metronom-Klicks nicht ins Mikrofon, daher sind die Ergebnisse genauer. Aller Klang wird nur auf diesem Gerät analysiert — nichts wird aufgenommen oder irgendwohin gesendet.
+495	Taktart
+496	Intervalle
+497	Leere Saiten
+498	Bogenführung
+499	Saitenwechsel
+500	Lange Töne
+501	Lippenbindungen
+502	Zungenstoß
+503	Artikulation
+504	Tonleitern
+505	Arpeggien
+506	Chromatisch
+507	Leichte Stücke
+508	Weihnachtslieder
+509	Klassische Themen
+510	Orchesterthemen
+511	Klassik
+512	Anfänger
+513	Mittelstufe
+514	Anfänger–Mittelstufe
+515	Fortgeschrittene Anfänger
+516	Fortgeschr. Anfänger–Mittelstufe
+517	Latenz {0} ms
+518	— {0} Stelle es auf den kürzesten Notenwert, den du übst. Der Metronom-Klang ändert sich nicht.
+519	Rhythmusbewertung: {0}
+520	{0}. Stimme {1}
+521	Stimme {0}
+522	Diese Noten haben {0} Stimmen. Wähle unter [Stimme] die Stimme, die du spielst. Aktuell: „{1}“.
+523	{0} Halbtöne (aus den Noten)
+524	Zur Stimme „{0}“ gewechselt. Beispiel-Instrument: „{1}“.
+525	Ende {0}
+526	{0} Takte · {1} Noten · {2}
+527	Auftakt · {0}
+528	PDF · {0} Seiten
+529	{0} Min. {1} s
+530	{0} Min.
+531	{0} s
+532	{0} (Oktave {1})
+533	({0}) erklingt
+534	{0} oder {1}
+535	„{0}“ zu Meine Noten hinzugefügt. Nächstes Mal direkt aus [Meine Noten] öffnen.
+536	„{0}“ wird geöffnet…
+537	„{0}“ geöffnet. {1}
+538	„{0}“ geöffnet.
+539	geübt {0}
+542	Partitur wird gezeigt. Cursor, Analyse und Beispiele folgen der Stimme „{0}“.
+543	Eingang {0} dB
+545	Dreimal tippen: ab Takt {0} anhören · Einmal während der Wiedergabe: Stopp
+546	Beispiel ab Takt {0}. Der Übebereich beginnt jetzt bei Takt {1}.
+547	Insgesamt etwas zu hoch (Ø {0}c)
+548	Insgesamt etwas zu tief (Ø {0}c)
+549	Zeit {0} · {1} Töne erkannt
+550	Innerhalb ±{0}c: {1}/{2}
+551	Töne innerhalb ±{0}c:
+552	{0} etwas zu hoch
+553	{0} etwas zu tief
+554	{0} zu hoch
+555	{0} zu tief
+556	Metronom · Takt {0}
+557	Takt {0}
+558	Übe {0}
+559	Takte {0}–{1}
+560	Takte {0}–{1}
+561	Takt {0} {1}
+562	zuerst {0}c
+563	Innerhalb ±{0} ms begonnen: {1}/{2}
+564	Erste Landung innerhalb ±{0}c: {1}/{2}
+565	Hineingezogene Töne: {0}
+566	{0} Töne · nach Mitte bewertet
+567	{0} Töne
+568	Ø {0}c
+569	Schwankung ±{0}c
+570	erste Landung Ø {0}c
+571	finden {0} ms
+572	Eilt {0}
+573	Schleppt {0}
+574	Ø Fehler {0} ms
+575	in Toleranz {0}/{1}
+576	Tendenz {0} ms (− = früh, + = spät)
+577	{0} Pkt.
+578	Richtig {0}
+579	Achtung {0}
+580	Falsch/verpasst {0}
+581	Intonation {0} %, Rhythmus {1} %. Versuch es nochmal mit Tempo {2}.
+582	{0} — spiel diese Töne lang und schau aufs Stimmgerät, um die Mitte wiederzufinden.
+583	zu hoch {0}
+584	zu tief {0}
+585	: Die Mitte wandert innerhalb des Tons (±{0}c). Halte Bogengeschwindigkeit und -druck gleichmäßig.
+586	: Die Tonhöhe schwankt stark innerhalb des Tons (±{0}c). Prüfe es mit langen Tönen ohne Vibrato.
+587	{0} — die erste Fingerlandung liegt daneben, bevor du nach Gehör korrigierst. Setze den Finger nur auf diesem Ton langsam auf und ab, um die Stelle zu lernen.
+588	zuerst {0}c → am Ende {1}
+589	{0} — das Finden des Tons dauert. Übe nur die Fingerbewegung vom vorherigen Ton zu diesem.
+590	Die Endintonation stimmte, aber {0} Töne landeten zuerst außerhalb des Bereichs ({1} nach Gehör korrigiert). Finde sie in der Spalte „Erste Landung“ und setze nur bei diesen Tönen den Finger langsam auf und ab.
+591	{0} Töne wurden von unten oder oben hineingezogen. Halte den Finger bereit und setze ihn genau mit dem Bogen auf. (Töne mit Glissando zählen nicht.)
+592	{0}. {1} (notiert → gespielt)
+594	: im Schnitt {0} ms daneben{1}. Wiederhole nur diesen Rhythmus bei Tempo {2}.
+595	{0} haben die niedrigste Genauigkeit. Grenze den Übebereich auf
+596	Bei {0} Tönen wurde kein Ton erkannt. Vielleicht hast du pausiert oder zu leise gespielt.
+598	Falscher Ton: {0} gespielt
+599	Intonation {0}
+600	Rhythmus {0}
+601	Timing {0}
+602	{0} (im Bereich)
+603	{0} (zu hoch)
+604	{0} (zu tief)
+605	{0} (zu früh)
+606	{0} (zu spät)
+607	Erste Landung {0}c → am Ende {1}c
+608	Vibrato ±{0}c
+609	{0} (Takte {1})
+610	Letzte {0}
+611	Kalibriert: {0} ms ({1} Messungen)
+612	Metronom-Rhythmus: {0} (tippen zum Ändern)
+613	{0} Töne · {1} sauber
+615	Stille Nacht
+616	Grieg „In der Halle des Bergkönigs“ · Thema
+618	Freue dich, Welt
+619	Hänschen klein (Lightly Row)
+620	Row, Row, Row Your Boat (Kanon)
+622	Largo-Thema (Sinfonie „Aus der Neuen Welt“)
+623	London Bridge
+624	Old MacDonald hat 'ne Farm
+625	Mary hat ein kleines Lamm
+626	Mozart „Eine kleine Nachtmusik“ 1. Satz · Anfang
+627	Mozart Sinfonie Nr. 40, 1. Satz · Anfang
+628	Menuett G-Dur
+629	Funkel, funkel, kleiner Stern
+630	Beethoven Sinfonie Nr. 5, 1. Satz · Anfang
+634	Amazing Grace
+635	Jingle Bells (Refrain)
+636	Kanon-Thema
+637	Bruder Jakob
+638	Bruder Jakob (Kanon)
+639	Haydn Sinfonie Nr. 94 „Mit dem Paukenschlag“, 2. Satz · Thema
+641	Ode an die Freude
+642	Lange Töne auf leeren Saiten
+643	Rhythmische Bogenführung auf leeren Saiten
+644	Mitklingende Töne
+645	Fingerpositionen (1. Lage)
+646	Durtonleitern, zwei Oktaven
+647	Durtonleitern, eine Oktave · 12 Tonarten
+648	Saitenwechsel (leere Saiten)
+649	Harmonisch Moll · 12 Tonarten
+650	Terzen · 12 Tonarten
+651	Quarten und Quinten · 12 Tonarten
+652	Lange Töne 2 · in Halbtönen abwärts
+653	Lange Töne 3 · Crescendo und Diminuendo · 12 Tonarten
+654	Lange Töne · Tonleitern in 12 Tonarten
+655	Rhythmus 1 · Punktierungen und Pausen · 12 Tonarten
+656	Rhythmus 2 · Synkopen · 12 Tonarten
+657	Lippenbindungen 1 · zwei Töne
+658	Lippenbindungen 2 · drei Töne
+659	Lippenbindungen 3 · schnell auf und ab
+660	Chromatische Tonleiter (C4–C5)
+661	Chromatische Tonleiter (B♭2–B♭3)
+662	Bindung und Zungenstoß im Wechsel · 12 Tonarten
+663	Arpeggien (1-3-5-8) · 12 Tonarten
+664	Durtonleitern · 12 Tonarten
+665	Zungenstoß · 12 Tonarten
+666	Jeder Tonleiterton 4 Schläge lang, Tonart für Tonart. Prüfe mit dem Stimmgerät, dass die ♯- und ♭-Töne stabil bleiben.
+667	Baue das tiefe Register auf, in Halbtönen abwärts.
+668	Halte die oben angegebenen Ventile und wechsle nur mit den Lippen zwischen zwei Tönen. Weich gebunden.
+669	Drei Töne auf und ab mit denselben Ventilen. Für den hohen Ton Luftgeschwindigkeit statt Kraft.
+670	Eine Oktave hinauf und zurück. Zuerst langsam, mit gleichmäßigem Ton.
+671	Springe durch Akkordtöne und schule dein Tonhöhengefühl.
+672	Töne 1–5 jeder Tonart in Vierteln und Achteln. Leichte Zunge, langer Ton.
+673	Finde jeden Ton genau beim Springen in Terzen.
+674	Ventile und Zunge genau zusammenbringen.
+675	Französisches Volkslied. Gleiche Tonart wie die Posaunenfassung – zum Zusammenspielen.
+676	Thema aus Beethovens 9. Sinfonie. Passt zur Posaunenfassung.
+677	Amerikanische Choralmelodie (1829). Im 3/4-Takt, mit Auftakt.
+678	Von der 1. bis zur 7. Position in Halbtönen. Prüfe die Intonation in jeder Position.
+679	Halte den Zug in der oben angegebenen Position und wechsle nur mit den Lippen zwischen zwei Tönen.
+680	Drei Töne auf und ab in einer Position. Der Zug bewegt sich nicht.
+681	Wechsle genau von einer Position zur nächsten.
+682	Französisches Volkslied. Gleiche Tonart wie die Trompetenfassung – zum Zusammenspielen.
+683	Thema aus Beethovens 9. Sinfonie. Passt zur Trompetenfassung.
+684	Ein erstes Stück mit drei Tönen. Halte den Klang gleichmäßig und verbunden.
+685	Übung zum Wechsel zwischen tiefen und mittleren Tönen.
+686	Punktierte Rhythmen lernen.
+687	Setzen zwei Spieler 2 Takte versetzt ein, entsteht ein Kanon.
+688	Im 6/8-Takt. Ein Kanon mit zwei Spielern, 2 Takte versetzt.
+689	Ein langsames Legato-Lied. Verbinde die Töne ohne Lücken.
+690	Zungenstoß mit wiederholten Tönen.
+691	Im 6/8-Takt. Lange Töne dürfen nicht absacken.
+692	Die erste Zeile geht eine Durtonleiter hinab. Ideal nach dem Tonleiterüben.
+693	Moll im 3/4-Takt. Achte auf die Intonation der Kreuz-Töne (♯).
+694	Aus Bachs „Notenbüchlein für Anna Magdalena“ (von C. Petzold). Gleichmäßige Achtel.
+695	Erste 4 Takte: lange Töne für die Intonation. Letzte 4 Takte: Sprünge.
+696	Sehr langsam. Singe 2 Takte pro Atemzug.
+697	Töne 1·3·5·8 leise → laut → leise. Die Stimmgerät-Nadel bleibt in der Mitte, auch wenn die Lautstärke wechselt.
+698	Weite Sprünge erst innerlich hören, dann spielen.
+699	Punktierte Viertel lang, die folgenden Achtel kurz.
+700	Töne, die zwischen den Schlägen beginnen, deutlich spielen.
+701	Gebundene Töne verbinden, die übrigen einzeln anstoßen.
+702	Lippenbindungen 2 schnell in Achteln. Angegebene Ventile halten und nur die Luftgeschwindigkeit ändern.
+703	Lippenbindungen 2 schnell in Achteln. Zug in der angegebenen Position halten und nur die Luftgeschwindigkeit ändern.
+704	Ein erstes Stück mit fünf Tönen (Do–Sol). Wiederholte Töne leicht anstoßen.
+705	Ein ganz kurzes Stück mit drei Tönen. Achtel mit kurzer, leichter Zunge.
+706	Der Klang soll nicht kleiner werden, wenn der Mittelteil in die Tiefe geht.
+707	Schnell und lebhaft. Alle Viertel gleich lang.
+708	Einsätze nach Pausen üben. Ganze Noten alle 4 Schläge halten.
+709	Ein langer Ton mit dem ganzen Bogen, gleichmäßig. Keine Lücken oder Wackler beim Saitenwechsel. Leere Saiten eignen sich auch zum Stimmen prüfen.
+710	Nimm einen Finger nach dem anderen dazu und greife die gleichen Stellen wiederholt. Im Streichermodus zeigt „erste Landung“, ob dein erster Griff stimmt.
+711	Triffst du die richtige Stelle, klingt die benachbarte leere Saite mit. Suche den Klang nach Gehör und prüfe mit dem Stimmgerät.
+712	Einmal in Halben, einmal in Vierteln. Finger bei den Halbtönen (Töne 3–4 und 7–8) eng zusammen.
+713	Zwei Oktaven ab der tiefsten leeren Saite. Intonation über die Saitenwechsel hinweg halten.
+714	Französisches Volkslied. Ein erstes Stück, um leere Saiten und Fingerstellen zu prüfen.
+715	Thema aus Beethovens 9. Sinfonie.
+716	Legato mit langen Bögen. Keine Lücken zwischen den Tönen.
+717	Im 6/8-Takt. Lange Töne dürfen nicht absacken.
+718	Von C. Petzold. Gleichmäßige Bögen bei den Achteln.
+719	Zuerst lange Töne für die Intonation, dann Fingerwechsel.
+720	Ein Stück mit drei Tönen. Kurze Bögen bei den Achteln.
+721	Ein erstes Stück mit drei Tönen. Gleichmäßige Bögen.
+722	Ein Stück mit allen vier Fingern auf einer Saite.
+723	Intonation beim Wechsel auf die tiefere Saite prüfen.
+724	Bogeneinsatz nach Pausen üben.
+725	Denselben Ton mit kurzen Bögen wiederholen.
+726	Sehr langsam, singend mit langen Bögen.
+727	Moll im 3/4-Takt. Kreuz-Töne (♯) genau greifen.
+728	Linke Hand ruht; nur rechte Hand (Bogen). Je kürzer der Ton, desto weniger Bogen, in der Bogenmitte.
+729	Saitenwechsel über die Ellbogenhöhe, Handgelenk locker. Zwei Töne unter einem Bogen (Bindebogen) auf einen Strich.
+730	Zwischen Ton 6 und 7 liegt ein großer Schritt. Mit dem Stimmgerät prüfen.
+731	Das „Schicksalsmotiv“. Auf der Achtelpause einatmen (bzw. Bogen vorbereiten), dann die drei Töne gleich kurz und kräftig.
+732	Sehr leise beginnen, dann plötzlich laut auf dem letzten Ton von Takt 6 (Überraschung!). Achtelpaare gleichmäßig.
+733	Die ersten 4 Takte, von allen Streichern gespielt. Kräftige, kurze Bögen bei den Vierteln; exakte Pausen.
+734	Thema der 1. Violine. Achtelpaare leicht, in die Viertel etwas hineinlehnen. Intonation des hohen B♭ prüfen.
+735	Aus der „Peer Gynt“-Suite. Am Anfang sehr leise und kurz (Celli und Fagotte beginnen). Halbtöne (E♯, C) mit dem Stimmgerät prüfen, dann das Tempo steigern, wenn es sicher sitzt.
+736	Der 7. Ton ist um einen Halbton erhöht. Seine Intonation unbedingt mit dem Stimmgerät prüfen.
+737	Jede Tonart steht über ihrem ersten Takt. Um nur eine zu üben, gib ihre Taktnummern unter [Übebereich] ein.
+738	Ein gekürztes Thema; Dynamik, Verzierungen und Oktaven können von der echten Stimme abweichen.
+739	+ zwei Töne
+740	+ drei Töne
+741	Quinte
+747	Melodie von G. F. Händel, bearb. L. Mason (1839)
+755	Leere Saite + ein Ton
+756	Leere Saite klingt mit
+757	Nächste Saite: leere Saite + ein Ton
+758	Deutsches Volkslied
+759	Je zwei Töne gebunden
+760	Amerikanisches Kinderlied (1830)
+761	Amerikanisches Volkslied (18. Jh.)
+762	Afroamerikanisches Spiritual
+763	Traditioneller englischer Kinderreim
+764	Traditionelle englische Melodie (16. Jh.)
+765	Traditionell (Row, Row, Row Your Boat)
+766	Gleicher Ton wie die benachbarte leere Saite
+767	Aufwärts
+768	Traditionelles Kinderlied
+769	Traditionelle Melodie (New Britain)
+770	Finetune-Etüde
+771	Französisches Volkslied
+772	Französisches Volkslied (18. Jh.)
+773	Saite {0}
+774	Saiten {0}
+775	{0}. Lage
+776	Quarten
+778	Takte

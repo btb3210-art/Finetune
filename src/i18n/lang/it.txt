@@ -1,0 +1,738 @@
+# Italiano — number<TAB>translation (numbers from ../master.txt). Missing numbers show in English.
+2	App per lo studio che ascolta intonazione e ritmo
+3	Microfono spento
+4	Microfono acceso
+5	Microfono non disponibile
+6	Studio libero
+7	Accordatore · Metronomo
+8	Studio con spartito
+9	Ritmo del metronomo
+10	Ogni movimento è suddiviso così
+11	Spartito
+12	I miei spartiti
+13	Apri spartito
+14	Spartito di esempio
+15	Parte
+16	Solo la parte scelta
+17	Partitura completa
+18	Passaggio da studiare (battute)
+19	Tempo · precisione della valutazione
+20	Valuta: movimenti
+21	Valuta: fino agli ottavi
+22	Valuta: fino alle terzine
+23	Valuta: fino ai sedicesimi
+24	Tempo (♩=)
+25	Metronomo
+26	Nessun conteggio
+27	Conteggio di 1 battuta
+28	Conteggio di 2 battute
+29	Accento sul 1° movimento
+30	Nessun accento
+31	Salta il 1° movimento
+32	Esempio audio
+33	▶ Ascolta
+34	Nota guida durante lo studio
+35	Altro ▾
+36	Meno ▴
+37	Passaggio · metronomo · impostazioni ▾
+38	Nascondi impostazioni ▴
+39	Impostazioni
+40	Fatto
+41	Diapason A4 (Hz)
+42	Trasposizione dello strumento
+43	C (suono reale)
+44	B♭ (clarinetto · tromba)
+45	Sax tenore in B♭
+46	Sax contralto in E♭
+47	Sax baritono in E♭
+48	F (corno)
+49	A (clarinetto in A)
+50	E♭ (clarinetto in E♭)
+51	Un'ottava sopra (ottavino)
+52	Un'ottava sotto (contrabbasso · chitarra)
+53	Per confrontare con le note scritte, scegli di quanto suona diverso il tuo strumento. Se il MusicXML contiene la trasposizione, viene impostata da sola.
+54	Ignora le differenze d'ottava
+55	Tolleranza d'intonazione (±cent)
+56	Tolleranza ritmica (±ms)
+57	Sensibilità del microfono
+58	Alta (suoni deboli)
+59	Normale
+60	Bassa (stanza rumorosa)
+61	Filtra i clic dell'altoparlante
+62	Ignora le note scivolate (coulisse del trombone · glissando)
+63	Se attivo, una nota conta solo dopo circa 0,2 s alla stessa altezza. Disattivalo se i passaggi molto veloci vengono contati poco.
+64	Modalità archi
+65	Auto (attiva con un suono di archi)
+66	Sempre attiva
+67	Disattiva
+68	Il vibrato è valutato sull'altezza centrale. Per ogni nota vedi anche dove è caduto prima il dito (primo appoggio), l'intonazione finale, il tempo per trovare la nota e le note strisciate. Le note con glissando nello spartito non sono penalizzate.
+69	Compensazione della latenza (ms)
+70	Calibrazione automatica
+71	Con l'altoparlante aspetta e basta. Con le cuffie, batti le mani insieme ai clic.
+72	Tema
+73	Studio scuro (predefinito)
+74	Chiaro
+75	Come il dispositivo
+76	Lingua
+77	Metronomo acceso
+78	Metronomo spento
+79	Accendi accordatore
+80	Spegni accordatore
+81	⤢ Schermo intero
+82	⤡ Esci da schermo intero
+83	Inizia a studiare
+84	Modalità analisi · MusicXML
+85	Studio libero · senza spartito
+86	Studio libero · spartito solo in lettura
+87	Per ascoltare e analizzare → converti con il lettore di spartiti
+88	Corretto
+89	Fuori intonazione o tempo
+90	Nota sbagliata o mancata
+91	⇔ Largo
+92	⇔ Spartito largo
+93	▤ Mostra accordatore
+94	✕ Chiudi spartito
+95	Nota: ascoltala · Tre tocchi sul pentagramma: suona da quella battuta · Un tocco: stop
+96	Pronto
+97	Nota dello spartito
+98	Mini accordatore
+99	Accordatore
+100	Nota dello spartito:
+101	Ingresso –
+102	Movimento
+103	Finora
+104	Note rilevate
+105	Intonazione nella tolleranza
+106	Ritmo nella tolleranza
+107	Ascoltare il metronomo in cuffia rende l'analisi più precisa.
+108	Risultati
+109	Ripeti lo stesso passaggio
+110	Consigli
+111	Scarto d'intonazione per nota
+112	Cent medi. A destra crescente, a sinistra calante. La fascia grigia è la tolleranza.
+113	Precisione ritmica per figura
+114	Errore medio di tempo (ms, assoluto). La linea tratteggiata è la tolleranza. Il numero a destra è la tendenza principale.
+115	Precisione per battuta
+116	Punteggio combinato di intonazione e ritmo. Più scuro, più preciso.
+117	Basso
+118	Alto
+119	Dettagli nota per nota
+120	Storico dello studio
+121	Salvato in questo browser.
+122	Tutti i brani
+123	Cancella storico
+124	Precisione d'intonazione
+125	Precisione ritmica
+126	Come si usa
+127	① Apri uno spartito MusicXML o parti dall'esempio → ② imposta tempo e passaggio → ③ Inizia a studiare. Dopo i clic di conteggio, il cursore segue lo spartito. Alla fine i risultati compaiono da soli.
+128	Formati di spartito
+129	MusicXML (.musicxml · .xml · .mxl) permette l'analisi completa di intonazione e ritmo nota per nota. In MuseScore usa
+130	File → Esporta → MusicXML
+131	 per crearlo. Gli spartiti PDF e foto servono da leggere mentre studi; l'analisi usa la nota più vicina alla griglia del metronomo.
+132	Suoni degli strumenti
+133	L'esempio audio usa campioni ridotti di tonejs-instruments (nbrosowsky, CC-BY 3.0).
+134	Convertire spartiti foto o PDF
+135	Lettore di spartiti
+136	: caricalo e Claude legge le note e le trasforma in MusicXML. Apri qui il file salvato per ascoltare e analizzare.
+137	Consigli di precisione
+138	La prima volta, apri Impostazioni ed esegui la
+139	. Pensato per strumenti monodici; gli accordi sono confrontati con la nota più acuta. I ritornelli non vengono svolti; si suona nell'ordine scritto.
+140	Libreria di spartiti
+141	Chiudi
+142	Studi inclusi
+143	+ Aggiungi spartito
+144	Aggiungi spartiti MusicXML, PDF o foto: ognuno ricorda tempo, parte e passaggio.
+145	Tutti
+146	Tromba
+147	Trombone
+148	Violino
+149	Viola
+150	Violoncello
+151	Contrabbasso
+152	Flauto
+153	Clarinetto
+154	Sassofono
+155	Corno
+156	Tuba
+157	Fagotto
+158	Chitarra classica
+159	Pianoforte
+160	Xilofono
+161	Synth semplice
+162	Studi di base creati da Finetune e brani facili di pubblico dominio. I brani per tromba (B♭) e trombone hanno le stesse tonalità per suonare insieme; quelli per violino, viola e violoncello usano le stesse diteggiature.
+163	Apri la libreria
+164	Mostra o nascondi la forma del suono
+165	Compensazione della latenza audio
+166	Menu dello spartito
+167	Scegli schermata
+168	Scegli il ritmo del metronomo
+169	Impostazioni di studio
+170	Studia senza spartito: metronomo, accordatore, nota di riferimento
+171	Parte da suonare
+172	Vista dello spartito
+173	Fine
+174	Figura più breve usata per valutare il ritmo
+175	Rallenta
+176	Accelera
+177	Cursore del tempo
+178	Conteggio prima di iniziare
+179	Suono del 1° movimento
+180	Come suona il primo movimento di ogni battuta
+181	Suono del metronomo
+182	Volume del metronomo (fino al 300%)
+183	Suona lo spartito al tempo attuale
+184	Conteggio per l'ascolto
+185	Clic di conteggio prima dell'esempio
+186	Strumento dell'esempio
+187	Suono dello strumento per l'esempio
+188	Volume dell'esempio
+189	Suona piano le note dello spartito mentre studi. Usa le cuffie.
+190	Abbassa il riferimento di 1 Hz
+191	Alza il riferimento di 1 Hz
+192	Nasconde le barre in alto e in basso del telefono e usa tutto lo schermo
+193	Dimensione dello spartito
+194	Spartito più piccolo
+195	Spartito più grande
+196	Nasconde l'accordatore a destra e allarga lo spartito
+197	Mostra di nuovo accordatore e movimenti a destra
+198	Comprimi mini accordatore
+199	Espandi mini accordatore
+200	Indicatore d'intonazione
+201	Nota di riferimento (tocca per suonare, di nuovo per fermare)
+202	Ottava
+203	Ottava su
+204	Ottava giù
+205	Esempio audio e impostazioni
+206	Andamento dello storico
+207	Cerca per nome
+208	Pulsanti principali
+219	Si♭
+220	Si
+225	La♯ = Si♭
+226	Contano a tempo solo le note che iniziano sui movimenti 1·2·3·4. Adatto a semibrevi, minime e semiminime.
+227	Contano a tempo le note sul movimento o sul "e" (ottavi). Adatto quando ci sono ottavi.
+228	Contano a tempo le note su ogni terzo del movimento (terzine). Adatto per studiare le terzine.
+229	Contano a tempo le note su ogni quarto del movimento (sedicesimi). Adatto a ritmi veloci e suddivisi.
+230	Valutazione ritmica
+231	Woodblock
+232	Bip
+233	Clic
+234	Bacchette
+235	Campanaccio
+236	Charleston
+237	Batteria (cassa + charleston)
+238	Toc grave
+239	In questa schermata (app Claude o pagina claude.ai) il microfono non si può usare, quindi accordatore e analisi sono spenti. Accorda a orecchio con i pulsanti delle note sotto l'accordatore. Per usare l'accordatore, apri l'app Finetune installata o l'indirizzo web.
+240	Impossibile attivare il microfono. Sul telefono vai in [Impostazioni] → [App] → [Finetune] → [Autorizzazioni] → [Microfono], scegli "Consenti solo mentre l'app è in uso" e riapri l'app.
+241	Impossibile attivare il microfono. Consentilo dal lucchetto accanto alla barra degli indirizzi (o ⋮ → Impostazioni sito) e ricarica.
+242	Studio di esempio
+243	Spartito MusicXML
+244	Impossibile leggere lo spartito. Controlla che sia un file MusicXML.
+245	Impossibile disegnare lo spartito.
+246	Questa parte non ha note intonate. Scegli un'altra parte.
+247	Impossibile aprire il PDF.
+248	Spartito immagine
+249	Tocca [Inizia a studiare] per accendere l'accordatore e contare l'intonazione. Accendi il metronomo mentre studi per contare anche il ritmo. Tocca [Termina] per vedere i risultati.
+250	Riferimento
+251	Nome della nota di riferimento
+252	Ottava di riferimento
+253	▶ Suona
+254	■ Stop
+255	Accorda a orecchio anche su tablet e telefoni senza microfono (A4 =
+256	Hz)
+257	Questa sessione
+258	Oggi
+259	Riferimento:
+260	Tocca una nota qui sotto per sentirla
+261	Converti gli spartiti foto o PDF in MusicXML con il lettore per ascoltare gli esempi
+262	Gli spartiti PDF e foto sono solo in lettura. Usa [converti con il lettore di spartiti] sopra lo spartito per trasformarlo in MusicXML e poter ascoltare e analizzare.
+263	Foto
+264	Ripristinati il tuo ultimo tempo, parte e passaggio.
+265	Impossibile aprire lo spartito. Tocca di nuovo.
+266	Apri
+267	Elimina
+268	Tocca di nuovo
+269	Nessuno studio trovato.
+270	Nessuno spartito trovato.
+271	Ancora nessuno spartito. Usa [+ Aggiungi spartito] per aggiungere MusicXML, PDF o foto.
+272	Salvato nel tuo account Claude. La stessa lista su ogni tablet o PC.
+273	Aggiungi spartiti e studiali direttamente da qui.
+274	Viene mostrata solo la parte scelta.
+275	Scegli uno spartito da studiare
+276	Apri uno spartito per studiare con l'accordatore accanto. Quando hai finito, tocca [✕ Chiudi spartito].
+277	Apri file di spartito
+278	Studia da I miei spartiti
+279	Vedi tutto
+280	Scegli spartito
+281	Spartito chiuso.
+282	Intonato ✓
+283	Quasi — ancora un po' verso il centro
+284	Crescente ▼ abbassa un po'
+285	Calante ▲ alza un po'
+286	In attesa di suono…
+287	Troppo debole — avvicina il telefono o imposta [Impostazioni] → Sensibilità del microfono su "Alta"
+288	Tocca [Accendi accordatore] per iniziare l'ascolto
+289	Nota di esempio
+290	Intonato
+291	Quasi
+292	Crescente
+293	Calante
+294	In attesa di suono
+295	Troppo debole — avvicinati
+296	Tocca (•) Accendi accordatore qui sotto
+297	Ingresso debole
+298	Nota di esempio:
+299	Esempio
+300	Esempio fermato.
+301	Toccare una battuta non ferma lo studio. Tocca prima [Stop].
+302	Nell'app Claude il microfono non si può usare, quindi non si sente cosa suoni. Usa [Metronomo acceso] per il metronomo e i pulsanti delle note sotto l'accordatore per accordare. Per usare l'accordatore, apri l'app Finetune installata o l'indirizzo web.
+303	Il microfono non è disponibile, quindi non si sente cosa suoni. Controlla che l'accesso al microfono sia consentito. Puoi comunque avviare il metronomo con [Metronomo acceso].
+304	Caricamento del suono dello strumento…
+305	Termina · vedi risultati
+306	■ Termina · vedi risultati
+307	Registrazione dello studio. Contando intonazione e ritmo.
+308	Registrazione dello studio. Per ora solo intonazione; accendi il [Metronomo] per contare anche il ritmo.
+309	Ferma metronomo
+310	Metronomo e accordatore sono accesi.
+311	Metronomo acceso. Tocca [Accordatore] per usarlo insieme.
+312	Stop
+313	Metronomo in funzione. In questa schermata il microfono non si può usare, quindi niente accordatore né analisi. Accorda con [Riferimento].
+314	Il microfono non è disponibile, quindi funzionano solo metronomo e cursore. Accordatore e analisi funzionano aprendo Finetune in Chrome o Edge su un PC.
+315	■ Ferma esempio
+316	Esempio in riproduzione. Segui il cursore e il nome della nota nell'accordatore mentre ascolti.
+317	La nota guida sta suonando. Usa le cuffie, altrimenti viene analizzata anche lei.
+318	● Inizia a studiare
+319	Sei arrivato alla fine. Riprova con un altro tempo.
+320	Questo è l'esempio completo. Ora tocca [Inizia a studiare] e suona insieme allo stesso tempo. Se è difficile, abbassa il tempo e riascolta.
+321	Quasi nessun suono rilevato. Alza la sensibilità del microfono o suona più vicino.
+322	■ Spegni accordatore
+323	♪ Accendi accordatore
+324	L'accordatore è già acceso durante l'analisi.
+325	Accordatore acceso. Tocca [Metronomo] per usarlo insieme.
+326	I risultati dell'accordatore compaiono da 3 note rilevate in su. Suona note lunghe vicino al telefono.
+327	Eccellente
+328	Bene
+329	Continua a studiare
+330	Riprova piano
+331	Per lo più centrato
+332	Risultati della sessione di accordatura
+333	Note da studiare
+334	Note ben intonate
+335	I dettagli per nota continuano ad accumularsi in
+336	Precisione per nota
+337	 sotto l'accordatore.
+338	■ Metronomo spento
+339	▶ Metronomo acceso
+340	Conteggio
+341	Tocca
+342	(•) Accendi accordatore
+343	 qui sotto e suona: ogni nota si accumula qui.
+344	Una barra a destra significa crescente; a sinistra, calante.
+345	Nota
+346	Intonazione media
+347	Corretto · primo appoggio
+348	Semibreve
+349	Minima puntata
+350	Minima
+351	Semiminima puntata
+352	Semiminima
+353	Croma puntata
+354	Croma
+355	Semicroma puntata
+356	Semicroma
+357	Biscroma
+358	Terzina di semiminime
+359	Terzina di crome
+360	Terzina di semicrome
+361	Nota lunga
+362	Altra nota breve
+363	1° movimento (battere)
+364	In battere
+365	In levare
+366	Dopo una pausa
+367	Sincope
+368	Nota breve dopo una puntata
+369	Terzina
+370	Legatura di valore
+371	Senza metronomo
+372	Levare di croma
+373	Terzina, 2ª
+374	Terzina, 3ª
+375	Semicroma, 2ª
+376	Semicroma, 4ª
+377	Nessuna nota da analizzare. Assicurati di aver iniziato a suonare dopo il conteggio.
+378	Tendenza d'intonazione
+379	Tendenza ritmica
+380	Tende a crescere
+381	Tende a calare
+382	Ben a tempo
+383	Tende a correre (in anticipo)
+384	Tende a trascinare (in ritardo)
+385	Precisione del primo appoggio
+386	Tempo per trovare la nota
+387	Trova subito la nota
+388	Cerca un po'
+389	Impiega molto a trovare la nota
+390	Corretta dopo l'appoggio
+391	Vibrato
+392	Nessuno
+393	Suonato senza vibrato
+394	Nessuna nota da valutare per l'intonazione.
+395	Regolare
+396	Per durata
+397	Per posizione · schema
+398	Per posizione nel movimento
+399	Nessuna nota da valutare per il ritmo.
+400	Nessuna nota suonata
+401	Intonazione
+402	Posizione delle dita
+403	Trovare le note
+404	Strisciata
+405	Note sbagliate
+406	Ritmo
+407	Battuta
+408	Note mancate
+409	Stabile
+410	, soprattutto correndo
+411	, soprattutto in ritardo
+412	 e ripeti.
+413	Nessun punto debole evidente. Riduci la tolleranza (Impostazioni) per un controllo più severo.
+414	Attenzione
+415	Sbagliata/mancata
+416	Figura
+417	Posizione
+418	Intonazione (c)
+419	Primo appoggio (c)
+420	Trovare (ms)
+421	Tempo (ms)
+422	Esito
+423	Nessun suono
+424	Nessun suono rilevato
+425	Inizio non rilevato
+426	Dopo lo studio, qui comparirà l'andamento della tua precisione d'intonazione e ritmo.
+427	Data
+428	Brano · passaggio
+429	Tempo
+430	Libero
+431	Tocca di nuovo per eliminare
+432	Misurazione… (circa 6 s)
+433	Non si sono sentiti abbastanza clic. Alza il volume, o batti le mani se usi le cuffie.
+434	Studio di esempio (Sol maggiore)
+435	Esempio di studio
+436	Non puoi cambiare la dimensione mentre studi. Prima fermati, poi cambiala.
+437	Solo movimenti
+438	Terzine
+439	Croma puntata + semicroma
+440	Semicroma + croma puntata
+441	Croma + due semicrome
+442	Due semicrome + croma
+443	Semicroma + croma + semicroma
+444	Sestine
+445	Prima scegli uno spartito da studiare.
+446	Forma del suono e curva d'intonazione
+447	Accendi l'accordatore per vedere la forma del suono
+448	Nota di riferimento
+449	C · C♯ · D … tocca per sentire la nota
+450	Ogni nota suonata con l'accordatore acceso
+451	Cancella
+452	Comprimi precisione per nota
+453	Espandi precisione per nota
+454	Compresso — tocca per espandere
+455	Precisione
+456	Intonazione per nota (su = crescente, giù = calante)
+457	Linea del tempo
+458	L'inizio di ogni nota, in ordine. Dentro la fascia centrale = a tempo; sotto =
+459	in anticipo (corre)
+460	; sopra =
+461	in ritardo (trascina)
+462	Ritardo
+463	Anticipo
+464	Strumento in C
+465	Pianoforte · flauto · violino
+466	Tromba · clarinetto
+467	Sax contralto
+468	Tenore B♭
+469	Sax tenore
+470	Baritono E♭
+471	Sax baritono
+472	Clarinetto in A
+473	Soprano E♭
+474	Clarinetto in E♭
+475	Ottavino
+476	Contrabbasso · chitarra
+477	Modalità per strumento
+478	Regola come l'app ascolta fiati e archi.
+479	Ignora gli scivolamenti di trombone e ottoni
+480	Le note attraversate muovendo la coulisse o con un glissando non contano; viene valutata solo la nota d'arrivo.
+481	Modalità centro del vibrato (archi)
+482	Il vibrato è valutato sul centro dell'oscillazione; primo appoggio del dito e tempo per trovare la nota sono mostrati a parte.
+483	Auto
+484	Strumenti traspositori
+485	Scegli qui se il tuo strumento suona diverso dalle note scritte. Viene impostato da solo se il file contiene la trasposizione.
+486	Il La su cui si accorda il tuo gruppo.
+487	−1 Hz
+488	+1 Hz
+489	Studio rapido · verifica
+490	Forma del suono
+491	Studi di scale e intervalli
+492	Studio del ritmo
+493	Impostazioni dettagliate
+494	Con le cuffie, i clic del metronomo non entrano nel microfono e i risultati sono più precisi. Tutto il suono è analizzato solo su questo dispositivo: niente viene registrato né inviato.
+495	Tempo
+496	Intervalli
+497	Corde vuote
+498	Arcate
+499	Cambi di corda
+500	Note lunghe
+501	Legati labiali
+502	Colpo di lingua
+503	Articolazione
+504	Scale
+505	Arpeggi
+506	Cromatica
+507	Brani facili
+508	Canti di Natale
+509	Temi classici
+510	Temi orchestrali
+511	Classica
+512	Principiante
+513	Intermedio
+514	Principiante–intermedio
+515	Principiante avanzato
+516	Principiante avanzato–intermedio
+517	Latenza {0} ms
+518	— {0} Impostalo sulla figura più breve che studi. Il suono del metronomo non cambia.
+519	Valutazione ritmica: {0}
+520	{0}. Parte {1}
+521	Parte {0}
+522	Questo spartito ha {0} parti. Scegli la parte da suonare in [Parte]. Ora: '{1}'.
+523	{0} semitoni (dallo spartito)
+524	Passato alla parte '{0}'. Strumento dell'esempio: '{1}'.
+525	Fine {0}
+526	{0} battute · {1} note · {2}
+527	Anacrusi · {0}
+528	PDF · {0} pagine
+529	{0} min {1} s
+530	{0} min
+531	{0} s
+532	{0} (ottava {1})
+533	({0}) in riproduzione
+534	{0} o {1}
+535	'{0}' aggiunto a I miei spartiti. La prossima volta aprilo direttamente da [I miei spartiti].
+536	Apertura di '{0}'…
+537	'{0}' aperto. {1}
+538	'{0}' aperto.
+539	studiato {0}
+542	Viene mostrata la partitura completa. Cursore, analisi ed esempi seguono la parte '{0}'.
+543	Ingresso {0} dB
+545	Tre tocchi per ascoltare dalla battuta {0} · Un tocco durante la riproduzione per fermare
+546	Esempio dalla battuta {0}. Ora il passaggio inizia alla battuta {1}.
+547	Un po' crescente in generale (media {0}c)
+548	Un po' calante in generale (media {0}c)
+549	Tempo {0} · {1} note rilevate
+550	Entro ±{0}c: {1}/{2}
+551	Note entro ±{0}c:
+552	{0} un po' crescente
+553	{0} un po' calante
+554	{0} crescente
+555	{0} calante
+556	Metronomo · battuta {0}
+557	Battuta {0}
+558	Studio di {0}
+559	Battute {0}–{1}
+560	battute {0}–{1}
+561	Battuta {0} {1}
+562	inizio {0}c
+563	Iniziate entro ±{0} ms: {1}/{2}
+564	Primo appoggio entro ±{0}c: {1}/{2}
+565	Note strisciate: {0}
+566	{0} note · valutate sul centro
+567	{0} note
+568	media {0}c
+569	oscillazione ±{0}c
+570	primo appoggio medio {0}c
+571	trovare {0} ms
+572	Corre {0}
+573	Trascina {0}
+574	errore medio {0} ms
+575	nella tolleranza {0}/{1}
+576	tendenza {0} ms (− = anticipo, + = ritardo)
+577	{0} pt
+578	Corrette {0}
+579	Attenzione {0}
+580	Sbagliate/mancate {0}
+581	Intonazione {0}%, ritmo {1}%. Riprova alzando il tempo a {2}.
+582	{0} — suona queste note lunghe guardando l'accordatore per ritrovare il centro.
+583	crescente {0}
+584	calante {0}
+585	: il centro si sposta dentro la nota (±{0}c). Mantieni regolari velocità e pressione dell'arco.
+586	: l'intonazione oscilla molto dentro la nota (±{0}c). Controlla con note lunghe senza vibrato.
+587	{0} — il primo appoggio del dito è spostato prima che tu corregga a orecchio. Appoggia e solleva lentamente il dito solo su questa nota per imparare il punto.
+588	inizio {0}c → finale {1}
+589	{0} — trovare la nota richiede tempo. Studia solo il movimento del dito dalla nota precedente a questa.
+590	L'intonazione finale era giusta, ma {0} note sono cadute prima fuori tolleranza ({1} corrette a orecchio). Trovale nella colonna 'Primo appoggio' della tabella e appoggia e solleva lentamente il dito solo su quelle.
+591	{0} note sono entrate strisciando dal basso o dall'alto. Prepara il dito e appoggialo esattamente insieme all'arco. (Le note con glissando non contano.)
+592	{0}. {1} (scritta → suonata)
+594	: scarto medio di {0} ms{1}. Ripeti solo questo ritmo a tempo {2}.
+595	{0} hanno la precisione più bassa. Restringi il passaggio a
+596	Nessun suono rilevato su {0} note. Forse hai fatto una pausa o suonato troppo piano.
+598	Nota sbagliata: suonato {0}
+599	Intonazione {0}
+600	Ritmo {0}
+601	Tempo {0}
+602	{0} (nella tolleranza)
+603	{0} (crescente)
+604	{0} (calante)
+605	{0} (in anticipo)
+606	{0} (in ritardo)
+607	Primo appoggio {0}c → finale {1}c
+608	Vibrato ±{0}c
+609	{0} (battute {1})
+610	Ultime {0}
+611	Calibrato: {0} ms ({1} misure)
+612	Ritmo del metronomo: {0} (tocca per cambiare)
+613	{0} note · {1} intonate
+615	Astro del ciel
+616	Grieg "Nell'antro del re della montagna" · tema
+618	Gioia al mondo
+620	Rema, rema, rema la barca (canone)
+622	Tema del Largo (Sinfonia dal Nuovo Mondo)
+623	Il ponte di Londra
+624	Nella vecchia fattoria
+625	Maria aveva un agnellino
+626	Mozart "Piccola serenata notturna" 1° mov. · inizio
+627	Mozart Sinfonia n. 40, 1° mov. · inizio
+628	Minuetto in Sol
+629	Brilla brilla la stellina
+630	Beethoven Sinfonia n. 5, 1° mov. · inizio
+635	Jingle Bells (ritornello)
+636	Tema del Canone
+637	Fra Martino
+638	Fra Martino (canone)
+639	Haydn Sinfonia n. 94 "La sorpresa", 2° mov. · tema
+641	Inno alla gioia
+642	Note lunghe sulle corde vuote
+643	Ritmi d'arco sulle corde vuote
+644	Note che risuonano
+645	Posizione delle dita (1ª posizione)
+646	Scale maggiori, due ottave
+647	Scale maggiori, un'ottava · 12 tonalità
+648	Cambi di corda (corde vuote)
+649	Scale minori armoniche · 12 tonalità
+650	Terze · 12 tonalità
+651	Quarte e quinte · 12 tonalità
+652	Note lunghe 2 · scendendo per semitoni
+653	Note lunghe 3 · crescendo e diminuendo · 12 tonalità
+654	Note lunghe · scale in 12 tonalità
+655	Ritmo 1 · puntate e pause · 12 tonalità
+656	Ritmo 2 · sincopi · 12 tonalità
+657	Legati labiali 1 · due note
+658	Legati labiali 2 · tre note
+659	Legati labiali 3 · su e giù veloce
+660	Scala cromatica (C4–C5)
+661	Scala cromatica (B♭2–B♭3)
+662	Legato e colpo di lingua alternati · 12 tonalità
+663	Arpeggi (1-3-5-8) · 12 tonalità
+664	Scale maggiori · 12 tonalità
+665	Colpo di lingua · 12 tonalità
+666	Ogni nota della scala per 4 movimenti, tonalità per tonalità. Controlla con l'accordatore che le note con ♯ e ♭ restino stabili.
+667	Sviluppa il registro grave scendendo per semitoni.
+668	Tieni i pistoni indicati sopra e passa tra due note solo con le labbra. Legato e morbido.
+669	Tre note su e giù con gli stessi pistoni. Per la nota acuta, velocità dell'aria, non forza.
+670	Sali di un'ottava e torna giù. Lentamente all'inizio, con suono uniforme.
+671	Salta tra le note dell'accordo per allenare l'orecchio.
+672	Note 1–5 di ogni tonalità in semiminime e crome. Lingua leggera, suono lungo.
+673	Trova ogni nota con precisione saltando per terze.
+674	Sincronizza esattamente pistoni e lingua.
+675	Canzone popolare francese. Stessa tonalità della versione per trombone, per suonare insieme.
+676	Tema dalla Sinfonia n. 9 di Beethoven. Si suona insieme alla versione per trombone.
+677	Inno americano (1829). In 3/4, inizia in levare.
+678	Dalla 1ª alla 7ª posizione per semitoni. Controlla l'intonazione in ogni posizione.
+679	Tieni la coulisse nella posizione indicata sopra e passa tra due note solo con le labbra.
+680	Tre note su e giù in una posizione. La coulisse non si muove.
+681	Passa con precisione da una posizione alla successiva.
+682	Canzone popolare francese. Stessa tonalità della versione per tromba, per suonare insieme.
+683	Tema dalla Sinfonia n. 9 di Beethoven. Si suona insieme alla versione per tromba.
+684	Un primo brano su tre note. Mantieni il suono uniforme e legato.
+685	Esercizio per passare tra note gravi e medie.
+686	Impara i ritmi puntati.
+687	Due musicisti che entrano a 2 battute di distanza formano un canone.
+688	In 6/8. Un canone con due musicisti che entrano a 2 battute di distanza.
+689	Una canzone lenta e legata. Collega le note senza interruzioni.
+690	Colpo di lingua su note ripetute.
+691	In 6/8. Le note tenute non devono calare.
+692	La prima riga scende lungo una scala maggiore. Ottima dopo lo studio delle scale.
+693	Minore in 3/4. Attenzione all'intonazione delle note con diesis (♯).
+694	Dal "Quaderno di Anna Magdalena" di Bach (di C. Petzold). Crome regolari.
+695	Prime 4 battute: note lunghe per l'intonazione. Ultime 4: salti.
+696	Molto lentamente. Canta 2 battute per respiro.
+697	Note 1·3·5·8 piano → forte → piano. Tieni l'ago dell'accordatore al centro mentre cambia il volume.
+698	Senti i salti ampi nella testa prima di suonarli.
+699	Semiminime puntate lunghe, crome seguenti brevi.
+700	Rendi chiare le note che iniziano tra i movimenti.
+701	Lega le note legate; stacca le altre una a una.
+702	Legati labiali 2 veloci in crome. Tieni i pistoni indicati e cambia solo la velocità dell'aria.
+703	Legati labiali 2 veloci in crome. Tieni la coulisse nella posizione indicata e cambia solo la velocità dell'aria.
+704	Un primo brano su cinque note (Do–Sol). Stacca leggermente le note ripetute.
+705	Un brano brevissimo di tre note. Lingua breve e leggera sulle crome.
+706	Non far diminuire il suono quando la parte centrale scende nel grave.
+707	Veloce e vivace. Tutte le semiminime della stessa durata.
+708	Studia gli attacchi dopo le pause. Tieni le semibrevi per tutti i 4 movimenti.
+709	Una nota lunga usando tutto l'arco in modo uniforme. Niente interruzioni o tremolii ai cambi di corda. Le corde vuote servono anche a controllare l'accordatura.
+710	Aggiungi un dito alla volta e riappoggialo negli stessi punti. In modalità archi, "primo appoggio" mostra se il primo posizionamento è giusto.
+711	Quando trovi il punto giusto, la corda vuota vicina risuona. Cerca la risonanza a orecchio e controlla con l'accordatore.
+712	Una volta in minime, una in semiminime. Dita vicine sui semitoni (note 3–4 e 7–8).
+713	Due ottave dalla corda vuota più grave. Intonazione continua ai cambi di corda.
+714	Canzone popolare francese. Un primo brano per controllare corde vuote e dita.
+715	Tema dalla Sinfonia n. 9 di Beethoven.
+716	Legato con arcate lunghe. Nessuna interruzione tra le note.
+717	In 6/8. Le note lunghe non devono calare.
+718	Di C. Petzold. Arcate regolari sulle crome.
+719	Prima note lunghe per l'intonazione, poi movimenti delle dita.
+720	Un brano di tre note. Arcate brevi sulle crome.
+721	Un primo brano su tre note. Arcate regolari.
+722	Un brano che usa tutte e quattro le dita su una corda.
+723	Controlla l'intonazione dove passa alla corda più grave.
+724	Studia l'attacco dell'arco dopo le pause.
+725	Ripeti la stessa nota con arcate brevi.
+726	Molto lentamente, cantando con arcate lunghe.
+727	Minore in 3/4. Posiziona con precisione le note con diesis (♯).
+728	Mano sinistra a riposo; solo mano destra (arco). Più la nota è breve, meno arco, al centro dell'arco.
+729	Cambia corda con l'altezza del gomito e polso morbido. Due note sotto una curva (legatura) in un'arcata.
+730	Tra le note 6 e 7 c'è un passo ampio. Controlla con l'accordatore.
+731	Il motivo del "destino". Respira (o prepara l'arco) sulla pausa di croma, poi suona le tre note ugualmente brevi e forti.
+732	Inizia molto piano, poi improvvisamente forte sull'ultima nota della battuta 6 (sorpresa!). Coppie di crome regolari.
+733	Le prime 4 battute, suonate da tutti gli archi. Arcate forti e brevi sulle semiminime; pause esatte.
+734	Tema del primo violino. Coppie di crome leggere, appoggiandosi un po' sulle semiminime. Controlla l'intonazione del B♭ acuto.
+735	Dalla suite "Peer Gynt". Molto piano e breve all'inizio (iniziano violoncelli e fagotti). Controlla i semitoni (E♯, C) con l'accordatore e alza il tempo quando ti senti sicuro.
+736	La 7ª nota è alzata di un semitono. Controlla bene la sua intonazione con l'accordatore.
+737	Ogni tonalità è indicata sopra la sua prima battuta. Per studiarne una sola, inserisci i suoi numeri di battuta in [Passaggio da studiare].
+738	Un tema abbreviato; dinamiche, abbellimenti e ottave possono differire dalla parte reale.
+739	+ due note
+740	+ tre note
+741	Quinta
+747	Melodia di G. F. Händel, arr. L. Mason (1839)
+755	Corda vuota + una nota
+756	La corda vuota risuona
+757	Corda successiva: corda vuota + una nota
+758	Canto popolare tedesco
+759	Due note alla volta, legate
+760	Canzone per bambini americana (1830)
+761	Canto popolare americano (XVIII sec.)
+762	Spiritual afroamericano
+763	Filastrocca tradizionale inglese
+764	Melodia tradizionale inglese (XVI sec.)
+765	Tradizionale (Row, Row, Row Your Boat)
+766	Stessa nota della corda vuota vicina
+767	Salendo
+768	Filastrocca tradizionale
+769	Melodia tradizionale (New Britain)
+770	Studio incluso Finetune
+771	Canzone popolare francese
+772	Canzone popolare francese (XVIII sec.)
+773	Corda {0}
+774	Corde {0}
+775	{0}ª posizione
+776	quarte
+778	Battute
+614	{0} ({1} cent)

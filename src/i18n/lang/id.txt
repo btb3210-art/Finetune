@@ -1,0 +1,739 @@
+# Bahasa Indonesia — number<TAB>translation (numbers from ../master.txt). Missing numbers show in English.
+2	Aplikasi latihan yang mendengar nada dan ritme Anda
+3	Mikrofon mati
+4	Mikrofon nyala
+5	Mikrofon tidak tersedia
+6	Latihan bebas
+7	Tuner · Metronom
+8	Latihan dengan partitur
+9	Ritme metronom
+10	Setiap ketukan dibagi seperti ini
+11	Partitur
+12	Partitur saya
+13	Buka partitur
+14	Contoh partitur
+15	Bagian
+16	Hanya bagian terpilih
+17	Partitur lengkap
+18	Rentang latihan (birama)
+19	Sukat · ketelitian penilaian
+20	Nilai: ketukan
+21	Nilai: sampai seperdelapan
+22	Nilai: sampai triol
+23	Nilai: sampai seperenambelas
+24	Tempo (♩=)
+25	Metronom
+26	Tanpa hitungan awal
+27	Hitungan 1 birama
+28	Hitungan 2 birama
+29	Tekankan ketukan 1
+30	Tanpa aksen
+31	Lewati ketukan 1
+32	Contoh permainan
+33	▶ Dengarkan
+34	Nada panduan saat latihan
+35	Lainnya ▾
+36	Lebih sedikit ▴
+37	Rentang · metronom · pengaturan ▾
+38	Sembunyikan pengaturan ▴
+39	Pengaturan
+40	Selesai
+41	Nada acuan A4 (Hz)
+42	Transposisi alat musik
+43	C (nada sebenarnya)
+44	B♭ (klarinet · trompet)
+45	Saksofon tenor B♭
+46	Saksofon alto E♭
+47	Saksofon bariton E♭
+48	F (horn)
+49	A (klarinet A)
+50	E♭ (klarinet E♭)
+51	Satu oktaf di atas (piccolo)
+52	Satu oktaf di bawah (kontrabas · gitar)
+53	Untuk membandingkan dengan not tertulis, pilih seberapa jauh bunyi alat musik Anda dari not tersebut. Jika MusicXML memuat info transposisi, ini diatur otomatis.
+54	Abaikan perbedaan oktaf
+55	Toleransi nada (±sen)
+56	Toleransi waktu (±ms)
+57	Kepekaan mikrofon
+58	Tinggi (suara pelan)
+59	Normal
+60	Rendah (ruangan bising)
+61	Saring bunyi klik speaker
+62	Abaikan nada meluncur (slide trombon · glissando)
+63	Jika aktif, sebuah nada baru dihitung setelah bertahan sekitar 0,2 detik di satu tinggi nada. Matikan jika pasase yang sangat cepat kurang terhitung.
+64	Mode gesek
+65	Otomatis (aktif saat suara alat gesek dipilih)
+66	Selalu aktif
+67	Mati
+68	Vibrato dinilai dari nada tengahnya. Untuk tiap nada Anda juga melihat di mana jari pertama kali mendarat (pendaratan pertama), nada akhir, waktu menemukan nada, dan nada yang diseret masuk. Nada bertanda glissando di partitur tidak dikurangi nilainya karena meluncur.
+69	Kompensasi latensi (ms)
+70	Kalibrasi otomatis
+71	Dengan speaker, tunggu saja. Dengan earphone, bertepuk tangan mengikuti klik.
+72	Tema
+73	Studio gelap (bawaan)
+74	Terang
+75	Ikuti perangkat
+76	Bahasa
+77	Metronom nyala
+78	Metronom mati
+79	Nyalakan tuner
+80	Matikan tuner
+81	⤢ Layar penuh
+82	⤡ Keluar layar penuh
+83	Mulai latihan
+84	Mode analisis · MusicXML
+85	Latihan bebas · tanpa partitur
+86	Latihan bebas · partitur hanya untuk dilihat
+87	Untuk mendengar dan analisis → ubah dengan pembaca partitur
+88	Tepat
+89	Meleset nada atau waktu
+90	Salah atau terlewat
+91	⇔ Lebar
+92	⇔ Partitur lebar
+93	▤ Tampilkan panel tuner
+94	✕ Tutup partitur
+95	Not: dengarkan · Ketuk tiga kali di paranada: putar dari birama itu · Sekali: berhenti
+96	Siap
+97	Nada partitur
+98	Tuner mini
+99	Tuner
+100	Nada partitur:
+101	Input –
+102	Ketukan
+103	Sejauh ini
+104	Nada terdeteksi
+105	Nada dalam toleransi
+106	Waktu dalam toleransi
+107	Mendengarkan metronom dengan earphone membuat analisis lebih akurat.
+108	Hasil latihan
+109	Ulangi rentang yang sama
+110	Saran latihan
+111	Penyimpangan nada per not
+112	Rata-rata sen. Kanan = terlalu tinggi, kiri = terlalu rendah. Pita abu-abu adalah toleransi.
+113	Ketepatan waktu per ritme
+114	Rata-rata kesalahan waktu (ms, mutlak). Garis putus-putus adalah toleransi. Angka di kanan adalah kecenderungan utama.
+115	Ketepatan per birama
+116	Skor gabungan nada dan ritme. Makin gelap, makin tepat.
+117	Rendah
+118	Tinggi
+119	Detail per not
+120	Riwayat latihan
+121	Tersimpan di browser ini.
+122	Semua lagu
+123	Hapus riwayat
+124	Ketepatan nada
+125	Ketepatan ritme
+126	Cara pakai
+127	① Buka partitur MusicXML atau mulai dengan contoh → ② atur tempo dan rentang latihan → ③ Mulai latihan. Setelah klik hitungan awal, kursor mengikuti partitur. Hasil muncul otomatis di akhir.
+128	Format partitur
+129	MusicXML (.musicxml · .xml · .mxl) mendapat analisis nada dan ritme lengkap per not. Di MuseScore, gunakan
+130	File → Ekspor → MusicXML
+131	 untuk membuatnya. Partitur PDF dan foto untuk dibaca saat latihan; analisis memakai nada terdekat dengan kisi metronom.
+132	Suara alat musik
+133	Contoh permainan memakai sampel tonejs-instruments (nbrosowsky, CC-BY 3.0) yang dipersingkat.
+134	Ubah partitur foto atau PDF
+135	Pembaca partitur
+136	: unggah dan Claude membaca not lalu mengubahnya menjadi MusicXML. Buka file yang disimpan di sini untuk mendengar dan analisis.
+137	Tips ketepatan
+138	Pertama kali, buka Pengaturan dan jalankan
+139	. Dibuat untuk alat musik satu suara; akor dibandingkan dengan nada tertingginya. Tanda ulang tidak dibuka; dimainkan sesuai urutan tertulis.
+140	Perpustakaan partitur
+141	Tutup
+142	Etude bawaan
+143	+ Tambah partitur
+144	Tambahkan partitur MusicXML, PDF, atau foto — tiap lagu mengingat tempo, bagian, dan rentang latihannya.
+145	Semua
+146	Trompet
+147	Trombon
+148	Biola
+149	Viola
+150	Selo
+151	Kontrabas
+152	Flute
+153	Klarinet
+154	Saksofon
+155	Horn
+156	Tuba
+157	Bassoon
+158	Gitar klasik
+159	Piano
+160	Xilofon
+161	Synth dasar
+162	Etude dasar buatan Finetune dan lagu mudah berdomain publik. Lagu trompet (B♭) dan trombon memakai nada dasar yang sama agar bisa dimainkan bersama; lagu biola, viola, dan selo memakai pola jari yang sama.
+163	Buka perpustakaan partitur
+164	Tampilkan atau sembunyikan bentuk suara
+165	Kompensasi latensi audio
+166	Menu partitur
+167	Pilih layar
+168	Pilih ritme metronom
+169	Pengaturan latihan
+170	Latihan tanpa partitur: metronom, tuner, nada acuan
+171	Bagian yang dimainkan
+172	Tampilan partitur
+173	Akhir
+174	Nilai not terkecil untuk menilai ritme
+175	Turunkan tempo
+176	Naikkan tempo
+177	Penggeser tempo
+178	Hitungan awal sebelum mulai
+179	Bunyi ketukan 1
+180	Cara ketukan pertama tiap birama berbunyi
+181	Bunyi metronom
+182	Volume metronom (hingga 300%)
+183	Memutar partitur pada tempo saat ini
+184	Hitungan awal untuk mendengar
+185	Klik hitungan sebelum contoh
+186	Alat musik contoh
+187	Suara alat musik untuk contoh
+188	Volume contoh
+189	Memutar not partitur dengan pelan saat Anda berlatih. Gunakan earphone.
+190	Turunkan acuan 1 Hz
+191	Naikkan acuan 1 Hz
+192	Sembunyikan bilah atas dan bawah ponsel dan pakai seluruh layar
+193	Ukuran partitur
+194	Perkecil partitur
+195	Perbesar partitur
+196	Sembunyikan panel tuner di kanan dan lebarkan partitur
+197	Tampilkan lagi panel tuner dan ketukan di kanan
+198	Ciutkan tuner mini
+199	Bentangkan tuner mini
+200	Pengukur nada
+201	Nada acuan (ketuk untuk bunyi, ketuk lagi untuk berhenti)
+202	Oktaf
+203	Naik oktaf
+204	Turun oktaf
+205	Contoh permainan dan pengaturan
+206	Tren riwayat latihan
+207	Cari dengan nama
+208	Tombol utama
+219	Si♭
+220	Si
+225	La♯ = Si♭
+226	Hanya nada yang dimulai pada ketukan 1·2·3·4 yang dianggap tepat waktu. Cocok untuk not penuh, setengah, dan seperempat.
+227	Nada pada ketukan atau pada "dan" (seperdelapan) dianggap tepat waktu. Cocok bila ada not seperdelapan.
+228	Nada pada tiap sepertiga ketukan (triol) dianggap tepat waktu. Cocok untuk latihan triol.
+229	Nada pada tiap seperempat ketukan (seperenambelas) dianggap tepat waktu. Cocok untuk ritme cepat dan rapat.
+230	Penilaian ritme
+231	Wood block
+232	Bip
+233	Klik
+234	Stik
+235	Cowbell
+236	Hi-hat
+237	Drum (kick + hi-hat)
+238	Tok rendah
+239	Di layar ini (aplikasi Claude atau halaman claude.ai) mikrofon tidak bisa dipakai, jadi tuner dan analisis mati. Setel dengan telinga memakai tombol nada di bawah tuner. Untuk memakai tuner, buka aplikasi Finetune yang terpasang atau alamat web.
+240	Mikrofon tidak bisa dinyalakan. Di ponsel, buka [Setelan] → [Aplikasi] → [Finetune] → [Izin] → [Mikrofon], pilih "Izinkan hanya saat aplikasi digunakan", lalu buka ulang aplikasi.
+241	Mikrofon tidak bisa dinyalakan. Izinkan mikrofon dari ikon gembok di sebelah bilah alamat (atau ⋮ → Setelan situs), lalu muat ulang.
+242	Contoh etude
+243	Partitur MusicXML
+244	Partitur tidak dapat dibaca. Pastikan itu file MusicXML.
+245	Partitur tidak dapat digambar.
+246	Bagian ini tidak punya not bernada. Pilih bagian lain.
+247	PDF tidak dapat dibuka.
+248	Partitur gambar
+249	Tekan [Mulai latihan] untuk menyalakan tuner dan menghitung nada. Nyalakan metronom saat berlatih untuk menghitung ritme juga. Tekan [Selesai] untuk melihat hasil.
+250	Acuan
+251	Nama nada acuan
+252	Oktaf acuan
+253	▶ Bunyikan
+254	■ Berhenti
+255	Setel dengan telinga bahkan di tablet dan ponsel tanpa mikrofon (A4 =
+256	Hz)
+257	Sesi ini
+258	Hari ini
+259	Acuan:
+260	Ketuk nada di bawah untuk mendengarnya
+261	Ubah partitur foto atau PDF menjadi MusicXML dengan pembaca untuk mendengar contoh
+262	Partitur PDF dan foto hanya untuk dilihat. Pakai [ubah dengan pembaca partitur] di atas partitur untuk mengubahnya menjadi MusicXML agar bisa didengar dan dianalisis.
+263	Foto
+264	Tempo, bagian, dan rentang terakhir Anda dipulihkan.
+265	Lagu tidak dapat dibuka. Ketuk lagi.
+266	Buka
+267	Hapus
+268	Ketuk lagi
+269	Etude tidak ditemukan.
+270	Partitur tidak ditemukan.
+271	Belum ada partitur. Pakai [+ Tambah partitur] untuk menambahkan MusicXML, PDF, atau foto.
+272	Tersimpan di akun Claude Anda. Daftar yang sama di tablet atau PC mana pun.
+273	Tambahkan partitur dan latih langsung dari sini.
+274	Hanya bagian terpilih yang ditampilkan.
+275	Pilih partitur untuk dilatih
+276	Buka partitur untuk berlatih dengan tuner di sampingnya. Setelah selesai, tekan [✕ Tutup partitur].
+277	Buka file partitur
+278	Latihan dari Partitur saya
+279	Lihat semua
+280	Pilih partitur
+281	Partitur ditutup.
+282	Pas ✓
+283	Hampir — sedikit lagi ke tengah
+284	Terlalu tinggi ▼ turunkan sedikit
+285	Terlalu rendah ▲ naikkan sedikit
+286	Menunggu suara…
+287	Terlalu pelan — dekatkan ponsel atau setel [Pengaturan] → Kepekaan mikrofon ke "Tinggi"
+288	Tekan [Nyalakan tuner] untuk mulai mendengar
+289	Nada contoh
+290	Pas
+291	Hampir
+292	Terlalu tinggi
+293	Terlalu rendah
+294	Menunggu suara
+295	Terlalu pelan — mendekatlah
+296	Tekan (•) Nyalakan tuner di bawah
+297	Input pelan
+298	Nada contoh:
+299	Contoh
+300	Contoh dihentikan.
+301	Mengetuk birama tidak menghentikan latihan. Tekan [Berhenti] dulu.
+302	Di aplikasi Claude mikrofon tidak bisa dipakai, jadi permainan Anda tidak terdengar. Pakai [Metronom nyala] untuk metronom dan tombol nada di bawah tuner untuk menyetel. Untuk memakai tuner, buka aplikasi Finetune yang terpasang atau alamat web.
+303	Mikrofon tidak tersedia, jadi permainan Anda tidak terdengar. Periksa apakah akses mikrofon sudah diizinkan. Metronom tetap bisa dinyalakan dengan [Metronom nyala].
+304	Menyiapkan suara alat musik…
+305	Selesai · lihat hasil
+306	■ Selesai · lihat hasil
+307	Merekam latihan Anda. Menghitung nada dan ritme.
+308	Merekam latihan Anda. Untuk saat ini hanya nada; nyalakan [Metronom] untuk menghitung ritme juga.
+309	Hentikan metronom
+310	Metronom dan tuner sama-sama nyala.
+311	Metronom nyala. Tekan [Tuner] untuk memakai tuner juga.
+312	Berhenti
+313	Metronom berjalan. Di layar ini mikrofon tidak bisa dipakai, jadi tidak ada tuner atau analisis. Setel dengan [Acuan].
+314	Mikrofon tidak tersedia, jadi hanya metronom dan kursor yang berjalan. Tuner dan analisis berfungsi bila Finetune dibuka di Chrome atau Edge pada PC.
+315	■ Hentikan contoh
+316	Memutar contoh. Ikuti kursor dan nama nada di tuner sambil mendengar.
+317	Nada panduan sedang berbunyi. Pakai earphone, atau nada panduan ikut dianalisis.
+318	● Mulai latihan
+319	Anda mengikuti sampai akhir. Coba lagi dengan tempo lain.
+320	Itulah contoh lengkapnya. Sekarang tekan [Mulai latihan] dan mainkan bersama pada tempo yang sama. Jika sulit, turunkan tempo dan dengarkan lagi.
+321	Hampir tidak ada permainan yang terdeteksi. Naikkan kepekaan mikrofon atau bermain lebih dekat.
+322	■ Matikan tuner
+323	♪ Nyalakan tuner
+324	Tuner sudah nyala selama analisis latihan.
+325	Tuner nyala. Tekan [Metronom] untuk memakai metronom juga.
+326	Hasil tuner muncul setelah 3 nada atau lebih terdeteksi. Mainkan nada panjang di dekat ponsel.
+327	Luar biasa
+328	Bagus
+329	Terus berlatih
+330	Coba lagi pelan-pelan
+331	Sebagian besar pas di tengah
+332	Hasil sesi tuner
+333	Nada yang perlu dilatih
+334	Nada yang pas
+335	Detail per nada terus terkumpul di
+336	Ketepatan per nada
+337	 di bawah tuner.
+338	■ Matikan metronom
+339	▶ Nyalakan metronom
+340	Hitungan awal
+341	Tekan
+342	(•) Nyalakan tuner
+343	 di bawah lalu bermain — tiap nada terkumpul di sini.
+344	Batang ke kanan berarti terlalu tinggi; ke kiri berarti terlalu rendah.
+345	Nada
+346	Rata-rata nada
+347	Tepat · pendaratan pertama
+348	Not penuh
+349	Not setengah bertitik
+350	Not setengah
+351	Not seperempat bertitik
+352	Not seperempat
+353	Not seperdelapan bertitik
+354	Not seperdelapan
+355	Not seperenambelas bertitik
+356	Not seperenambelas
+357	Not sepertigapuluhdua
+358	Triol seperempat
+359	Triol seperdelapan
+360	Triol seperenambelas
+361	Not panjang
+362	Not pendek lainnya
+363	Ketukan 1 (ketukan kuat)
+364	Tepat di ketukan
+365	Di antara ketukan
+366	Setelah tanda istirahat
+367	Sinkopasi
+368	Not pendek setelah not bertitik
+369	Triol
+370	Ikatan (tie)
+371	Tanpa metronom
+372	Offbeat seperdelapan
+373	Triol, ke-2
+374	Triol, ke-3
+375	Seperenambelas, ke-2
+376	Seperenambelas, ke-4
+377	Tidak ada nada untuk dianalisis. Pastikan Anda mulai bermain setelah hitungan awal.
+378	Kecenderungan nada
+379	Kecenderungan waktu
+380	Cenderung tinggi
+381	Cenderung rendah
+382	Rata tepat waktu
+383	Cenderung terburu-buru (terlalu awal)
+384	Cenderung terseret (terlambat)
+385	Ketepatan pendaratan pertama
+386	Waktu menemukan nada
+387	Langsung menemukan nada
+388	Mencari sedikit
+389	Lama menemukan nada
+390	Dikoreksi setelah mendarat
+391	Vibrato
+392	Tidak ada
+393	Dimainkan tanpa vibrato
+394	Tidak ada nada untuk dinilai nadanya.
+395	Rata
+396	Menurut nilai not
+397	Menurut posisi · pola
+398	Menurut posisi dalam ketukan
+399	Tidak ada nada untuk dinilai ritmenya.
+400	Tidak ada nada dimainkan
+401	Nada
+402	Posisi jari
+403	Menemukan nada
+404	Diseret masuk
+405	Nada salah
+406	Ritme
+407	Birama
+408	Nada terlewat
+409	Stabil
+410	, kebanyakan terburu-buru
+411	, kebanyakan terlambat
+412	 lalu ulangi.
+413	Tidak ada kelemahan yang mencolok. Persempit toleransi (Pengaturan) untuk pemeriksaan lebih ketat.
+414	Perhatian
+415	Salah/terlewat
+416	Nilai not
+417	Posisi
+418	Nada (c)
+419	Pendaratan pertama (c)
+420	Menemukan (ms)
+421	Waktu (ms)
+422	Hasil
+423	Tanpa suara
+424	Suara tidak terdeteksi
+425	Awal tidak terdeteksi
+426	Setelah latihan, tren ketepatan nada dan ritme Anda muncul di sini.
+427	Tanggal
+428	Lagu · rentang
+429	Tempo
+430	Bebas
+431	Ketuk lagi untuk menghapus
+432	Mengukur… (sekitar 6 detik)
+433	Klik tidak cukup terdengar. Besarkan volume, atau bertepuk tangan jika memakai earphone.
+434	Contoh etude (G mayor)
+435	Contoh latihan
+436	Ukuran tidak bisa diubah saat latihan. Berhenti dulu, lalu ubah.
+437	Ketukan saja
+438	Triol
+439	Seperdelapan bertitik + seperenambelas
+440	Seperenambelas + seperdelapan bertitik
+441	Seperdelapan + dua seperenambelas
+442	Dua seperenambelas + seperdelapan
+443	Seperenambelas + seperdelapan + seperenambelas
+444	Sekstol
+445	Pilih dulu partitur untuk dilatih.
+446	Bentuk suara dan alur nada
+447	Nyalakan tuner untuk melihat bentuk suara
+448	Nada acuan
+449	C · C♯ · D … ketuk untuk mendengar nada
+450	Setiap nada yang dimainkan saat tuner nyala
+451	Hapus
+452	Ciutkan ketepatan per nada
+453	Bentangkan ketepatan per nada
+454	Diciutkan — ketuk untuk membentangkan
+455	Ketepatan
+456	Nada per not (atas = tinggi, bawah = rendah)
+457	Garis waktu ritme
+458	Awal tiap nada secara berurutan. Di dalam pita tengah = tepat waktu; di bawah =
+459	terburu-buru (awal)
+460	; di atas =
+461	terseret (terlambat)
+462	Terlambat
+463	Terlalu awal
+464	Alat musik C
+465	Piano · flute · biola
+466	Trompet · klarinet
+467	Saksofon alto
+468	Tenor B♭
+469	Saksofon tenor
+470	Bariton E♭
+471	Saksofon bariton
+472	Klarinet A
+473	Sopran E♭
+474	Klarinet E♭
+475	Piccolo
+476	Kontrabas · gitar
+477	Mode per alat musik
+478	Sesuaikan cara aplikasi mendengar alat musik tiup dan gesek.
+479	Abaikan luncuran trombon dan brass
+480	Nada yang dilewati saat menggerakkan slide atau meluncur glissando tidak dihitung; hanya nada tujuan yang dinilai.
+481	Mode pusat vibrato alat gesek
+482	Vibrato dinilai dari tengah goyangan, dan pendaratan jari pertama serta waktu menemukan nada ditampilkan terpisah.
+483	Otomatis
+484	Alat musik transposisi
+485	Pilih di sini jika alat musik Anda berbunyi berbeda dari not tertulis. Diatur otomatis jika file partitur memuat info transposisi.
+486	Tinggi nada A yang dipakai ansambel Anda untuk menyetel.
+487	Turun 1 Hz
+488	Naik 1 Hz
+489	Latihan cepat · cek
+490	Bentuk suara
+491	Etude tangga nada & interval
+492	Latihan ritme
+493	Pengaturan rinci
+494	Dengan earphone, klik metronom tidak masuk ke mikrofon sehingga hasil lebih akurat. Semua suara dianalisis hanya di perangkat ini — tidak direkam atau dikirim ke mana pun.
+495	Sukat
+496	Interval
+497	Senar lepas
+498	Penggesekan
+499	Pindah senar
+500	Nada panjang
+501	Lip slur
+502	Tonguing
+503	Artikulasi
+504	Tangga nada
+505	Arpeggio
+506	Kromatis
+507	Lagu mudah
+508	Lagu Natal
+509	Tema klasik
+510	Tema orkestra
+511	Klasik
+512	Pemula
+513	Menengah
+514	Pemula–menengah
+515	Pemula lanjut
+516	Pemula lanjut–menengah
+517	Latensi {0} ms
+518	— {0} Sesuaikan dengan not terpendek yang Anda latih. Bunyi metronom tidak berubah.
+519	Penilaian ritme: {0}
+520	{0}. Bagian {1}
+521	Bagian {0}
+522	Partitur ini punya {0} bagian. Pilih bagian yang Anda mainkan di [Bagian]. Sekarang: '{1}'.
+523	{0} semitone (dari partitur)
+524	Beralih ke bagian '{0}'. Alat musik contoh: '{1}'.
+525	Akhir {0}
+526	{0} birama · {1} not · {2}
+527	Birama gantung · {0}
+528	PDF · {0} halaman
+529	{0} mnt {1} dtk
+530	{0} mnt
+531	{0} dtk
+532	{0} (oktaf {1})
+533	({0}) berbunyi
+534	{0} atau {1}
+535	'{0}' ditambahkan ke Partitur saya. Lain kali, buka langsung dari [Partitur saya].
+536	Membuka '{0}'…
+537	'{0}' dibuka. {1}
+538	'{0}' dibuka.
+539	latihan {0}
+542	Menampilkan partitur lengkap. Kursor, analisis, dan contoh mengikuti bagian '{0}'.
+543	Input {0} dB
+545	Ketuk tiga kali untuk mendengar dari birama {0} · Ketuk sekali saat diputar untuk berhenti
+546	Memutar contoh dari birama {0}. Rentang latihan kini dimulai dari birama {1}.
+547	Secara umum sedikit tinggi (rata-rata {0}c)
+548	Secara umum sedikit rendah (rata-rata {0}c)
+549	Waktu {0} · {1} nada terdeteksi
+550	Dalam ±{0}c: {1}/{2}
+551	Nada dalam ±{0}c:
+552	{0} sedikit tinggi
+553	{0} sedikit rendah
+554	{0} tinggi
+555	{0} rendah
+556	Metronom · birama {0}
+557	Birama {0}
+558	Berlatih {0}
+559	Birama {0}–{1}
+560	birama {0}–{1}
+561	Birama {0} {1}
+562	awal {0}c
+563	Mulai dalam ±{0} ms: {1}/{2}
+564	Pendaratan pertama dalam ±{0}c: {1}/{2}
+565	Nada diseret masuk: {0}
+566	{0} nada · dinilai dari pusat
+567	{0} nada
+568	rata-rata {0}c
+569	goyangan ±{0}c
+570	pendaratan pertama rata-rata {0}c
+571	menemukan {0} ms
+572	Terburu {0}
+573	Terseret {0}
+574	rata-rata galat {0} ms
+575	dalam toleransi {0}/{1}
+576	kecenderungan {0} ms (− = awal, + = terlambat)
+577	{0} poin
+578	Tepat {0}
+579	Perhatian {0}
+580	Salah/terlewat {0}
+581	Nada {0}%, ritme {1}%. Coba lagi dengan tempo dinaikkan ke {2}.
+582	{0} — mainkan nada-nada ini panjang sambil melihat tuner untuk menemukan pusatnya lagi.
+583	tinggi {0}
+584	rendah {0}
+585	: pusat nada bergeser di dalam satu nada (±{0}c). Jaga kecepatan dan tekanan gesekan tetap rata.
+586	: nada bergoyang banyak di dalam satu nada (±{0}c). Periksa dengan nada panjang tanpa vibrato.
+587	{0} — pendaratan jari pertama meleset sebelum Anda membetulkannya dengan telinga. Letakkan dan angkat jari perlahan hanya di nada ini untuk menghafal tempatnya.
+588	awal {0}c → akhir {1}
+589	{0} — butuh waktu untuk menemukan nadanya. Latih hanya gerakan jari dari nada sebelumnya ke nada ini.
+590	Nada akhir sudah tepat, tetapi {0} nada mendarat pertama kali di luar toleransi ({1} dikoreksi dengan telinga). Temukan di kolom 'Pendaratan pertama' pada tabel, lalu letakkan dan angkat jari perlahan hanya pada nada itu.
+591	{0} nada masuk dengan diseret dari bawah atau atas. Siapkan jari lebih dulu dan letakkan tepat bersamaan dengan gesekan. (Nada bertanda glissando tidak dihitung.)
+592	{0}. {1} (tertulis → dimainkan)
+594	: meleset rata-rata {0} ms{1}. Ulangi hanya ritme ini pada tempo {2}.
+595	{0} memiliki ketepatan terendah. Persempit rentang latihan ke
+596	Tidak ada suara terdeteksi pada {0} nada. Mungkin Anda berhenti atau bermain terlalu pelan.
+598	Nada salah: memainkan {0}
+599	Nada {0}
+600	Ritme {0}
+601	Waktu {0}
+602	{0} (dalam toleransi)
+603	{0} (tinggi)
+604	{0} (rendah)
+605	{0} (awal)
+606	{0} (terlambat)
+607	Pendaratan pertama {0}c → akhir {1}c
+608	Vibrato ±{0}c
+609	{0} (birama {1})
+610	{0} terakhir
+611	Kalibrasi selesai: {0} ms ({1} pengukuran)
+612	Ritme metronom: {0} (ketuk untuk ganti)
+613	{0} nada · {1} pas
+614	{0} ({1} sen)
+615	Malam Kudus
+616	Grieg "In the Hall of the Mountain King" · tema
+618	Hai Dunia, Gembiralah
+620	Row, Row, Row Your Boat (kanon)
+622	Tema Largo (Simfoni Dunia Baru)
+623	Jembatan London
+624	Paman MacDonald punya kebun
+625	Mary Punya Domba Kecil
+626	Mozart "Eine kleine Nachtmusik" gerakan 1 · awal
+627	Mozart Simfoni No. 40, gerakan 1 · awal
+628	Minuet dalam G
+629	Bintang Kecil (Twinkle, Twinkle)
+630	Beethoven Simfoni No. 5, gerakan 1 · awal
+634	Amazing Grace
+635	Jingle Bells (refrein)
+636	Tema Kanon
+637	Frère Jacques (Bapak Jakob)
+638	Frère Jacques (kanon)
+639	Haydn Simfoni No. 94 "Surprise", gerakan 2 · tema
+641	Ode to Joy (Lagu Kegembiraan)
+642	Nada panjang senar lepas
+643	Ritme gesekan senar lepas
+644	Nada yang beresonansi
+645	Posisi jari (posisi 1)
+646	Tangga nada mayor, dua oktaf
+647	Tangga nada mayor, satu oktaf · 12 nada dasar
+648	Pindah senar (senar lepas)
+649	Tangga nada minor harmonis · 12 nada dasar
+650	Terts · 12 nada dasar
+651	Kuart dan kuint · 12 nada dasar
+652	Nada panjang 2 · turun per semitone
+653	Nada panjang 3 · crescendo dan diminuendo · 12 nada dasar
+654	Nada panjang · tangga nada 12 nada dasar
+655	Ritme 1 · not bertitik dan tanda istirahat · 12 nada dasar
+656	Ritme 2 · sinkopasi · 12 nada dasar
+657	Lip slur 1 · dua nada
+658	Lip slur 2 · tiga nada
+659	Lip slur 3 · naik-turun cepat
+660	Tangga nada kromatis (C4–C5)
+661	Tangga nada kromatis (B♭2–B♭3)
+662	Slur dan tonguing bergantian · 12 nada dasar
+663	Arpeggio (1-3-5-8) · 12 nada dasar
+664	Tangga nada mayor · 12 nada dasar
+665	Tonguing · 12 nada dasar
+666	Tiap nada tangga nada ditahan 4 ketukan, nada dasar demi nada dasar. Periksa dengan tuner bahwa nada ♯ dan ♭ tetap stabil.
+667	Bangun register rendah dengan turun per semitone.
+668	Tahan katup yang tertulis di atas dan pindah antara dua nada hanya dengan bibir. Slur dengan halus.
+669	Tiga nada naik-turun dengan katup yang sama. Untuk nada tinggi, pakai kecepatan napas, bukan tenaga.
+670	Naik satu oktaf lalu kembali. Pelan dulu, dengan suara rata.
+671	Melompat lewat nada akor untuk melatih rasa nada.
+672	Nada 1–5 tiap nada dasar dengan not seperempat dan seperdelapan. Lidah ringan, suara panjang.
+673	Temukan tiap nada dengan tepat sambil melompat per terts.
+674	Samakan waktu katup dan lidah dengan tepat.
+675	Lagu rakyat Prancis. Nada dasar sama dengan versi trombon, jadi bisa dimainkan bersama.
+676	Tema dari Simfoni No. 9 Beethoven. Bisa dimainkan bersama versi trombon.
+677	Lagu himne Amerika (1829). Sukat 3/4, dimulai dengan birama gantung.
+678	Dari posisi 1 sampai 7 per semitone. Periksa nada di tiap posisi.
+679	Tahan slide di posisi yang tertulis di atas dan pindah antara dua nada hanya dengan bibir.
+680	Tiga nada naik-turun di satu posisi. Slide tidak bergerak.
+681	Pindah dengan tepat dari satu posisi ke posisi berikutnya.
+682	Lagu rakyat Prancis. Nada dasar sama dengan versi trompet, jadi bisa dimainkan bersama.
+683	Tema dari Simfoni No. 9 Beethoven. Bisa dimainkan bersama versi trompet.
+684	Lagu pertama dengan tiga nada. Jaga suara tetap rata dan bersambung.
+685	Latihan berpindah antara nada rendah dan tengah.
+686	Belajar ritme bertitik.
+687	Dua pemain yang masuk berselang 2 birama membentuk kanon.
+688	Sukat 6/8. Kanon dengan dua pemain yang masuk berselang 2 birama.
+689	Lagu legato yang lambat. Sambungkan nada tanpa terputus.
+690	Latihan tonguing dengan nada berulang.
+691	Sukat 6/8. Jangan biarkan nada panjang turun.
+692	Baris pertama turun mengikuti tangga nada mayor. Cocok setelah latihan tangga nada.
+693	Minor dalam 3/4. Perhatikan nada yang diberi kres (♯).
+694	Dari "Buku Musik untuk Anna Magdalena" Bach (karya C. Petzold). Not seperdelapan yang rata.
+695	4 birama pertama: nada panjang untuk ketepatan nada. 4 birama terakhir: lompatan.
+696	Sangat pelan. Nyanyikan 2 birama per napas.
+697	Nada 1·3·5·8 pelan → keras → pelan. Jarum tuner tetap di tengah saat volume berubah.
+698	Bayangkan lompatan lebar di kepala sebelum memainkannya.
+699	Not seperempat bertitik panjang, not seperdelapan berikutnya pendek.
+700	Mainkan dengan jelas nada yang dimulai di antara ketukan.
+701	Sambungkan nada ber-slur; sisanya dengan lidah satu per satu.
+702	Lip slur 2 cepat dengan not seperdelapan. Tahan katup yang tertulis dan ubah hanya kecepatan napas.
+703	Lip slur 2 cepat dengan not seperdelapan. Tahan slide di posisi yang tertulis dan ubah hanya kecepatan napas.
+704	Lagu pertama hanya dengan lima nada (Do–Sol). Pisahkan nada berulang dengan lidah secara ringan.
+705	Lagu sangat pendek dengan tiga nada. Lidah pendek dan ringan pada not seperdelapan.
+706	Jangan biarkan suara mengecil saat bagian tengah turun ke nada rendah.
+707	Cepat dan riang. Semua not seperempat sama panjang.
+708	Latihan masuk setelah tanda istirahat. Tahan not penuh selama 4 ketukan.
+709	Satu nada panjang dengan seluruh busur secara rata. Tidak terputus atau goyah saat pindah senar. Senar lepas juga berguna untuk memeriksa stem.
+710	Tambahkan satu jari demi satu dan tekan tempat yang sama berulang-ulang. Dengan mode gesek, "pendaratan pertama" menunjukkan apakah penempatan pertama Anda tepat.
+711	Saat Anda menekan tempat yang tepat, senar lepas di sebelahnya ikut berbunyi. Cari resonansinya dengan telinga dan periksa dengan tuner.
+712	Sekali dengan not setengah, sekali dengan not seperempat. Rapatkan jari pada semitone (nada 3–4 dan 7–8).
+713	Dua oktaf dari senar lepas terendah. Nada tidak terputus saat pindah senar.
+714	Lagu rakyat Prancis. Lagu pertama untuk memeriksa senar lepas dan posisi jari.
+715	Tema dari Simfoni No. 9 Beethoven.
+716	Legato dengan gesekan panjang. Tidak terputus antar nada.
+717	Sukat 6/8. Jangan biarkan nada panjang turun.
+718	Karya C. Petzold. Gesekan rata pada not seperdelapan.
+719	Awalnya nada panjang untuk ketepatan nada, lalu perpindahan jari.
+720	Lagu tiga nada. Gesekan pendek pada not seperdelapan.
+721	Lagu pertama dengan tiga nada. Gesekan rata.
+722	Lagu yang memakai keempat jari pada satu senar.
+723	Periksa nada saat pindah ke senar yang lebih rendah.
+724	Latihan memulai gesekan setelah tanda istirahat.
+725	Ulangi nada yang sama dengan gesekan pendek.
+726	Sangat pelan, bernyanyi dengan gesekan panjang.
+727	Minor dalam 3/4. Tempatkan nada ber-kres (♯) dengan tepat.
+728	Tangan kiri beristirahat; hanya tangan kanan (busur). Makin pendek nadanya, makin sedikit busur, di tengah busur.
+729	Pindah senar dengan tinggi siku dan pergelangan rileks. Dua nada di bawah lengkung (slur) dalam satu gesekan.
+730	Jarak nada 6–7 lebar. Periksa dengan tuner.
+731	Motif "Takdir". Tarik napas (atau siapkan busur) pada istirahat seperdelapan, lalu mainkan tiga nada sama pendek dan kuat.
+732	Mulai sangat pelan, lalu tiba-tiba keras pada nada terakhir birama 6 (kejutan!). Pasangan not seperdelapan yang rata.
+733	4 birama pertama yang dimainkan semua alat gesek. Gesekan kuat dan pendek pada not seperempat; tanda istirahat tepat.
+734	Tema biola pertama. Pasangan seperdelapan ringan, sedikit bersandar pada not seperempat. Periksa nada B♭ tinggi.
+735	Dari suite "Peer Gynt". Awalnya sangat pelan dan pendek (dimulai selo dan bassoon). Periksa semitone (E♯, C) dengan tuner, lalu naikkan tempo setelah terbiasa.
+736	Nada ke-7 dinaikkan satu semitone. Pastikan memeriksa nadanya dengan tuner.
+737	Setiap nada dasar ditulis di atas birama pertamanya. Untuk berlatih satu nada dasar saja, masukkan nomor biramanya di [Rentang latihan].
+738	Tema yang dipersingkat; dinamika, ornamen, dan oktaf bisa berbeda dari bagian aslinya.
+739	+ dua nada
+740	+ tiga nada
+741	Kuint
+747	Melodi G. F. Handel, aransemen L. Mason (1839)
+755	Senar lepas + satu nada
+756	Senar lepas ikut berbunyi
+757	Senar berikutnya: senar lepas + satu nada
+758	Lagu rakyat Jerman
+759	Dua nada sekaligus, bersambung
+760	Lagu anak Amerika (1830)
+761	Lagu rakyat Amerika (abad ke-18)
+762	Spiritual Afrika-Amerika
+763	Lagu anak tradisional Inggris
+764	Melodi tradisional Inggris (abad ke-16)
+765	Tradisional (Row, Row, Row Your Boat)
+766	Nada sama dengan senar lepas di sebelahnya
+767	Naik
+768	Lagu anak tradisional
+769	Melodi tradisional (New Britain)
+770	Etude bawaan Finetune
+771	Lagu rakyat Prancis
+772	Lagu rakyat Prancis (abad ke-18)
+773	Senar {0}
+774	Senar {0}
+775	Posisi {0}
+776	kuart
+778	Birama
