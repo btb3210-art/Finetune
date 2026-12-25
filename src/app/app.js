@@ -74,6 +74,20 @@ const I18N = (() => {
 const tr = (s) => I18N ? I18N.tr(s) : s;
 const trXml = (x) => I18N ? I18N.xml(x) : x;
 if (I18N) I18N.start();
+
+// Keep the screen on while the app is open and visible (like the old Android app's KEEP_SCREEN_ON).
+const ScreenAwake = (() => {
+  let lock = null;
+  async function grab(){
+    if (!('wakeLock' in navigator) || document.visibilityState !== 'visible' || lock) return;
+    try { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); }
+    catch (e) { lock = null; }
+  }
+  document.addEventListener('visibilitychange', grab);
+  ['pointerdown','keydown'].forEach(t => document.addEventListener(t, grab, { passive: true }));
+  grab();
+  return { get on(){ return !!lock; } };
+})();
 /* language picker in Settings: saved separately from other settings; the page reloads in the new language */
 function savedLang(){ try { return localStorage.getItem('practice-coach-ui-lang') || ''; } catch(e) { return ''; } }
 function setLang(v){ if (v === savedLang()) return; try { if (v) localStorage.setItem('practice-coach-ui-lang', v); else localStorage.removeItem('practice-coach-ui-lang'); } catch(e) {} location.reload(); }
