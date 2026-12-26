@@ -752,3 +752,19 @@
 790	Le micro n'est pas disponible ; le niveau par défaut est utilisé.
 791	Touchez à nouveau.
 792	Bruit ambiant mesuré. Seul votre instrument près du téléphone est écouté.
+793	Numéros de mesure
+794	Ajoute des numéros de mesure à une partition PDF ou photo
+795	✎ Corriger
+796	✓ Terminer
+797	↻ Chercher à nouveau
+798	Première mesure
+799	0 (anacrouse)
+800	Numéros plus petits
+801	Numéros plus grands
+802	A−
+803	A+
+804	Touchez un espace vide pour ajouter un numéro ; touchez un numéro pour l'effacer.
+805	Recherche des mesures…
+806	Aucune barre de mesure trouvée. Touchez le début de chaque mesure, dans l'ordre, pour les ajouter vous-même.
+807	{0} mesures
+808	{0} mesures trouvées. Corrigez les erreurs avec [Corriger].

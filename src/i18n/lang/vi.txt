@@ -764,3 +764,19 @@
 790	Không dùng được micrô nên dùng mức mặc định.
 791	Hãy chạm lại.
 792	Đã đo tiếng ồn. Giờ chỉ nghe nhạc cụ của bạn ở gần điện thoại.
+793	Số ô nhịp
+794	Thêm số ô nhịp vào bản nhạc PDF hoặc ảnh
+795	✎ Sửa
+796	✓ Sửa xong
+797	↻ Tìm lại
+798	Ô nhịp đầu
+799	0 (nhịp lấy đà)
+800	Số nhỏ hơn
+801	Số to hơn
+802	A−
+803	A+
+804	Chạm vào chỗ trống để thêm số; chạm vào số để xóa.
+805	Đang tìm ô nhịp…
+806	Không tìm thấy vạch nhịp. Hãy lần lượt chạm vào chỗ bắt đầu mỗi ô nhịp để tự thêm.
+807	{0} ô nhịp
+808	Đã tìm thấy {0} ô nhịp. Chỗ sai có thể sửa bằng [Sửa].

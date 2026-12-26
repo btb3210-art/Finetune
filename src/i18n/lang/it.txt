@@ -749,3 +749,19 @@
 790	Il microfono non è disponibile; si usa il livello predefinito.
 791	Tocca di nuovo.
 792	Ambiente misurato. Ora ascolta solo il tuo strumento vicino al telefono.
+793	Numeri di battuta
+794	Aggiunge i numeri di battuta a una partitura PDF o foto
+795	✎ Correggi
+796	✓ Fine
+797	↻ Cerca di nuovo
+798	Prima battuta
+799	0 (anacrusi)
+800	Numeri più piccoli
+801	Numeri più grandi
+802	A−
+803	A+
+804	Tocca uno spazio vuoto per aggiungere un numero; tocca un numero per cancellarlo.
+805	Ricerca delle battute…
+806	Nessuna stanghetta trovata. Tocca l'inizio di ogni battuta, in ordine, per aggiungerle tu.
+807	{0} battute
+808	Trovate {0} battute. Correggi gli errori con [Correggi].

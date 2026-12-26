@@ -335,7 +335,7 @@ function initOSMD(){
 let partIdx = 0, rawXML = null, loadName = '', viewAll = false;
 async function loadMusicXML(content, name){
   if (metro.on) toggleMetro(false);
-  mode = 'score'; $('pdfView').hidden = true; $('osmd').hidden = false; $('pdfView').innerHTML='';
+  barsShowButton(false); mode = 'score'; $('pdfView').hidden = true; $('osmd').hidden = false; $('pdfView').innerHTML='';
   try { await osmd.load(content); }
   catch(e) { console.error(e); flash('악보를 읽지 못했어요. MusicXML 파일인지 확인해 주세요.', true); return; }
   rawXML = (typeof content === 'string' && content.trimStart().startsWith('<')) ? content : null; loadName = name;
@@ -449,6 +449,7 @@ function scrollToCursor(){
 async function loadPdf(arrBuf, name){
   noScore = false; document.body.classList.remove('ns-mode'); padMark();
   mode = 'free'; setModeUI();
+  barsShowButton(false);
   const view = $('pdfView'); view.innerHTML = ''; view.hidden = false; $('osmd').hidden = true; if (osmd) { try { osmd.cursor.hide(); } catch(e){} }
   try {
     const pdf = await pdfjsLib.getDocument({ data: arrBuf, isEvalSupported: false }).promise;
@@ -457,23 +458,182 @@ async function loadPdf(arrBuf, name){
       const w = Math.min(1600, view.clientWidth*(window.devicePixelRatio||1)*1.2 || 1200);
       const v1 = page.getViewport({ scale:1 }); const vp = page.getViewport({ scale: w/v1.width });
       const cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
-      view.appendChild(cv);
+      const pg = document.createElement('div'); pg.className = 'pg'; pg.appendChild(cv); view.appendChild(pg);
       await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
     }
-    $('scoreInfo').textContent = `PDF ${pdf.numPages}쪽`;
+    $('scoreInfo').textContent = `PDF ${pdf.numPages}쪽`; barsShowButton(true);
   } catch(e) { console.error(e); flash('PDF를 열지 못했어요.', true); }
   $('fileName').textContent = scoreTitle = name;
 }
 function loadImage(url, name){
+  barsShowButton(false);
   noScore = false; document.body.classList.remove('ns-mode'); padMark();
   mode = 'free'; setModeUI();
   const view = $('pdfView'); view.innerHTML = ''; view.hidden = false; $('osmd').hidden = true; if (osmd) { try { osmd.cursor.hide(); } catch(e){} }
-  const img = new Image(); img.src = url; img.alt = name; view.appendChild(img);
+  const img = new Image(); img.src = url; img.alt = name; const pg = document.createElement('div'); pg.className = 'pg'; pg.appendChild(img); view.appendChild(pg); barsShowButton(true);
   $('scoreInfo').textContent = '이미지 악보'; $('fileName').textContent = scoreTitle = name;
 }
+/* ---------- bar numbers on PDF / photo scores: found automatically, fixed by hand ---------- */
+// Finds staves (5 long horizontal lines) and bar lines (thin vertical lines across a whole staff) in a page picture.
+function findBarsOnPage(src){
+  const W0 = src.naturalWidth || src.width, H0 = src.naturalHeight || src.height; if (!W0 || !H0) return { sys: [], marks: [] };
+  const k = Math.min(1, 1400 / W0), W = Math.round(W0*k), H = Math.round(H0*k);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(src, 0, 0, W, H);
+  const px = g.getImageData(0, 0, W, H).data, D = new Uint8Array(W*H);
+  for (let i = 0, j = 0; i < D.length; i++, j += 4) D[i] = (px[j]*0.3 + px[j+1]*0.59 + px[j+2]*0.11) < 150 ? 1 : 0;
+  const dark = (x, y) => x >= 0 && y >= 0 && x < W && y < H && D[y*W + x] === 1;
+  // 1. rows holding a long dark run (staff lines), allowing tiny gaps
+  const rows = [];
+  for (let y = 0; y < H; y++){
+    let best = 0, bs = 0, run = 0, rs = 0, gap = 0; const o = y*W;
+    for (let x = 0; x < W; x++){
+      if (D[o+x]) { if (run === 0) rs = x; run += gap + 1; gap = 0; if (run > best) { best = run; bs = rs; } }
+      else if (run > 0 && ++gap > 2) { run = 0; gap = 0; }
+    }
+    if (best >= W*0.18) rows.push({ y, x0: bs, x1: bs + best });
+  }
+  const lines = [];
+  for (const r of rows){ const l = lines[lines.length-1]; if (l && r.y - l.yb <= 1) { l.yb = r.y; l.x0 = Math.min(l.x0, r.x0); l.x1 = Math.max(l.x1, r.x1); } else lines.push({ ya: r.y, yb: r.y, x0: r.x0, x1: r.x1 }); }
+  lines.forEach(l => l.y = (l.ya + l.yb)/2);
+  // 2. five evenly spaced lines make a staff
+  const staves = [];
+  for (let i = 0; i + 4 < lines.length; ){
+    const L = lines.slice(i, i+5), gaps = [1,2,3,4].map(j => L[j].y - L[j-1].y), sp = gaps.reduce((a,b)=>a+b)/4;
+    if (sp >= 3 && sp <= H/12 && gaps.every(d => Math.abs(d - sp) <= Math.max(1.5, sp*0.25))) {
+      const x0 = Math.max(...L.map(l => l.x0)), x1 = Math.min(...L.map(l => l.x1));
+      if (x1 - x0 > W*0.15) { staves.push({ top: L[0].y, bot: L[4].y, sp, x0, x1, ya: L.map(l => l.ya), yb: L.map(l => l.yb) }); i += 5; continue; }
+    }
+    i++;
+  }
+  // 3. bar lines: a thin column dark from the top line to the bottom line, clean above, no note head beside it (that would be a stem)
+  const colFull = (x, a, b) => { let n = 0, t = 0; for (let y = Math.round(a); y <= Math.round(b); y++, t++) if (dark(x, y)) n++; return t ? n/t : 0; };
+  const onLine = (st, y) => st.ya.some((a, i) => y >= a - 1 && y <= st.yb[i] + 1);
+  const found = staves.map(st => {
+    const xs = []; let seg = null;
+    for (let x = Math.round(st.x0) - 2; x <= Math.round(st.x1) + 2; x++){
+      const ok = colFull(x, st.top, st.bot) >= 0.9;
+      if (ok) { if (seg && x - seg.b <= 1) seg.b = x; else { seg = { a: x, b: x }; xs.push(seg); } }
+    }
+    const bars = [];
+    for (const s of xs){
+      const w = s.b - s.a + 1, xm = (s.a + s.b)/2; if (w > st.sp*0.75) continue;
+      const up = Math.round(st.top - st.sp*0.7), dn = Math.round(st.bot + st.sp*0.7);
+      const cleanUp = ![s.a - 1, s.a, s.b, s.b + 1].some(x => dark(x, up) && dark(x, up + 1));
+      const cleanDn = ![s.a - 1, s.a, s.b, s.b + 1].some(x => dark(x, dn) && dark(x, dn - 1));
+      const side = [s.a - 2, s.a - 1, s.b + 1, s.b + 2].filter(x => colFull(x, st.top, st.bot) < 0.85);
+      let touch = 0; for (let y = Math.round(st.top - st.sp); y <= Math.round(st.bot + st.sp); y++) { if (onLine(st, y)) continue; for (const x of side) if (dark(x, y)) touch++; }
+      bars.push({ x: xm, cleanUp, cleanDn, touch });
+    }
+    return { st, bars };
+  });
+  // 4. staves joined by bar lines (piano, choir) form one system; number only its top staff
+  const sys = [];
+  for (let i = 0; i < found.length; i++){
+    const f = found[i], prev = sys[sys.length-1];
+    if (prev && prev.last === i - 1) {
+      const a = found[i-1].st, gapOk = (x) => colFull(Math.round(x), a.bot, f.st.top) >= 0.9;
+      const joined = [a.x0, a.x0 + 1, a.x0 + 2].some(gapOk) || found[i-1].bars.filter(b => gapOk(b.x)).length >= 2;
+      if (joined) { prev.last = i; continue; }
+    }
+    sys.push({ f, last: i });
+  }
+  const marks = [], out = [];
+  for (const s of sys){
+    const { st, bars } = s.f, multi = s.last > found.indexOf(s.f);
+    let xs = bars.filter(b => b.cleanUp && (b.cleanDn || multi) && b.touch <= Math.max(2, st.sp*0.3)).map(b => b.x);
+    const merged = []; for (const x of xs) { if (merged.length && x - merged[merged.length-1] < st.sp*1.3) merged[merged.length-1] = x; else merged.push(x); }
+    const starts = [st.x0, ...merged.filter(x => x > st.x0 + st.sp*2 && x < st.x1 - st.sp*2)];
+    out.push({ y: st.top / H, sp: st.sp / H });
+    for (const x of starts) marks.push({ x: (x === st.x0 ? x : x + st.sp*0.15) / W, y: st.top / H, sp: st.sp / H });
+  }
+  return { sys: out, marks, ar: H0 / W0 };
+}
+
+// state: data = { start, size, hidden, pages:[{ sys:[{y,sp}], ar }], marks:[{ p, x, y, sp }] } (fractions of the page) — saved with the song
+const BARS = { data: null, edit: false, saveT: 0 };
+const barPages = () => [...$('pdfView').querySelectorAll(':scope > .pg')];
+function barsSetEdit(on){ BARS.edit = !!on; document.body.classList.toggle('bar-edit', BARS.edit); }
+function barsReset(){ BARS.data = null; barsSetEdit(false); barPages().forEach(pg => { const o = pg.querySelector('.bar-ov'); if (o) o.innerHTML = ''; }); barsUi(); }
+function barsShowButton(on){ $('barBtn').hidden = !on; if (!on) barsReset(); }
+function barsOrdered(){
+  const d = BARS.data; if (!d) return [];
+  return d.marks.map((m, i) => ({ m, i })).sort((a, b) => a.m.p - b.m.p || (Math.abs(a.m.y - b.m.y) > Math.max(a.m.sp, b.m.sp)*2 ? a.m.y - b.m.y : 0) || a.m.x - b.m.x);
+}
+function barsUi(){
+  const d = BARS.data, on = !!(d && !d.hidden);
+  $('barBtn').classList.toggle('on', on); $('barBtn').setAttribute('aria-pressed', on);
+  $('barTools').hidden = !on;
+  $('barEdit').classList.toggle('on', BARS.edit); $('barEdit').setAttribute('aria-pressed', BARS.edit);
+  $('barEdit').textContent = BARS.edit ? '✓ 고치기 끝' : '✎ 고치기';
+  if (d) $('barStart').value = String(d.start);
+  $('barHint').textContent = !d ? '' : BARS.edit ? '빈 곳을 누르면 그 자리에 번호를 넣고, 번호를 누르면 지워요.' : `마디 ${d.marks.length}개`;
+}
+function barsRender(){
+  const d = BARS.data, pages = barPages(), show = !!(d && !d.hidden);
+  pages.forEach(pg => {
+    let ov = pg.querySelector('.bar-ov');
+    if (!ov) { ov = document.createElement('div'); ov.className = 'bar-ov'; pg.appendChild(ov); }
+    ov.innerHTML = ''; ov.hidden = !show;
+  });
+  if (show) barsOrdered().forEach(({ m, i }, k) => {
+    const pg = pages[m.p]; if (!pg) return; const ov = pg.querySelector('.bar-ov'); const ar = (d.pages[m.p] && d.pages[m.p].ar) || 1.414;
+    const s = document.createElement('span'); s.className = 'barno'; s.dataset.i = i; s.setAttribute('data-no-i18n', ''); s.textContent = d.start + k;
+    s.style.left = (m.x*100) + '%'; s.style.top = ((m.y - m.sp*0.35)*100) + '%';
+    s.style.fontSize = (m.sp*ar*100*1.7*(d.size || 1)).toFixed(3) + 'cqw';
+    ov.appendChild(s);
+  });
+  barsUi();
+}
+function barsSave(){
+  clearTimeout(BARS.saveT);
+  BARS.saveT = setTimeout(() => { if (!curSongId || !songStore || !BARS.data) return; const r = songs.find(x => x.id === curSongId); if (r) r.bars = BARS.data; songStore.update(curSongId, { bars: BARS.data }).catch(() => {}); }, 400);
+}
+async function barsFind(){
+  const pages = barPages(); if (!pages.length) return;
+  flash('마디를 찾는 중…');
+  await new Promise(r => setTimeout(r, 30));
+  const old = BARS.data, d = { start: old ? old.start : 1, size: old ? old.size : 1, hidden: false, pages: [], marks: [] };
+  for (let p = 0; p < pages.length; p++){
+    const src = pages[p].querySelector('canvas, img'); let r = { sys: [], marks: [], ar: 1.414 };
+    try { if (src.tagName === 'IMG' && !src.complete) await src.decode(); r = findBarsOnPage(src); } catch(e) { console.warn('bar find', e); }
+    d.pages.push({ sys: r.sys, ar: r.ar }); r.marks.forEach(m => d.marks.push({ p, ...m }));
+    await new Promise(res => setTimeout(res, 0));
+  }
+  BARS.data = d; barsSetEdit(false); barsRender(); barsSave();
+  if (d.marks.length) flash(`마디 ${d.marks.length}개를 찾았어요. 틀린 곳은 [고치기]로 고칠 수 있어요.`);
+  else { barsSetEdit(true); barsUi(); flash('마디줄을 찾지 못했어요. 마디가 시작하는 곳을 차례로 눌러 직접 넣어 주세요.', true); }
+}
+function barsLoad(saved){
+  if (!saved || !saved.marks || !barPages().length) return;
+  BARS.data = JSON.parse(JSON.stringify(saved)); barsSetEdit(false); barsRender();
+}
+function barsTap(ev){
+  if (!BARS.edit || !BARS.data) return;
+  const pg = ev.target.closest('#pdfView > .pg'); if (!pg) return;
+  ev.preventDefault(); ev.stopPropagation();
+  const d = BARS.data, no = ev.target.closest('.barno');
+  if (no) { d.marks.splice(+no.dataset.i, 1); barsRender(); barsSave(); return; }
+  const p = barPages().indexOf(pg), rc = pg.getBoundingClientRect(), x = (ev.clientX - rc.left)/rc.width, y = (ev.clientY - rc.top)/rc.height;
+  const sys = (d.pages[p] && d.pages[p].sys) || [];
+  let best = null; for (const s of sys) { const dy = y - s.y; if (dy > -s.sp*4 && dy < s.sp*7) { const dist = Math.abs(dy - s.sp*2); if (!best || dist < best.dist) best = { s, dist }; } }
+  const sp = best ? best.s.sp : (sys[0] ? sys[0].sp : 0.008);
+  d.marks.push({ p, x, y: best ? best.s.y : y + sp*1.2, sp });
+  barsRender(); barsSave();
+}
+function bindBars(){
+  $('barBtn').onclick = () => { if (!BARS.data) { barsFind(); return; } BARS.data.hidden = !BARS.data.hidden; if (BARS.data.hidden) barsSetEdit(false); barsRender(); barsSave(); };
+  $('barEdit').onclick = () => { barsSetEdit(!BARS.edit); barsUi(); };
+  $('barAuto').onclick = () => barsFind();
+  $('barStart').onchange = () => { if (!BARS.data) return; BARS.data.start = +$('barStart').value; barsRender(); barsSave(); };
+  const size = (k) => { if (!BARS.data) return; BARS.data.size = Math.min(2, Math.max(0.6, +(((BARS.data.size || 1) + k).toFixed(2)))); barsRender(); barsSave(); };
+  $('barSmall').onclick = () => size(-0.15); $('barBig').onclick = () => size(0.15);
+  $('pdfView').addEventListener('click', barsTap, true);
+}
+
 let noScore = false;
 function loadNoScore(){
-  stopAll(false); mode = 'free'; noScore = true; document.body.classList.add('ns-mode'); padMark(); lastSession = null; $('report').hidden = true;
+  barsShowButton(false); stopAll(false); mode = 'free'; noScore = true; document.body.classList.add('ns-mode'); padMark(); lastSession = null; $('report').hidden = true;
   const view = $('pdfView'); view.hidden = false; $('osmd').hidden = true; if (osmd) { try { osmd.cursor.hide(); } catch(e){} }
   view.innerHTML = `<div class="noscore">
     <div class="ns-live" id="nsLive"><span>감지한 음 <b class="num" id="nsLiveN">0</b></span><span>음정 정확도 <b class="num" id="nsLiveP">–</b></span><span>박자 정확도 <b class="num" id="nsLiveR">–</b></span></div>
@@ -642,7 +802,7 @@ async function openFileAsSong(f){
   if (!blob || !songStore) return;
   const same = songs.find(x => x.title === name && x.kind === kind && x.size === blob.size);
   try {
-    if (same) { curSongId = same.id; await songStore.update(same.id, { lastAt: nowIso() }); }
+    if (same) { curSongId = same.id; barsLoad(same.bars); await songStore.update(same.id, { lastAt: nowIso() }); }
     else { const rec = await songStore.add({ title: scoreTitle || name, kind, size: blob.size, addedAt: nowIso(), lastAt: nowIso(), count: 0, settings: null }, blob); curSongId = rec.id; flash(`'${rec.title}'을(를) 내 곡에 넣었어요. 다음부터는 [내 곡]에서 바로 꺼낼 수 있어요.`); }
   } catch(e) { console.warn('song save failed', e); }
   refreshSongs(); rememberSongSoon();
@@ -658,7 +818,7 @@ async function openSong(id){
     if (rec.kind === 'xml') await loadMusicXML(d, rec.title);
     else if (rec.kind === 'pdf') await loadPdf(await d.arrayBuffer(), rec.title);
     else loadImage(URL.createObjectURL(d), rec.title);
-    curSongId = rec.id;
+    curSongId = rec.id; barsLoad(rec.bars);
     await applySongSettings(rec.settings);
     applyingSong = false;
     flash(`'${rec.title}'을(를) 열었어요${rec.settings ? '. 지난번 템포·파트·구간 그대로예요' : ''}.`);
@@ -2086,7 +2246,7 @@ function initPhoneLayout(){
 }
 async function boot(){
   if (window.claude) document.body.classList.add('nomic');
-  bindSettings(); initSettingsPopover(); initScoreMenu(); initNotePad(); initSubButtons(); initPhoneLayout(); drawGaugeTicks(); initSongs(); initDock(); initMiniTuner();
+  bindSettings(); initSettingsPopover(); initScoreMenu(); initNotePad(); initSubButtons(); initPhoneLayout(); drawGaugeTicks(); initSongs(); initDock(); initMiniTuner(); bindBars();
   try { pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([$('pdfWorkerSrc').textContent], { type:'text/javascript' })); } catch(e) {}
   initOSMD();
   loadNoScore();

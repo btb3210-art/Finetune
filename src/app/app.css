@@ -106,6 +106,21 @@ details.settings.placed > .settings-panel{position:fixed;right:auto}
 #osmd{min-height:200px}
 #pdfView{display:flex;flex-direction:column;gap:10px;padding:10px}
 #pdfView canvas,#pdfView img{width:100%;height:auto;display:block;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#pdfView > .pg{position:relative;width:100%;container-type:inline-size;flex:none}
+.bar-ov{position:absolute;inset:0;pointer-events:none}
+.barno{position:absolute;transform:translate(-15%,-100%);font:italic 700 12px/1 Georgia,'Times New Roman',serif;color:#4a2f8f;background:rgba(255,255,255,.85);padding:0 .15em;border-radius:3px;white-space:nowrap}
+body.bar-edit .bar-ov{pointer-events:auto;cursor:crosshair;background:rgba(74,47,143,.05)}
+body.bar-edit .barno{outline:1.5px dashed #c8323c;color:#c8323c;cursor:pointer}
+.bar-btn.on{background:#4a2f8f;color:#fff;border-color:#4a2f8f}
+.paper-head .bar-btn{background:#fff;color:#1f2a3a;border-color:#c9d1dc;font-weight:700}
+.paper-head .bar-btn.on{background:#4a2f8f;color:#fff;border-color:#4a2f8f}
+.bar-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 12px;border-bottom:1px solid var(--paper-line);background:#f4f1fb;color:#3b4250;font-size:13px}
+.bar-tools .btn{background:#fff;color:#1f2a3a;border-color:#c9d1dc}
+.bar-tools .btn.on{background:#c8323c;color:#fff;border-color:#c8323c}
+.bar-tools .inp{width:auto;padding:2px 6px;font-size:13px;background:#fff;color:#1f2a3a;border-color:#c9d1dc}
+.bar-start{display:inline-flex;gap:4px;align-items:center}
+.bar-size{display:inline-flex;gap:4px}
+.bar-hint{color:#5a6372}
 .paper-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--paper-line);color:#3b4250;font-size:13px}
 .paper-head .mode{font-weight:700;color:#1f2a3a}
 .legend{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
@@ -594,7 +609,7 @@ body.ns-mode .foot{display:none}
 .zoom-ctl + .close-score{margin-left:0}
 .paper-head .note-hint{order:10;margin-left:0!important}
 body.ns-mode .zoom-ctl,body.pick-mode .zoom-ctl{display:none}
-#pdfView canvas,#pdfView img{width:calc(100% * var(--pz,1));max-width:none}
+#pdfView > .pg{width:calc(100% * var(--pz,1));max-width:none}
 #pdfView{align-items:flex-start}
 /* tablets, score open: the score takes the full width; tuner and beat sit in one slim bar above it */
 @media (min-width:701px) and (max-width:1199px){
