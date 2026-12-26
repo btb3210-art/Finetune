@@ -756,3 +756,19 @@
 790	El micrófono no está disponible; se usa el nivel predeterminado.
 791	Toca de nuevo.
 792	Ambiente medido. Ahora solo escucha tu instrumento cerca del teléfono.
+793	Números de compás
+794	Añade números de compás a una partitura en PDF o foto
+795	✎ Corregir
+796	✓ Terminar
+797	↻ Buscar de nuevo
+798	Primer compás
+799	0 (anacrusa)
+800	Números más pequeños
+801	Números más grandes
+802	A−
+803	A+
+804	Toca un espacio vacío para añadir un número; toca un número para borrarlo.
+805	Buscando compases…
+806	No se encontraron barras de compás. Toca donde empieza cada compás, en orden, para añadirlos tú.
+807	{0} compases
+808	Se encontraron {0} compases. Corrige los errores con [Corregir].

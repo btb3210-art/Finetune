@@ -764,3 +764,19 @@
 790	Das Mikrofon ist nicht verfügbar; es wird der Standardwert genutzt.
 791	Bitte erneut tippen.
 792	Umgebung gemessen. Jetzt wird nur dein Instrument nah am Handy gehört.
+793	Taktnummern
+794	Fügt einer PDF- oder Foto-Partitur Taktnummern hinzu
+795	✎ Korrigieren
+796	✓ Fertig
+797	↻ Neu suchen
+798	Erster Takt
+799	0 (Auftakt)
+800	Kleinere Nummern
+801	Größere Nummern
+802	A−
+803	A+
+804	Tippe auf eine freie Stelle, um dort eine Nummer zu setzen; tippe auf eine Nummer, um sie zu löschen.
+805	Takte werden gesucht…
+806	Keine Taktstriche gefunden. Tippe der Reihe nach auf den Anfang jedes Takts, um sie selbst zu setzen.
+807	{0} Takte
+808	{0} Takte gefunden. Fehler kannst du mit [Korrigieren] beheben.

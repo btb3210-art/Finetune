@@ -790,3 +790,19 @@
 790	The microphone isn't available, so the default level is used.
 791	Please tap again.
 792	Room measured. Now it only hears your instrument close to the phone.
+793	Bar numbers
+794	Add bar numbers to a PDF or photo score
+795	✎ Fix
+796	✓ Done fixing
+797	↻ Find again
+798	First bar
+799	0 (pickup)
+800	Smaller numbers
+801	Larger numbers
+802	A−
+803	A+
+804	Tap an empty spot to add a number there; tap a number to delete it.
+805	Finding bars…
+806	No bar lines found. Tap where each bar starts, in order, to add them yourself.
+807	{0} bars
+808	Found {0} bars. Fix any mistakes with [Fix].

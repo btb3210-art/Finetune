@@ -146,6 +146,8 @@
 - 튜너 색: 맞음 초록, 높음 주황, **낮음 파랑** (v31~v41에서 잘못 빨강이었던 것을 v42에서 되돌림)
 - 옛 APK(kr.woong.practicecoach)는 더 만들지 않음. 플레이스토어 앱(TWA)만 씀
 
+- PDF·사진 악보 마디 번호(v64): app.js 의 findBarsOnPage(마디줄 찾기)·BARS(화면·저장). 번호는 악보 그림 위에 얹기만 하고 원본 파일은 안 바꿈. 곡 기록(IndexedDB practice-songs)의 `bars` 칸에 저장.
+
 ## 9. 관련 링크
 
 - 사용 설명서(Claude 문서): https://claude.ai/artifact/PEotNiDVGKAMr8p4XDLgZP

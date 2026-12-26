@@ -99,3 +99,5 @@ PDF {0}쪽 || PDF · {0} pages
 메트로놈 리듬: {0} (눌러서 바꾸기) || Metronome rhythm: {0} (tap to change)
 감지 {0}음 · 정확 {1} || {0} notes · {1} in tune
 {0} ({1} cents) || {0} ({1} cents)
+마디 {0}개 || {0} bars
+마디 {0}개를 찾았어요. 틀린 곳은 [고치기]로 고칠 수 있어요. || Found {0} bars. Fix any mistakes with [Fix].

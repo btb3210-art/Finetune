@@ -750,3 +750,19 @@
 790	Mikrofon tidak tersedia, jadi dipakai tingkat bawaan.
 791	Ketuk lagi.
 792	Suara sekitar sudah diukur. Sekarang hanya mendengar alat musik Anda di dekat ponsel.
+793	Nomor birama
+794	Menambahkan nomor birama pada partitur PDF atau foto
+795	✎ Perbaiki
+796	✓ Selesai
+797	↻ Cari lagi
+798	Birama pertama
+799	0 (birama gantung)
+800	Nomor lebih kecil
+801	Nomor lebih besar
+802	A−
+803	A+
+804	Ketuk tempat kosong untuk menambah nomor; ketuk nomor untuk menghapusnya.
+805	Mencari birama…
+806	Garis birama tidak ditemukan. Ketuk awal setiap birama secara berurutan untuk menambahkannya sendiri.
+807	{0} birama
+808	Ditemukan {0} birama. Perbaiki yang salah dengan [Perbaiki].
