@@ -107,10 +107,31 @@ const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','
 
 /* ---------------- settings ---------------- */
 const LS_SET = 'practice-coach-settings-v1', LS_HIST = 'practice-coach-history-v1';
-const S = { bpm:80, countIn:1, vol:1, a4:440, transpose:0, octFree:true, tolC:20, tolMs:60, gate:0.008, clickFilter:true, latency:0, freeMeter:'4/4', freeGrid:2, theme:'', toneVol:0.6, guide:false, toneInst:'piano', subdiv:1, refNote:69, clickSound:'wood', accent:'acc', demoCountIn:0, nsAnalyze:false, glideFilter:true, stringMode:'auto', zoom:1 };
+const S = { bpm:80, countIn:1, vol:1, a4:440, transpose:0, octFree:true, tolC:20, tolMs:60, gate:0.008, clickFilter:true, latency:0, freeMeter:'4/4', freeGrid:2, theme:'', toneVol:0.6, guide:false, toneInst:'piano', subdiv:1, refNote:69, clickSound:'wood', accent:'acc', demoCountIn:0, nsAnalyze:false, glideFilter:true, stringMode:'auto', zoom:1, nearOnly:false, roomGate:0 };
 try { Object.assign(S, JSON.parse(localStorage.getItem(LS_SET) || '{}')); } catch(e) {}
 const saveSettings = () => { try { localStorage.setItem(LS_SET, JSON.stringify(S)); } catch(e) {} };
 
+/* "filter the room": listen 2 s while the player is silent, then only hear sound clearly louder than that */
+function updateRoomMsg(txt){
+  const m = $('roomMsg'); if (!m) return;
+  if (txt) { m.textContent = txt; return; }
+  m.textContent = !S.nearOnly ? '꺼져 있어요.' : S.roomGate ? '켜져 있어요 · 잰 주변 소리보다 큰 소리만 들어요.' : '켜져 있어요.';
+}
+let roomBusy = false;
+async function measureRoom(){
+  if (roomBusy) return;
+  if (session) { updateRoomMsg('연습을 멈춘 뒤에 다시 눌러 주세요.'); flash('연습을 멈춘 뒤에 다시 눌러 주세요.'); return; }
+  roomBusy = true; updateRoomMsg('주변 소리를 재는 중… 2초만 연주를 멈춰 주세요.'); flash('주변 소리를 재는 중… 2초만 연주를 멈춰 주세요.');
+  try {
+    if (!(await ensureMic()) || !analyser) { updateRoomMsg('마이크를 쓸 수 없어서 기본값으로 걸러요.'); return; }
+    const vals = [], b = new Float32Array(analyser.fftSize), t0 = performance.now();
+    await new Promise(res => { const step = () => { analyser.getFloatTimeDomainData(b); vals.push(rmsOf(b)); if (performance.now() - t0 > 2000) return res(); requestAnimationFrame(step); }; step(); });
+    vals.sort((x, y) => x - y);
+    const room = vals[Math.floor(vals.length*0.8)] || 0;
+    S.roomGate = Math.min(ROOM_MAX, Math.max(ROOM_DEFAULT*0.8, room*2.5)); saveSettings(); updateRoomMsg(); flash('주변 소리를 쟀어요. 이제 휴대폰 가까이에 있는 내 악기 소리만 들어요.');
+  } catch (e) { updateRoomMsg('다시 눌러 주세요.'); }
+  finally { roomBusy = false; }
+}
 function bindSettings(){
   const map = { a4:'a4', transpose:'transpose', tolC:'tolC', tolMs:'tolMs', gate:'gate', latency:'latency', countIn:'countIn', vol:'vol', accent:'accent', freeMeter:'freeMeter', freeGrid:'freeGrid', theme:'theme' };
   for (const [id,key] of Object.entries(map)) {
@@ -139,6 +160,9 @@ function bindSettings(){
   if ($('stringMode')) { $('stringMode').value = S.stringMode; $('stringMode').addEventListener('change', () => { S.stringMode = $('stringMode').value; saveSettings(); updateStringBadge(); if (lastSession) analyzeAndReport(lastSession, false); }); }
   $('demoCountIn').value = S.demoCountIn; $('demoCountIn').addEventListener('change', () => { S.demoCountIn = +$('demoCountIn').value; saveSettings(); });
   $('toneVol').value = S.toneVol; $('toneVol').addEventListener('input', () => { S.toneVol = parseFloat($('toneVol').value); saveSettings(); });
+  $('nearOnly').checked = !!S.nearOnly; updateRoomMsg();
+  $('nearOnly').addEventListener('change', () => { S.nearOnly = $('nearOnly').checked; saveSettings(); syncModeSheet(); updateRoomMsg(); if (S.nearOnly && !S.roomGate) measureRoom(); });
+  $('roomBtn').addEventListener('click', () => measureRoom());
   for (const id of ['octFree','clickFilter','guide','glideFilter']) { const el=$(id); el.checked = !!S[id]; el.addEventListener('change', () => { S[id]=el.checked; saveSettings(); if(lastSession && id==='octFree') analyzeAndReport(lastSession,false); }); }
   setBpm(S.bpm);
   $('bpm').addEventListener('change', () => setBpm(parseFloat($('bpm').value)));
@@ -270,7 +294,7 @@ function makeProcessor(){
     const N = x.length;
     const rms = rmsOf(x);
     let p = null; if (rms > gate) p = yin(x, rate, 0.15);
-    const voiced = !!(p && p.conf >= 0.8 && p.f > 40 && p.f < 4500);
+    const voiced = !!(p && p.conf >= (S.nearOnly ? 0.88 : 0.8) && p.f > 40 && p.f < 4500);
     const tc = tEnd - N/(2*rate);
     const fr = { t: tc, f: voiced ? p.f : 0, c: p ? p.conf : 0, r: rms };
     // energy onset in the newest hop
@@ -840,6 +864,14 @@ let needleC = 0, lastTunerVoice = 0;
 let tunerLog = null;
 const newTunerLog = () => ({ liveSeg: { count:0, judged:0, inTol:0 }, a4: S.a4, free: true });
 const TUNER_GATE = 0.0025;
+// Input level a sound must pass. The plain tuner normally listens to quieter sound (phone mics read low),
+// but follows the "low" sensitivity choice; "filter the room" raises it above the measured room level.
+const ROOM_DEFAULT = 0.015, ROOM_MAX = 0.06;
+function gateFor(practice){
+  let g = (practice || S.gate >= 0.018) ? S.gate : Math.min(S.gate, TUNER_GATE);
+  if (S.nearOnly) g = Math.max(g, S.roomGate || ROOM_DEFAULT);
+  return g;
+}
 const TUNER_STATUS = { ok: '정확해요 ✓', near: '거의 맞아요 — 가운데로 조금만 더', sharp: '높아요 ▼ 조금 내리세요', flat: '낮아요 ▲ 조금 올리세요', wait: '소리를 기다리는 중…', quiet: '소리가 작아요 — 휴대폰을 악기 가까이 두거나 [설정] → 마이크 감도 "높음"', off: '[튜너 켜기]를 누르면 소리를 들어요', demo: '예시 음', '': '' };
 function setTunerStatus(k){ const el = $('tStatus'); if (!el || el.dataset.k === k) return; el.dataset.k = k; el.textContent = TUNER_STATUS[k]; }
 function updateTuner(fr, target){
@@ -862,12 +894,12 @@ function updateTuner(fr, target){
     setTunerStatus(pk); $('gauge').dataset.k = pk;
   } else if (now - lastTunerVoice > 400) {
     $('tNote').textContent = '–'; $('tOct').textContent=''; $('tHz').textContent='– Hz'; $('tCents').textContent='±0 c'; $('tCents').style.color=''; $('gNeedle').setAttribute('stroke','var(--ink-3)'); $('gauge').dataset.k = '';
-    { const listening = tunerOnly || (session && !session.demo); const g = (session && !session.demo) ? S.gate : Math.min(S.gate, TUNER_GATE); setTunerStatus(!listening ? 'off' : (fr.r < g && fr.r > g/3) ? 'quiet' : 'wait'); } needleC *= 0.85;
+    { const listening = tunerOnly || (session && !session.demo); const g = gateFor(!!(session && !session.demo)); setTunerStatus(!listening ? 'off' : (fr.r < g && fr.r > g/3) ? 'quiet' : 'wait'); } needleC *= 0.85;
   }
   { const mm = $('mmNeedle'); if (mm) { mm.style.left = (50 + clamp(needleC, -50, 50)) + '%'; mm.style.background = $('gNeedle').getAttribute('stroke'); } }
   const [x,y] = gaugePoint(needleC, 92); $('gNeedle').setAttribute('x2', x.toFixed(1)); $('gNeedle').setAttribute('y2', y.toFixed(1));
   const db = 20*Math.log10(Math.max(fr.r, 1e-5));
-  $('tLevel').textContent = (fr.f > 0 || fr.r > S.gate) ? `입력 ${db.toFixed(0)} dB` : '입력 작음';
+  $('tLevel').textContent = (fr.f > 0 || fr.r > gateFor(!!(session && !session.demo))) ? `입력 ${db.toFixed(0)} dB` : '입력 작음';
   if (target != null) { const w = target - S.transpose; $('tTarget').innerHTML = `악보 음: <b>${midiName(w)}</b> <span style="color:var(--ink-3)">(${SOLFA[((w%12)+12)%12]})</span>`; }
   else if (mode==='score') $('tTarget').innerHTML = '악보 음: <b>–</b>';
   updateMiniTuner(fr.f > 0 || now - lastTunerVoice <= 400, target);
@@ -1078,7 +1110,7 @@ async function startSession(demo, opts){
   if (!demo) setTuner(mode === 'free');   // practice turns the tuner on; score practice shows it in the analysis view
   if (!demo) { $('report').hidden = true; clearNoteColors(); }
   const spq = 60/S.bpm; const lead = 0.25;
-  const sess = { mode, demo, follow: !!opts.follow, metro: !!opts.metro, bpm:S.bpm, a4:S.a4, transpose:S.transpose, latency:S.latency/1000, gate:S.gate, clickFilter:S.clickFilter,
+  const sess = { mode, demo, follow: !!opts.follow, metro: !!opts.metro, bpm:S.bpm, a4:S.a4, transpose:S.transpose, latency:S.latency/1000, gate:gateFor(true), clickFilter:S.clickFilter,
     frames:[], onsets:[], title: scoreTitle, startedAt: Date.now(), running:true, clicks:[], tones:[] };
   if (mode === 'score') {
     if (!score) return;
@@ -1292,7 +1324,7 @@ function loop(){
   const s = session;
   let fr = null;
   // the plain tuner listens to quieter sound (phone mics read low); practice analysis keeps the sensitivity setting for note counting
-  const gateNow = (s && !s.demo) ? S.gate : Math.min(S.gate, TUNER_GATE);
+  const gateNow = gateFor(!!(s && !s.demo));
   if (analyser) { analyser.getFloatTimeDomainData(buf); fr = liveProc(buf, tEnd, sr, gateNow, (s && !s.demo) ? s : null); }
   let target = null;
   const tA = tEnd - outLat;
@@ -1437,7 +1469,7 @@ function liveStats(s, fr, target){
       $('liveNotes').textContent = L.count; $('liveIn').textContent = Math.round(100*L.inTol/L.judged) + '%';
       setLiveNs(L.count, Math.round(100*L.inTol/L.judged) + '%', null);
     }
-  } else if (fr.r < S.gate) L.run = null;
+  } else if (fr.r < gateFor(true)) L.run = null;
 }
 
 function updateStringBadge(){ const on = isStringMode(); document.body.classList.toggle('strmode', on); const b = $('strBadge'); if (b) { b.hidden = !on; } }
@@ -2236,6 +2268,7 @@ function buildModeSheet(openDetail){
     <div class="ms-head"><button type="button" class="hd-btn ms-x" id="msClose" aria-label="닫기">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button><b>악기별 맞춤 모드</b><button type="button" class="btn primary sm" id="msDone">완료</button></div>
     <p class="ms-lead">관악기와 현악기에 맞춰 소리를 듣는 방법을 바꿔요.</p>
     <div class="ms-card ms-row"><span class="ms-ic">${ic('<path d="M3 12h11M14 8v8M14 12h7M18 9v6"/>')}</span><div class="ms-t"><b>트롬본·금관 슬라이드 거르기</b><small>슬라이드를 움직이거나 글리산도로 미끄러지는 중간 음은 세지 않고, 도착한 음만 판정해요.</small></div><button type="button" class="ms-sw" id="msGlide" role="switch" aria-label="트롬본·금관 슬라이드 거르기"><i></i></button></div>
+    <div class="ms-card ms-row"><span class="ms-ic">${ic('<circle cx="12" cy="12" r="3"/><path d="M6.5 6.5a8 8 0 0 0 0 11M17.5 6.5a8 8 0 0 1 0 11"/>')}</span><div class="ms-t"><b>주변 소리 거르기</b><small>사람이 많은 곳에서 켜요. 주변 소리 크기를 2초 재고, 그보다 확실히 큰 소리(휴대폰 가까이에 있는 내 악기)만 들어요.</small></div><button type="button" class="ms-sw" id="msNear" role="switch" aria-label="주변 소리 거르기"><i></i></button></div>
     <div class="ms-card"><div class="ms-row"><span class="ms-ic">${ic('<path d="M2 12c2-5 4-5 6 0s4 5 6 0 4-5 6 0"/>')}</span><div class="ms-t"><b>현악기 비브라토 중심음 모드</b><small>비브라토는 흔들림의 가운데 음으로 판정하고, 처음 짚은 자리와 음을 찾는 데 걸린 시간도 따로 봐요.</small></div></div>
       <div class="ms-seg" id="msString" role="radiogroup" aria-label="현악기 모드"><button type="button" data-v="auto">자동</button><button type="button" data-v="on">항상 켜기</button><button type="button" data-v="off">끄기</button></div></div>
     <div class="ms-card"><div class="ms-row"><span class="ms-ic">${ic('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>')}</span><div class="ms-t"><b>이조 악기</b><small>악보에 적힌 음과 실제 울리는 음이 다른 악기는 여기서 골라요. 악보 파일에 이조 정보가 있으면 자동으로 맞춰요.</small></div></div>
@@ -2262,6 +2295,7 @@ function buildModeSheet(openDetail){
   $('msClose').onclick = closeModeSheet; $('msDone').onclick = closeModeSheet;
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !el.hidden) closeModeSheet(); });
   $('msGlide').onclick = () => fire('glideFilter', !S.glideFilter);
+  $('msNear').onclick = () => fire('nearOnly', !S.nearOnly);
   $('msString').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('stringMode', b.dataset.v); };
   $('msTrans').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('transpose', b.dataset.v); };
   $('msA4Quick').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('a4', b.dataset.v); };
@@ -2281,6 +2315,7 @@ function buildModeSheet(openDetail){
 function syncModeSheet(){
   if (!modeSheetBuilt) return;
   $('msGlide').classList.toggle('on', !!S.glideFilter); $('msGlide').setAttribute('aria-checked', !!S.glideFilter);
+  $('msNear').classList.toggle('on', !!S.nearOnly); $('msNear').setAttribute('aria-checked', !!S.nearOnly);
   $('msString').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === S.stringMode));
   $('msTrans').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === +S.transpose));
   $('msA4').textContent = S.a4;

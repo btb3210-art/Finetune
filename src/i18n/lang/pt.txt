@@ -748,3 +748,16 @@
 776	quartas
 778	Compassos
 779	Andamento ♩
+780	Filtrar o ambiente
+781	Filtrar o ambiente (lugares cheios)
+782	Ative em lugares cheios. Mede o ambiente por 2 segundos e depois só ouve sons claramente mais altos (seu instrumento, perto do celular).
+783	Ao ativar, mede o ambiente por 2 segundos e depois só ouve sons claramente mais altos (seu instrumento, perto do celular). Pare de tocar enquanto mede. Desative em lugares silenciosos.
+784	Medir o ambiente de novo
+785	Desativado.
+786	Ativado.
+787	Ativado · só ouve sons mais altos que o ambiente medido.
+788	Pare a prática e toque de novo.
+789	Medindo o ambiente… pare de tocar por 2 segundos.
+790	O microfone não está disponível; usando o nível padrão.
+791	Toque de novo.
+792	Ambiente medido. Agora só ouve seu instrumento perto do celular.

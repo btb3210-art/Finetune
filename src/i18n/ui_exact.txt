@@ -544,3 +544,16 @@ E♭ 클라리넷 || E♭ clarinet
 # short labels in the wide-screen header
 마디 (머리줄) || Bars
 템포 ♩ || Tempo ♩
+주변 소리 거르기 || Filter out the room
+주변 소리 거르기 (사람 많은 곳) || Filter out the room (busy places)
+사람이 많은 곳에서 켜요. 주변 소리 크기를 2초 재고, 그보다 확실히 큰 소리(휴대폰 가까이에 있는 내 악기)만 들어요. || Turn on in busy places. It measures the room for 2 seconds, then only hears sound clearly louder than that (your instrument, close to the phone).
+켜면 주변 소리 크기를 2초 동안 재고, 그보다 확실히 큰 소리(휴대폰 가까이에 있는 내 악기)만 듣습니다. 재는 동안은 연주를 멈춰 주세요. 조용한 곳에서는 꺼 두세요. || When on, it measures the room for 2 seconds, then only hears sound clearly louder than that (your instrument, close to the phone). Stop playing while it measures. Turn it off in quiet places.
+주변 소리 다시 재기 || Measure the room again
+꺼져 있어요. || Off.
+켜져 있어요. || On.
+켜져 있어요 · 잰 주변 소리보다 큰 소리만 들어요. || On · only hears sound louder than the measured room.
+연습을 멈춘 뒤에 다시 눌러 주세요. || Stop practicing, then tap again.
+주변 소리를 재는 중… 2초만 연주를 멈춰 주세요. || Measuring the room… stop playing for 2 seconds.
+마이크를 쓸 수 없어서 기본값으로 걸러요. || The microphone isn't available, so the default level is used.
+다시 눌러 주세요. || Please tap again.
+주변 소리를 쟀어요. 이제 휴대폰 가까이에 있는 내 악기 소리만 들어요. || Room measured. Now it only hears your instrument close to the phone.

@@ -777,3 +777,16 @@
 777	{0}: {1}
 778	Bars
 779	Tempo ♩
+780	Filter out the room
+781	Filter out the room (busy places)
+782	Turn on in busy places. It measures the room for 2 seconds, then only hears sound clearly louder than that (your instrument, close to the phone).
+783	When on, it measures the room for 2 seconds, then only hears sound clearly louder than that (your instrument, close to the phone). Stop playing while it measures. Turn it off in quiet places.
+784	Measure the room again
+785	Off.
+786	On.
+787	On · only hears sound louder than the measured room.
+788	Stop practicing, then tap again.
+789	Measuring the room… stop playing for 2 seconds.
+790	The microphone isn't available, so the default level is used.
+791	Please tap again.
+792	Room measured. Now it only hears your instrument close to the phone.

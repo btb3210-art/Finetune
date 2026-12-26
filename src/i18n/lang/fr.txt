@@ -739,3 +739,16 @@
 775	Position {0}
 776	quartes
 778	Mesures
+780	Filtrer le bruit ambiant
+781	Filtrer le bruit ambiant (lieux animés)
+782	À activer dans les lieux animés. Mesure le bruit ambiant pendant 2 secondes, puis n'écoute que les sons nettement plus forts (votre instrument, près du téléphone).
+783	Une fois activé, mesure le bruit ambiant pendant 2 secondes, puis n'écoute que les sons nettement plus forts (votre instrument, près du téléphone). Arrêtez de jouer pendant la mesure. Désactivez-le dans les lieux calmes.
+784	Mesurer à nouveau le bruit ambiant
+785	Désactivé.
+786	Activé.
+787	Activé · n'écoute que les sons plus forts que le bruit mesuré.
+788	Arrêtez l'exercice, puis touchez à nouveau.
+789	Mesure du bruit ambiant… arrêtez de jouer 2 secondes.
+790	Le micro n'est pas disponible ; le niveau par défaut est utilisé.
+791	Touchez à nouveau.
+792	Bruit ambiant mesuré. Seul votre instrument près du téléphone est écouté.
