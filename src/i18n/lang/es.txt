@@ -743,3 +743,16 @@
 775	Posición {0}
 776	cuartas
 778	Compases
+780	Filtrar el ambiente
+781	Filtrar el ambiente (lugares concurridos)
+782	Actívalo en lugares concurridos. Mide el ambiente durante 2 segundos y luego solo escucha el sonido claramente más fuerte (tu instrumento, cerca del teléfono).
+783	Al activarlo, mide el ambiente durante 2 segundos y luego solo escucha el sonido claramente más fuerte (tu instrumento, cerca del teléfono). Deja de tocar mientras mide. Desactívalo en lugares tranquilos.
+784	Medir el ambiente de nuevo
+785	Desactivado.
+786	Activado.
+787	Activado · solo escucha sonidos más fuertes que el ambiente medido.
+788	Detén la práctica y vuelve a tocar.
+789	Midiendo el ambiente… deja de tocar 2 segundos.
+790	El micrófono no está disponible; se usa el nivel predeterminado.
+791	Toca de nuevo.
+792	Ambiente medido. Ahora solo escucha tu instrumento cerca del teléfono.

@@ -111,6 +111,9 @@
         <label for="tolMs">박자 허용 범위 (±ms)</label><input class="inp n" id="tolMs" type="number" inputmode="numeric" enterkeyhint="done" min="20" max="200" value="60">
         <label for="gate">마이크 감도</label>
         <select class="inp" id="gate"><option value="0.004">높음 (작은 소리)</option><option value="0.008" selected>보통</option><option value="0.018">낮음 (시끄러운 방)</option></select>
+        <label for="nearOnly">주변 소리 거르기 (사람 많은 곳)</label><input id="nearOnly" type="checkbox">
+        <span class="hint">켜면 주변 소리 크기를 2초 동안 재고, 그보다 확실히 큰 소리(휴대폰 가까이에 있는 내 악기)만 듣습니다. 재는 동안은 연주를 멈춰 주세요. 조용한 곳에서는 꺼 두세요.</span>
+        <div class="full row"><button class="btn sm" id="roomBtn">주변 소리 다시 재기</button><span class="msg" id="roomMsg"></span></div>
         <label for="clickFilter">스피커 클릭 소리 걸러내기</label><input id="clickFilter" type="checkbox" checked>
         <label for="glideFilter">미끄러지는 음 거르기 (트롬본 슬라이드·글리산도)</label><input id="glideFilter" type="checkbox" checked>
         <span class="hint">켜 두면 음이 0.2초쯤 한 높이에 머물러야 한 음으로 셉니다. 아주 빠른 패시지가 덜 세어지면 끄세요.</span>

@@ -736,3 +736,16 @@
 776	quarte
 778	Battute
 614	{0} ({1} cent)
+780	Filtra i rumori intorno
+781	Filtra i rumori intorno (luoghi affollati)
+782	Attivalo nei luoghi affollati. Misura l'ambiente per 2 secondi e poi ascolta solo i suoni chiaramente più forti (il tuo strumento, vicino al telefono).
+783	Se attivo, misura l'ambiente per 2 secondi e poi ascolta solo i suoni chiaramente più forti (il tuo strumento, vicino al telefono). Smetti di suonare durante la misura. Disattivalo nei luoghi silenziosi.
+784	Misura di nuovo l'ambiente
+785	Disattivato.
+786	Attivo.
+787	Attivo · ascolta solo suoni più forti dell'ambiente misurato.
+788	Ferma lo studio, poi tocca di nuovo.
+789	Misurazione dell'ambiente… smetti di suonare per 2 secondi.
+790	Il microfono non è disponibile; si usa il livello predefinito.
+791	Tocca di nuovo.
+792	Ambiente misurato. Ora ascolta solo il tuo strumento vicino al telefono.

@@ -737,3 +737,16 @@
 775	Posisi {0}
 776	kuart
 778	Birama
+780	Saring suara sekitar
+781	Saring suara sekitar (tempat ramai)
+782	Nyalakan di tempat ramai. Mengukur suara sekitar selama 2 detik, lalu hanya mendengar suara yang jelas lebih keras (alat musik Anda, dekat ponsel).
+783	Jika aktif, mengukur suara sekitar selama 2 detik, lalu hanya mendengar suara yang jelas lebih keras (alat musik Anda, dekat ponsel). Berhenti bermain saat pengukuran. Matikan di tempat tenang.
+784	Ukur ulang suara sekitar
+785	Mati.
+786	Aktif.
+787	Aktif · hanya mendengar suara yang lebih keras dari suara sekitar yang diukur.
+788	Hentikan latihan, lalu ketuk lagi.
+789	Mengukur suara sekitar… berhenti bermain selama 2 detik.
+790	Mikrofon tidak tersedia, jadi dipakai tingkat bawaan.
+791	Ketuk lagi.
+792	Suara sekitar sudah diukur. Sekarang hanya mendengar alat musik Anda di dekat ponsel.

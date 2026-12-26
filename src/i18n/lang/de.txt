@@ -751,3 +751,16 @@
 775	{0}. Lage
 776	Quarten
 778	Takte
+780	Umgebungsgeräusche filtern
+781	Umgebungsgeräusche filtern (volle Räume)
+782	In vollen Räumen einschalten. Misst 2 Sekunden lang die Umgebung und hört danach nur deutlich lautere Töne (dein Instrument nah am Handy).
+783	Eingeschaltet misst es 2 Sekunden lang die Umgebung und hört danach nur deutlich lautere Töne (dein Instrument nah am Handy). Hör beim Messen auf zu spielen. In ruhigen Räumen ausschalten.
+784	Umgebung neu messen
+785	Aus.
+786	An.
+787	An · hört nur Töne, die lauter als die gemessene Umgebung sind.
+788	Beende das Üben und tippe dann erneut.
+789	Umgebung wird gemessen… 2 Sekunden nicht spielen.
+790	Das Mikrofon ist nicht verfügbar; es wird der Standardwert genutzt.
+791	Bitte erneut tippen.
+792	Umgebung gemessen. Jetzt wird nur dein Instrument nah am Handy gehört.

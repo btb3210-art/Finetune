@@ -751,3 +751,16 @@
 778	Ô nhịp
 779	Tốc độ ♩
 614	{0} ({1} cent)
+780	Lọc tiếng ồn xung quanh
+781	Lọc tiếng ồn xung quanh (nơi đông người)
+782	Bật ở nơi đông người. Ứng dụng đo tiếng ồn xung quanh trong 2 giây, rồi chỉ nghe âm thanh to hơn hẳn (nhạc cụ của bạn, gần điện thoại).
+783	Khi bật, ứng dụng đo tiếng ồn xung quanh trong 2 giây, rồi chỉ nghe âm thanh to hơn hẳn (nhạc cụ của bạn, gần điện thoại). Hãy ngừng chơi trong lúc đo. Tắt đi ở nơi yên tĩnh.
+784	Đo lại tiếng ồn xung quanh
+785	Đang tắt.
+786	Đang bật.
+787	Đang bật · chỉ nghe âm thanh to hơn tiếng ồn đã đo.
+788	Hãy dừng buổi luyện rồi chạm lại.
+789	Đang đo tiếng ồn xung quanh… hãy ngừng chơi 2 giây.
+790	Không dùng được micrô nên dùng mức mặc định.
+791	Hãy chạm lại.
+792	Đã đo tiếng ồn. Giờ chỉ nghe nhạc cụ của bạn ở gần điện thoại.
