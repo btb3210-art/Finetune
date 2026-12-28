@@ -772,3 +772,6 @@
 806	No se encontraron barras de compás. Toca donde empieza cada compás, en orden, para añadirlos tú.
 807	{0} compases
 808	Se encontraron {0} compases. Corrige los errores con [Corregir].
+809	Muy baja
+810	Muy baja (gente hablando o cerca)
+811	Bájala si capta a otras personas o voces. Si está muy baja, puede que no capte tus notas suaves.

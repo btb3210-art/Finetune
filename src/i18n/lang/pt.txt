@@ -777,3 +777,6 @@
 806	Nenhuma barra de compasso encontrada. Toque onde cada compasso começa, em ordem, para adicioná-los.
 807	{0} compassos
 808	{0} compassos encontrados. Corrija os erros com [Corrigir].
+809	Muito baixa
+810	Muito baixa (conversas, gente por perto)
+811	Abaixe se captar outras pessoas ou vozes. Se ficar baixa demais, suas notas suaves podem não ser captadas.

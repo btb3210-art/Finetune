@@ -766,3 +766,6 @@
 806	Garis birama tidak ditemukan. Ketuk awal setiap birama secara berurutan untuk menambahkannya sendiri.
 807	{0} birama
 808	Ditemukan {0} birama. Perbaiki yang salah dengan [Perbaiki].
+809	Sangat rendah
+810	Sangat rendah (ada obrolan, banyak orang)
+811	Turunkan jika suara orang di sekitar atau obrolan ikut tertangkap. Jika terlalu rendah, permainan pelan Anda juga bisa tidak tertangkap.

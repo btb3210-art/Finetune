@@ -294,7 +294,7 @@ function makeProcessor(){
     const N = x.length;
     const rms = rmsOf(x);
     let p = null; if (rms > gate) p = yin(x, rate, 0.15);
-    const voiced = !!(p && p.conf >= (S.nearOnly ? 0.88 : 0.8) && p.f > 40 && p.f < 4500);
+    const voiced = !!(p && p.conf >= ((S.nearOnly || S.gate >= 0.04) ? 0.88 : 0.8) && p.f > 40 && p.f < 4500);
     const tc = tEnd - N/(2*rate);
     const fr = { t: tc, f: voiced ? p.f : 0, c: p ? p.conf : 0, r: rms };
     // energy onset in the newest hop
@@ -2429,6 +2429,8 @@ function buildModeSheet(openDetail){
     <p class="ms-lead">관악기와 현악기에 맞춰 소리를 듣는 방법을 바꿔요.</p>
     <div class="ms-card ms-row"><span class="ms-ic">${ic('<path d="M3 12h11M14 8v8M14 12h7M18 9v6"/>')}</span><div class="ms-t"><b>트롬본·금관 슬라이드 거르기</b><small>슬라이드를 움직이거나 글리산도로 미끄러지는 중간 음은 세지 않고, 도착한 음만 판정해요.</small></div><button type="button" class="ms-sw" id="msGlide" role="switch" aria-label="트롬본·금관 슬라이드 거르기"><i></i></button></div>
     <div class="ms-card ms-row"><span class="ms-ic">${ic('<circle cx="12" cy="12" r="3"/><path d="M6.5 6.5a8 8 0 0 0 0 11M17.5 6.5a8 8 0 0 1 0 11"/>')}</span><div class="ms-t"><b>주변 소리 거르기</b><small>사람이 많은 곳에서 켜요. 주변 소리 크기를 2초 재고, 그보다 확실히 큰 소리(휴대폰 가까이에 있는 내 악기)만 들어요.</small></div><button type="button" class="ms-sw" id="msNear" role="switch" aria-label="주변 소리 거르기"><i></i></button></div>
+    <div class="ms-card"><div class="ms-row"><span class="ms-ic">${ic('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>')}</span><div class="ms-t"><b>마이크 감도</b><small>옆 사람 소리나 말소리까지 잡히면 낮춰요. 너무 낮추면 작게 부는 내 소리도 안 잡힐 수 있어요.</small></div></div>
+      <div class="ms-seg" id="msGate" role="radiogroup" aria-label="마이크 감도"><button type="button" data-v="0.004">높음</button><button type="button" data-v="0.008">보통</button><button type="button" data-v="0.018">낮음</button><button type="button" data-v="0.04">아주 낮음</button></div></div>
     <div class="ms-card"><div class="ms-row"><span class="ms-ic">${ic('<path d="M2 12c2-5 4-5 6 0s4 5 6 0 4-5 6 0"/>')}</span><div class="ms-t"><b>현악기 비브라토 중심음 모드</b><small>비브라토는 흔들림의 가운데 음으로 판정하고, 처음 짚은 자리와 음을 찾는 데 걸린 시간도 따로 봐요.</small></div></div>
       <div class="ms-seg" id="msString" role="radiogroup" aria-label="현악기 모드"><button type="button" data-v="auto">자동</button><button type="button" data-v="on">항상 켜기</button><button type="button" data-v="off">끄기</button></div></div>
     <div class="ms-card"><div class="ms-row"><span class="ms-ic">${ic('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>')}</span><div class="ms-t"><b>이조 악기</b><small>악보에 적힌 음과 실제 울리는 음이 다른 악기는 여기서 골라요. 악보 파일에 이조 정보가 있으면 자동으로 맞춰요.</small></div></div>
@@ -2456,6 +2458,7 @@ function buildModeSheet(openDetail){
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !el.hidden) closeModeSheet(); });
   $('msGlide').onclick = () => fire('glideFilter', !S.glideFilter);
   $('msNear').onclick = () => fire('nearOnly', !S.nearOnly);
+  $('msGate').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('gate', b.dataset.v); };
   $('msString').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('stringMode', b.dataset.v); };
   $('msTrans').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('transpose', b.dataset.v); };
   $('msA4Quick').onclick = (ev) => { const b = ev.target.closest('button'); if (b) fire('a4', b.dataset.v); };
@@ -2475,6 +2478,7 @@ function buildModeSheet(openDetail){
 function syncModeSheet(){
   if (!modeSheetBuilt) return;
   $('msGlide').classList.toggle('on', !!S.glideFilter); $('msGlide').setAttribute('aria-checked', !!S.glideFilter);
+  $('msGate').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === +S.gate));
   $('msNear').classList.toggle('on', !!S.nearOnly); $('msNear').setAttribute('aria-checked', !!S.nearOnly);
   $('msString').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === S.stringMode));
   $('msTrans').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === +S.transpose));
