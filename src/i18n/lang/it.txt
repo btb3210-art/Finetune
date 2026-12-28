@@ -765,3 +765,6 @@
 806	Nessuna stanghetta trovata. Tocca l'inizio di ogni battuta, in ordine, per aggiungerle tu.
 807	{0} battute
 808	Trovate {0} battute. Correggi gli errori con [Correggi].
+809	Molto bassa
+810	Molto bassa (voci, gente vicina)
+811	Abbassala se capta altre persone o voci. Troppo bassa, potrebbe non sentire il tuo suono piano.

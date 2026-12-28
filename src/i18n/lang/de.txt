@@ -780,3 +780,6 @@
 806	Keine Taktstriche gefunden. Tippe der Reihe nach auf den Anfang jedes Takts, um sie selbst zu setzen.
 807	{0} Takte
 808	{0} Takte gefunden. Fehler kannst du mit [Korrigieren] beheben.
+809	Sehr niedrig
+810	Sehr niedrig (Gespräche, Leute in der Nähe)
+811	Senke sie, wenn Leute in der Nähe oder Stimmen erfasst werden. Zu niedrig wird auch dein leises Spiel überhört.

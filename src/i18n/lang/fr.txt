@@ -768,3 +768,6 @@
 806	Aucune barre de mesure trouvée. Touchez le début de chaque mesure, dans l'ordre, pour les ajouter vous-même.
 807	{0} mesures
 808	{0} mesures trouvées. Corrigez les erreurs avec [Corriger].
+809	Très basse
+810	Très basse (voix, monde autour)
+811	Baissez-la si elle capte les voisins ou les voix. Trop basse, elle peut aussi manquer votre jeu doux.

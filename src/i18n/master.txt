@@ -806,3 +806,6 @@
 806	No bar lines found. Tap where each bar starts, in order, to add them yourself.
 807	{0} bars
 808	Found {0} bars. Fix any mistakes with [Fix].
+809	Very low
+810	Very low (talking, people nearby)
+811	Lower it if people nearby or talking get picked up. Set too low, your own soft playing may be missed too.
