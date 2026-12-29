@@ -1385,6 +1385,7 @@ function showTunerResult(){
     const n = v.n - p.n; if (n > 0) rows.push({ k, n, avg: (v.sum - p.sum) / n, pct: Math.round(100 * (v.ok - p.ok) / n) });
   }
   const acc = Math.round(100 * inTol / judged);
+  saveHistory({ at: Date.now(), title: '튜너 연습', mode: 'tuner', bpm: null, pitch: acc, rhythm: null, n: judged, range: '', sec: Math.round(secs) });
   const tot = rows.reduce((a, r) => a + r.n, 0), avg = tot ? rows.reduce((a, r) => a + r.avg * r.n, 0) / tot : 0;
   const col = acc >= 85 ? 'var(--good)' : acc >= 65 ? 'var(--warn)' : 'var(--bad)';
   const word = acc >= 90 ? '아주 좋아요' : acc >= 75 ? '좋아요' : acc >= 55 ? '조금 더 연습해요' : '천천히 다시 해 봐요';
@@ -2039,7 +2040,8 @@ function flash(text, err){ const m = $('sideMsg'); m.textContent = text; m.class
 
 /* ---------------- history ---------------- */
 function loadHistory(){ try { return JSON.parse(localStorage.getItem(LS_HIST) || '[]'); } catch(e) { return []; } }
-function saveHistory(item){ const h = loadHistory(); h.push(item); while (h.length > 200) h.shift(); try { localStorage.setItem(LS_HIST, JSON.stringify(h)); } catch(e) {} renderHistory(item.title); }
+function saveHistory(item){ const h = loadHistory(); h.push(item); while (h.length > 3000) h.shift(); try { localStorage.setItem(LS_HIST, JSON.stringify(h)); } catch(e) {} renderHistory(item.title); }
+let histShow = 8;
 function renderHistory(selectTitle){
   const all = loadHistory();
   const titles = [...new Set(all.map(h=>h.title))];
@@ -2066,9 +2068,11 @@ function renderHistory(selectTitle){
   g += `<text x="${L}" y="${H-6}" font-size="11" fill="var(--ink-3)">최근 ${pts.length}회</text>`;
   svg.innerHTML = g;
   $('hlist').innerHTML = `<div class="hitem head"><span>날짜</span><span>곡 · 구간</span><span>음정</span><span>박자</span><span class="bpmc">템포</span></div>` +
-    list.slice(-8).reverse().map(h => { const d=new Date(h.at); return `<div class="hitem"><span class="num">${d.toLocaleDateString(LOC,{month:'2-digit',day:'2-digit'})} ${d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit',hour12:false})}</span><span class="t">${esc(h.title)}${h.range?` · ${h.range}마디`:h.mode==='free'?' · 자유':''}</span><span class="num">${h.pitch}%</span><span class="num">${h.rhythm ?? '–'}${h.rhythm!=null?'%':''}</span><span class="num bpmc">${h.bpm}</span></div>`; }).join('');
+    list.slice(-histShow).reverse().map(h => { const d=new Date(h.at); return `<div class="hitem"><span class="num">${d.toLocaleDateString(LOC,{month:'2-digit',day:'2-digit'})} ${d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit',hour12:false})}</span><span class="t">${esc(h.title)}${h.range?` · ${h.range}마디`:h.mode==='free'?' · 자유':''}</span><span class="num">${h.pitch}%</span><span class="num">${h.rhythm ?? '–'}${h.rhythm!=null?'%':''}</span><span class="num bpmc">${h.bpm ?? '–'}</span></div>`; }).join('') + (list.length > histShow ? `<button type="button" class="btn sm ghost hmore" id="histMore">${histShow === 8 ? `기록 더 보기 (모두 ${list.length}회)` : '기록 더 보기'}</button>` : '');
+  $('histSub').textContent = `이 기기에 저장돼요 · 모두 ${all.length}회`;
+  const more = $('histMore'); if (more) more.onclick = () => { histShow += 30; renderHistory(); };
 }
-$('histFilter').onchange = () => renderHistory();
+$('histFilter').onchange = () => { histShow = 8; renderHistory(); };
 let clearArmed = false;
 $('histClear').onclick = () => { if (!clearArmed) { clearArmed = true; $('histClear').textContent = '한 번 더 누르면 삭제'; setTimeout(()=>{clearArmed=false; $('histClear').textContent='기록 지우기';}, 3000); return; } try { localStorage.removeItem(LS_HIST); } catch(e) {} clearArmed=false; $('histClear').textContent='기록 지우기'; renderHistory(''); };
 
@@ -2253,6 +2257,7 @@ async function boot(){
   document.body.classList.remove('booting');   // hide the start-up splash only once the tuner screen is ready
   if (S.transpose) $('transpose').value = S.transpose;
   renderHistory();
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch(e) {}
   document.addEventListener('keydown', (ev) => { if (ev.code === 'Space' && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)) { ev.preventDefault(); startPractice(); } });
 }
 // test hooks

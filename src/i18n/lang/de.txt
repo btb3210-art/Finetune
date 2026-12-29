@@ -783,3 +783,8 @@
 809	Sehr niedrig
 810	Sehr niedrig (Gespräche, Leute in der Nähe)
 811	Senke sie, wenn Leute in der Nähe oder Stimmen erfasst werden. Zu niedrig wird auch dein leises Spiel überhört.
+812	Stimmgerät-Übung
+813	Auf diesem Gerät gespeichert.
+814	Mehr anzeigen
+815	Auf diesem Gerät gespeichert · {0} Einheiten
+816	Mehr anzeigen ({0} Einheiten)

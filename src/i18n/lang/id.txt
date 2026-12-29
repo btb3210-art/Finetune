@@ -769,3 +769,8 @@
 809	Sangat rendah
 810	Sangat rendah (ada obrolan, banyak orang)
 811	Turunkan jika suara orang di sekitar atau obrolan ikut tertangkap. Jika terlalu rendah, permainan pelan Anda juga bisa tidak tertangkap.
+812	Latihan tuner
+813	Tersimpan di perangkat ini.
+814	Lihat lagi
+815	Tersimpan di perangkat ini · {0} sesi
+816	Lihat lagi ({0} sesi)

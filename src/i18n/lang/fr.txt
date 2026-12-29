@@ -771,3 +771,8 @@
 809	Très basse
 810	Très basse (voix, monde autour)
 811	Baissez-la si elle capte les voisins ou les voix. Trop basse, elle peut aussi manquer votre jeu doux.
+812	Exercice à l'accordeur
+813	Enregistré sur cet appareil.
+814	Voir plus
+815	Enregistré sur cet appareil · {0} séances
+816	Voir plus ({0} séances)

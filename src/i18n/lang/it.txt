@@ -768,3 +768,8 @@
 809	Molto bassa
 810	Molto bassa (voci, gente vicina)
 811	Abbassala se capta altre persone o voci. Troppo bassa, potrebbe non sentire il tuo suono piano.
+812	Esercizio con accordatore
+813	Salvato su questo dispositivo.
+814	Mostra altro
+815	Salvato su questo dispositivo · {0} sessioni
+816	Mostra altro ({0} sessioni)
