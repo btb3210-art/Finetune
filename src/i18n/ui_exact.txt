@@ -574,3 +574,6 @@ PDF·사진 악보에 마디 번호를 붙여요 || Add bar numbers to a PDF or 
 아주 낮음 || Very low
 아주 낮음 (말소리·옆 사람이 많은 곳) || Very low (talking, people nearby)
 옆 사람 소리나 말소리까지 잡히면 낮춰요. 너무 낮추면 작게 부는 내 소리도 안 잡힐 수 있어요. || Lower it if people nearby or talking get picked up. Set too low, your own soft playing may be missed too.
+튜너 연습 || Tuner practice
+이 기기에 저장돼요. || Saved on this device.
+기록 더 보기 || Show more

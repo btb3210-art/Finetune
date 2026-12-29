@@ -783,3 +783,8 @@
 809	Rất thấp
 810	Rất thấp (có tiếng nói, nhiều người xung quanh)
 811	Hạ xuống nếu micrô bắt cả tiếng người bên cạnh hay tiếng nói. Hạ quá thấp thì tiếng chơi nhỏ của bạn cũng có thể không bắt được.
+812	Luyện với máy lên dây
+813	Lưu trên thiết bị này.
+814	Xem thêm
+815	Lưu trên thiết bị này · {0} buổi
+816	Xem thêm ({0} buổi)

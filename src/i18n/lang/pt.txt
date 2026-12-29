@@ -780,3 +780,8 @@
 809	Muito baixa
 810	Muito baixa (conversas, gente por perto)
 811	Abaixe se captar outras pessoas ou vozes. Se ficar baixa demais, suas notas suaves podem não ser captadas.
+812	Prática com afinador
+813	Salvo neste aparelho.
+814	Ver mais
+815	Salvo neste aparelho · {0} sessões
+816	Ver mais ({0} sessões)

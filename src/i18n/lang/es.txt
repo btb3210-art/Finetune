@@ -775,3 +775,8 @@
 809	Muy baja
 810	Muy baja (gente hablando o cerca)
 811	Bájala si capta a otras personas o voces. Si está muy baja, puede que no capte tus notas suaves.
+812	Práctica con afinador
+813	Se guarda en este dispositivo.
+814	Ver más
+815	Se guarda en este dispositivo · {0} sesiones
+816	Ver más ({0} sesiones)
